@@ -38,7 +38,7 @@ One line per item. Write the quantity and whose it was. Mark items you didn't us
 - 1 simple jacket, Milo
 - Swimsuits, Dad and Mom
 - Swimsuit and swim diapers, Milo
-- Sun gear (hat, sun shirt), Milo
+- Sun hat and sun gear, Milo
 - Hats, Dad and Mom
 - Sunglasses, Dad and Mom
 - Sunscreen, family
