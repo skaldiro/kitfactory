@@ -6,7 +6,7 @@
 - Dates or length: June 2026, 3 nights
 - Adults: 2
 - Kids (first name or "Kid", and age): Milo, 12 months
-- Activities: exploring the city on foot with a stroller; a World Cup match at the stadium (adults only; Milo stayed with grandparents, who travelled separately)
+- Activities: exploring the city on foot with a stroller; a World Cup match at the stadium (adults only; family looked after Milo)
 - Getting there (fly, drive, train): flew both ways; taxis in the city
 - Where you stayed: hotel in the city
 - Laundry: none (too short to need it)
@@ -14,7 +14,7 @@
 
 ## How you'd describe it to a friend
 
-We flew to Guadalajara with our 1-year-old for three nights to see a World Cup game; the grandparents watched him during the match, and the rest of the time we walked the city with the stroller. We packed pretty light and brought nothing for the rain.
+We flew to Guadalajara with our 1-year-old for three nights to see a World Cup game, and the rest of the time we walked the city with the stroller. We packed pretty light and brought nothing for the rain.
 
 ## What you actually packed
 
@@ -30,6 +30,7 @@ One line per item. Write the quantity and whose it was. Mark items you didn't us
 - Hats, family
 - Toiletries, Dad and Mom
 - Sunscreen, family
+- Umbrella, family (missing)
 - Personal medicines (ibuprofen and the like), Dad
 - Phone chargers, Dad and Mom
 - 3 passports, family
