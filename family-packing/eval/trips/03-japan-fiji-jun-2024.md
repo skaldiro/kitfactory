@@ -3,7 +3,7 @@
 ## The trip
 
 - Stops: Tokyo (6 nights), Kyoto (3 nights), a ryokan near Kyoto (2 nights), Osaka (2 nights), then Fiji (3 nights at a resort)
-- Dates or length: June 2024, about 16 nights
+- Dates or length: June 2024, 16 nights (13 in Japan, 3 in Fiji)
 - Adults: 2
 - Kids (first name or "Kid", and age): none
 - Activities: honeymoon. Japan: city sightseeing, lots of walking, shopping. Fiji: relaxing at the resort the whole time
