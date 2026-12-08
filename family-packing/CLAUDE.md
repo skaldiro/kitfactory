@@ -21,7 +21,7 @@ Naming: the app and the company are **Kitmunk** (decision 1, closed Nov 17). The
 
 ## Decided
 
-Synced from the tracker's Decisions tab on 2026-11-23 (after W2-09, spec v2 signed). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
+Synced from the tracker's Decisions tab on 2026-12-07 (no Repo = Y changes since W2-09; decision 10 wording completed). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
 
 - 1 · Name: Kitmunk, for the app and the company. Domain kitmunk.com.
 - 2 · Logo: A, "the Case" (suitcase with four ribs in the crew colors, on an orange tile, lowercase kitmunk wordmark). Scout keeps the blaze. Assets: `design/system/assets/Logos/`.
@@ -31,7 +31,7 @@ Synced from the tracker's Decisions tab on 2026-11-23 (after W2-09, spec v2 sign
 - 7 · Weather: climate averages from NASA POWER, cached per place and month, labeled as usual weather, never a forecast. Forecasts Later.
 - 8 · Voice: in-app voice only on S02 "Rather just talk?" (V1, V2), recognized on the phone, audio never uploaded or saved; built in W10-07 on development builds (W9-10). Every other field uses keyboard dictation; no other mics.
 - 9 · Phones only, portrait; iPads run the phone layout. Oldest OS: iOS 16.4 and Android 7 (SDK 58).
-- 10 · US only, US English, °F by default with the °C switch in A1; home plug US.
+- 10 · US only, US English, °F by default with the °C switch in A1; home plug US, adapters for stops abroad. Other countries Later.
 - 12 · Web: Later.
 - 13 · First names only for everyone. Kids: age set in S02 (minus and plus stepper, months under 2) with the date it was set, so it ages forward; birth month and year optional in S09b. Adults have no age. No photos, no full birth dates, no gender. Usage events: the fixed list in spec 4.4.5. Crash reporting: EAS Observe. Staff don't open household data except for that household's support request.
 - 14 · A new trip starts with 2 adults; no upper limit.
