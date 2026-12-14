@@ -25,7 +25,10 @@ a:hover{color:#0E2A23}
 
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px">
 
-<h1 style="flex: none; margin: 0 4px; font-size: 40px; line-height: 0.95; font-weight: 900; font-stretch: 62.5%">Your data, plainly</h1>
+<div style="flex: none; margin: 0 4px; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 40px; line-height: 0.95; font-weight: 900; font-stretch: 62.5%">Your data, plainly</h1>
+<span style="font-size: 14px; color: #56665F">Free while we're new.</span>
+</div>
 
 <section style="flex: none; background: #0E2A23; color: #EEF1EA; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9FB5AC">Our promises</span>
@@ -80,14 +83,15 @@ class Component extends DCLogic {
       ],
       keep: [
         { t: 'Trips and lists', d: 'On this phone until you sign in. After that, in our database so they sync between your phones.' },
-        { t: 'Your crew', d: 'First names, a color, and birth month and year for kids. No photos, no full birth dates.' },
+        { t: 'Your crew', d: 'First names, a color, and an age for kids. Birth month and year only if you add them. No photos, no full birth dates.' },
         { t: 'What Scout remembers', d: "Only things you said yes to. See or forget any of it in Memory." },
         { t: 'Your voice', d: 'Turned into text on your phone. The audio is never uploaded or saved.' },
+        { t: 'Health', d: 'We never ask for health information, and Scout never saves it. Anything you type, like a medicine on your list, stays as you wrote it, only for your household.' },
         { t: 'Your account', d: 'Your email address, so we can send sign-in links. Nothing else about you.' }
       ],
       vendors: [
         { t: 'Supabase', d: 'Stores your trips once you sign in, encrypted, with access only for your household.' },
-        { t: 'Anthropic (Claude)', d: 'Writes your lists. Gets trip details and first names, never your email. It does not train on them and deletes them within 30 days.' },
+        { t: 'Anthropic (Claude)', d: 'Writes your lists. Gets trip details and first names, never your email. It does not train on them and deletes them within 30 days, except if flagged for misuse or required by law.' },
         { t: 'Apple and Google', d: 'Only if you choose to sign in with them.' }
       ]
     };

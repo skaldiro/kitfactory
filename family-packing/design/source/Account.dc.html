@@ -24,10 +24,11 @@ a:hover{color:#0E2A23}
 </header>
 
 <div style="flex: none; display: flex; align-items: center; gap: 14px; padding: 0 4px">
-<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="flex: none"><circle cx="28" cy="28" r="26.75" fill="none" stroke="#2D55D6" stroke-width="2.5"></circle><circle cx="28" cy="28" r="21.5" fill="#AFC6FF"></circle><text x="28" y="35" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-size="20" font-weight="600" fill="#0E2A23">N</text></svg>
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="flex: none"><circle cx="28" cy="28" r="26.75" fill="none" stroke="{{ring}}" stroke-width="2.5"></circle><circle cx="28" cy="28" r="21.5" fill="{{fill}}"></circle><text x="28" y="35" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-size="20" font-weight="600" fill="#0E2A23">{{initial}}</text></svg>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h1 style="margin: 0; font-size: 40px; line-height: 0.9; font-weight: 900; font-stretch: 62.5%">Nadia</h1>
-<span style="font-size: 14px; color: #56665F">nadia@example.com</span>
+<h1 style="margin: 0; font-size: 40px; line-height: 0.9; font-weight: 900; font-stretch: 62.5%">{{me}}</h1>
+<span style="font-size: 14px; color: #56665F">{{email}}</span>
+<span style="font-size: 12px; font-weight: 600; color: #56665F">Free while we're new</span>
 </div>
 </div>
 
@@ -64,14 +65,16 @@ a:hover{color:#0E2A23}
 
 <section style="flex: none; background: #FFFFFF; border-radius: 22px; padding: 0 8px 0 16px; display: flex; flex-direction: column">
 <a href="Privacy.dc.html" style="min-height: 56px; display: flex; align-items: center; gap: 10px"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Your data and privacy</span><span style="font-size: 12px; color: #56665F">Never sold, never used for ads or AI training</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56665F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<sc-if value="{{member}}" hint-placeholder-val="{{ false }}">
 <a href="Confirm.dc.html" style="height: 56px; border-top: 1px solid #EDF0EA; display: flex; align-items: center; font-size: 16px; font-weight: 600">Leave household</a>
+</sc-if>
 <a href="Confirm.dc.html" style="height: 56px; border-top: 1px solid #EDF0EA; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: #B42318">Delete my account and data</a>
 </section>
 
 <a href="Confirm.dc.html" style="flex: none; margin-top: auto; height: 56px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #7D8B85; background: #FFFFFF; display: grid; place-items: center; font-size: 16px; font-weight: 700">Sign out</a>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["Admin","Member"],"default":"Admin"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -81,7 +84,10 @@ class Component extends DCLogic {
     const s = this.state;
     const seg = (on) => ({ bg: on ? '#0E2A23' : 'transparent', fg: on ? '#EEF1EA' : '#0E2A23', pressed: on ? 'true' : 'false' });
     const tog = (key, label, sub) => ({ label, sub, checked: s[key] ? 'true' : 'false', track: s[key] ? '#0E2A23' : '#7D8B85', left: s[key] ? '24px' : '4px', toggle: () => this.setState({ [key]: !s[key] }) });
+    const admin = (this.props.view ?? 'Admin') === 'Admin';
     return {
+      ring: admin ? '#2D55D6' : '#0F8A5F', fill: admin ? '#AFC6FF' : '#7BE0B5', initial: admin ? 'N' : 'S',
+      me: admin ? 'Nadia' : 'Sam', email: admin ? 'nadia@example.com' : 'sam@example.com', member: !admin,
       units: [['F', '°F'], ['C', '°C']].map((u) => ({ label: u[1], ...seg(s.unit === u[0]), pick: () => this.setState({ unit: u[0] }) })),
       styles: ['Light', 'Balanced', 'Ready'].map((v) => ({ label: v, ...seg(s.style === v), pick: () => this.setState({ style: v }) })),
       toggles: [

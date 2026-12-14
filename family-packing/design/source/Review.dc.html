@@ -62,6 +62,7 @@ a:hover{color:#0E2A23}
 <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{s.temp}}</span><span style="font-size: 12px; color: #56665F">{{s.sky}}</span></span>
 </div>
 </sc-for>
+<span style="padding: 8px 4px 0; border-top: 1px solid #EDF0EA; font-size: 12px; color: #56665F">Usual weather for November, an average, not a forecast.</span>
 </div>
 </article>
 
@@ -117,9 +118,9 @@ class Component extends DCLogic {
       nameAlt: 'Other ideas: ' + others.join(' · '),
       cycleName: () => this.setState({ name: (i + 1) % KM_NAMES.length }),
       stops: [
-        { n: 1, name: 'Rome', dates: 'Nov 20 → 23 · 3 nights', temp: '46–60°F', sky: 'Showers likely' },
-        { n: 2, name: 'Florence', dates: 'Nov 23 → 26 · 3 nights', temp: '42–56°F', sky: 'Rain some days' },
-        { n: 3, name: 'Cinque Terre', dates: 'Nov 26 → 29 · 3 nights', temp: '47–58°F', sky: 'Windy, wet trails' }
+        { n: 1, name: 'Rome', dates: 'Nov 20 → 23 · 3 nights', temp: 'Usually 46–60°F', sky: 'Some showers' },
+        { n: 2, name: 'Florence', dates: 'Nov 23 → 26 · 3 nights', temp: 'Usually 42–56°F', sky: 'Rainy days' },
+        { n: 3, name: 'Cinque Terre', dates: 'Nov 26 → 29 · 3 nights', temp: 'Usually 47–58°F', sky: 'Windy, wet trails' }
       ],
       people: [['N', 'Nadia', 'Adult', '#AFC6FF', '#2D55D6'], ['S', 'Sam', 'Adult', '#7BE0B5', '#0F8A5F'], ['L', 'Leo', '6 yrs', '#FFC94A', '#B57A00'], ['I', 'Ivy', '3 yrs', '#FF9BAE', '#E0476A']].map((p) => ({ short: p[0], name: p[1], age: p[2], fill: p[3], ring: p[4] })),
       facts: [
