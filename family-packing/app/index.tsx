@@ -6,6 +6,7 @@ import { ICON_STROKE } from '@/components/IconButton';
 import { Logo } from '@/components/Marks';
 import { Placeholder } from '@/components/Placeholder';
 import { Text } from '@/components/Text';
+import { TestTripsPanel } from '@/features/store/TestTripsPanel';
 import { screenRoutes } from '@/lib/routes';
 import { color, components, iconSize, radius, spacing } from '@/theme';
 
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <Placeholder route="/">
       <Logo />
+      <TestTripsPanel />
       <View style={styles.card}>
         <NavRow href="/gallery" title="Component gallery" detail="Every core component" />
       </View>
