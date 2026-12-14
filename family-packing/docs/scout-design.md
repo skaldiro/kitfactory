@@ -29,7 +29,7 @@ eval/
 
 ## Request and answer shapes
 
-Written as TypeScript so W2-08 can copy them into `schema.ts`. Every answer is validated against a JSON Schema generated from these types and passed to the API as the job's output format.
+The source of truth is `src/features/scout/schema.ts` (W2-08), where each shape is a schema that gives the TypeScript type, the runtime check and the JSON Schema passed to the API as the job's output format. The sketch below is for reading; where it and `schema.ts` differ, `schema.ts` wins.
 
 ```ts
 type AgeBand = 'under1' | '1to2' | '3to5' | '6to12' | '13to17' | 'adult';
@@ -48,8 +48,9 @@ type ReadAnswer = {
 
 // J2 Ask
 type AskAnswer = {
-  questions: { bank_id: BankId; because: string; text: string; options: string[]; skip_assumption?: string }[]; // 0 to 3
-  assumed_facts: { key: FactKey; value: string; reason: string }[];
+  // 0 to 6 (spec 4.2.2). Each fills one fact; every option maps to a value of that fact.
+  questions: { fact: FactKey; about?: { stop?: number; person?: string }; because: string; text: string; options: { label: string; value: string }[]; skip_value: string }[];
+  assumed_facts: { key: FactKey; value: string[]; about?: { stop?: number; person?: string }; reason: string }[];
   trip_names: string[]; // 1 to 3, each 1 to 40 chars
 };
 
