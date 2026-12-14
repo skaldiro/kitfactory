@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { color, fontFiles } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 200, fade: true });
 
 export default function RootLayout() {
   const [loaded, error] = useFonts(fontFiles);
