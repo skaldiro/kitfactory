@@ -6,10 +6,9 @@
  * with no adult; at sign-in `exportHousehold` hands them to the account
  * unchanged, ids included (R1).
  *
- * The store runs on any key-value backend with the AsyncStorage shape.
- * `memoryBackend` is for tests and for the session before a durable backend
- * is chosen; W3-02 plugs in the durable one (a new dependency needs a
- * founder's yes).
+ * The store runs on any key-value backend with the AsyncStorage shape. On the
+ * phone that is the SQLite file in `sqlite.ts`, opened through `openStore`
+ * in `open.ts` (W3-02); `memoryBackend` is for tests.
  */
 import { formatIssues, parse, type Schema } from '../../lib/schema';
 import {
@@ -86,7 +85,7 @@ export type Row<T extends TableName> = {
   scout_cards: ScoutCard;
 }[T];
 
-/** Bump when a stored shape changes; W3-02 adds migrations keyed on it. */
+/** Bump when a stored shape changes, and add the step in `MIGRATIONS` (open.ts). */
 export const STORE_VERSION = 1;
 const PREFIX = `kitmunk/v${STORE_VERSION}/`;
 const keyFor = (table: TableName, id: string) => `${PREFIX}${table}/${id}`;
