@@ -63,7 +63,7 @@ Until the Apple and Google store accounts exist (week 9 to 11), iPhone testing r
 
 The phone talks only to Supabase. Only Supabase Edge Functions talk to Claude, so the Claude key, Scout's prompts, spend limits and the Scout log stay on the server. Never on the phone: the Claude key, prompts, or any other household's data.
 
-## Data model (proposed; W2-08 settles the fields)
+## Data model (settled in W2-08)
 
 ```mermaid
 erDiagram
@@ -79,8 +79,10 @@ erDiagram
   CREW_PROFILE ||--o{ ITEM_LINE : "owner (or shared)"
 ```
 
-- Every row carries its household; the access rules check it on every read and write.
-- Children exist only as crew profiles: a first name plus age or birth month and year, per decision 13 (open).
+The fields are in spec 4.1.5; the code is the source of truth for their exact shapes: `src/features/model/entities.ts` (one schema per record, the TypeScript types inferred from it), `src/features/model/vocab.ts` (every fixed list of values), `src/features/scout/schema.ts` (Scout's requests, answers and the response to the phone) and `src/features/catalog/format.ts` with `docs/catalog-format.md`. Invites, usage counts and app settings are server-only records; the phone stores the rest (`src/features/store/store.ts`).
+
+- Every row carries its household, stops, bags, item lines and Scout cards included; the access rules check it on every read and write.
+- Children exist only as crew profiles: a first name, a color and an age with the date it was set, plus birth month and year if a parent adds them (decision 13). Adults have no age.
 - A memory fact is `proposed` until a parent says yes; it records its source trip and when it was last used.
 - Guest trips use the same shape on the phone and move to the server unchanged at sign-up.
 - The catalog is shared and read-only; it is not owned by a household.
