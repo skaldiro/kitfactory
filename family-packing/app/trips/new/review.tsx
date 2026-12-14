@@ -1,5 +1,6 @@
-import { Placeholder } from '@/components/Placeholder';
+import { TripReview } from '@/features/trip-draft/TripReview';
 
+/** S04 · Trip ticket review. */
 export default function TripsNewReviewScreen() {
-  return <Placeholder route="/trips/new/review" />;
+  return <TripReview />;
 }

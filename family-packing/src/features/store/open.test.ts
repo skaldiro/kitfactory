@@ -2,7 +2,8 @@ import { IDS, household, trip } from '../model/fixtures';
 import { MIGRATIONS, VERSION_KEY, ensureHousehold, migrate, openStore } from './open';
 import { sqliteBackend, type SQLiteKeyValue } from './sqlite';
 import { STORE_VERSION, StoreError, createStore, memoryBackend } from './store';
-import { createTestTrip, ensureCrew } from './testTrip';
+import { createTripFromDraft } from '../trip-draft/draft';
+import { readyDraft } from '../trip-draft/fixtures';
 
 jest.mock('expo-sqlite/kv-store', () => ({ SQLiteStorage: jest.fn() }));
 
@@ -87,31 +88,22 @@ describe('the household on this phone', () => {
     await store.put('households', household());
     expect((await ensureHousehold(store)).id).toBe(IDS.household);
   });
-
-  it('starts the crew with 2 adults and keeps the crew it has (decision 14)', async () => {
-    const store = createStore(memoryBackend());
-    const { id } = await ensureHousehold(store);
-    const crew = await ensureCrew(store, id);
-    expect(crew.map((p) => [p.kind, p.first_name])).toEqual([
-      ['adult', 'Sam'],
-      ['adult', 'Alex'],
-    ]);
-    expect((await ensureCrew(store, id)).map((p) => p.id).sort()).toEqual(crew.map((p) => p.id).sort());
-  });
 });
 
 describe('trips and crew survive closing the app', () => {
   it('reads back a saved trip, its stop and its crew from a new store on the same SQLite file', async () => {
     const file = fakeSqlite();
     const before = await openStore(sqliteBackend(file));
-    const saved = await createTestTrip(before, NOW);
+    const saved = await createTripFromDraft(before, readyDraft(NOW), NOW);
 
     // Closing the app drops every object in memory; only the file is left.
     const after = await openStore(sqliteBackend(file));
     expect(await after.get('trips', saved.id)).toEqual(saved);
     const stops = await after.list('stops', (s) => s.trip_id === saved.id);
-    expect(stops).toHaveLength(1);
-    expect(stops[0]).toMatchObject({ place_text: 'Lake Tahoe', start_date: '2027-01-12', end_date: '2027-01-16' });
+    expect(stops.sort((x, y) => x.position - y.position).map((s) => [s.place_text, s.start_date, s.end_date])).toEqual([
+      ['Rome', '2027-01-12', '2027-01-15'],
+      ['Florence', '2027-01-15', '2027-01-18'],
+    ]);
     const crew = await after.list('people');
     expect(crew.map((p) => p.id).sort()).toEqual([...saved.people].sort());
     expect(await after.exportHousehold(saved.household_id)).toMatchObject({
@@ -120,14 +112,17 @@ describe('trips and crew survive closing the app', () => {
     });
   });
 
-  it('numbers test trips and reuses the household and crew', async () => {
+  it('reuses the household and crew for the next trip', async () => {
     const store = await openStore(memoryBackend());
-    const a = await createTestTrip(store, NOW);
-    const b = await createTestTrip(store, NOW);
-    expect([a.name, b.name]).toEqual(['Test trip 1', 'Test trip 2']);
+    const a = await createTripFromDraft(store, readyDraft(NOW), NOW);
+    const crew = await store.list('people');
+    // The next draft starts from the crew, so the same people go on the next trip.
+    const again = readyDraft(NOW);
+    again.people = again.people.map((p, i) => ({ ...p, crew_id: crew.find((c) => c.id === a.people[i])!.id }));
+    const b = await createTripFromDraft(store, again, NOW);
     expect(b.household_id).toBe(a.household_id);
-    expect([...b.people].sort()).toEqual([...a.people].sort());
-    expect(await store.list('people')).toHaveLength(2);
+    expect(b.people).toEqual(a.people);
+    expect(await store.list('people')).toHaveLength(3);
   });
 
   it('stores the same shape the server will hold (R1)', async () => {
@@ -142,7 +137,7 @@ describe('trips and crew survive closing the app', () => {
   it('removes through the SQLite adapter', async () => {
     const file = fakeSqlite();
     const store = await openStore(sqliteBackend(file));
-    const saved = await createTestTrip(store, NOW);
+    const saved = await createTripFromDraft(store, readyDraft(NOW), NOW);
     await store.remove('trips', saved.id);
     expect(await store.get('trips', saved.id)).toBeNull();
   });

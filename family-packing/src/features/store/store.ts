@@ -31,6 +31,7 @@ import {
   type Stop,
   type Trip,
 } from '../model/entities';
+import { TripDraftSchema, type TripDraft } from '../trip-draft/draftSchema';
 
 export interface KeyValueBackend {
   getItem(key: string): Promise<string | null>;
@@ -89,6 +90,8 @@ export type Row<T extends TableName> = {
 export const STORE_VERSION = 1;
 const PREFIX = `kitmunk/v${STORE_VERSION}/`;
 const keyFor = (table: TableName, id: string) => `${PREFIX}${table}/${id}`;
+/** Outside every table's prefix, so `list` and `exportHousehold` never see it. */
+export const DRAFT_KEY = `${PREFIX}draft/new-trip`;
 
 export class StoreError extends Error {}
 
@@ -139,6 +142,31 @@ export function createStore(backend: KeyValueBackend) {
 
     async remove(table: TableName, id: string): Promise<void> {
       await backend.removeItem(keyFor(table, id));
+    },
+
+    /**
+     * The new-trip draft (S02 to S04): one per phone, never synced or exported
+     * (spec 4.3.1). A damaged draft reads as none rather than blocking the form.
+     */
+    async getDraft(): Promise<TripDraft | null> {
+      const raw = await backend.getItem(DRAFT_KEY);
+      if (raw === null) return null;
+      try {
+        const result = parse(TripDraftSchema, JSON.parse(raw));
+        return result.ok ? result.value : null;
+      } catch {
+        return null;
+      }
+    },
+
+    async putDraft(draft: TripDraft): Promise<void> {
+      const result = parse(TripDraftSchema, draft);
+      if (!result.ok) throw new StoreError(`${DRAFT_KEY}: ${formatIssues(result.issues)}`);
+      await backend.setItem(DRAFT_KEY, JSON.stringify(draft));
+    },
+
+    async clearDraft(): Promise<void> {
+      await backend.removeItem(DRAFT_KEY);
     },
 
     /** Every record of one household, by table: what moves to the account at sign-in. */
