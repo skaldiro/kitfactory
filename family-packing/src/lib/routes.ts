@@ -16,6 +16,7 @@ export const SAMPLE_ID = 'sample';
 
 export const screenRoutes: ScreenRoute[] = [
   { id: 'S01a', title: 'Home', route: '/', href: '/', source: 'Main.dc.html' },
+  { id: 'S01b', title: 'Home, returning family', route: '/', href: '/', source: 'Trips.dc.html' },
   { id: 'S02', title: 'Trip basics', route: '/trips/new', href: '/trips/new', source: 'Describe.dc.html' },
   { id: 'S03', title: "Scout's questions", route: '/trips/new/questions', href: '/trips/new/questions', source: 'Clarify.dc.html' },
   { id: 'S04', title: 'Trip ticket review', route: '/trips/new/review', href: '/trips/new/review', source: 'Review.dc.html' },
@@ -36,8 +37,9 @@ export const screenRoutes: ScreenRoute[] = [
   { id: 'A2', title: 'Your data and privacy', route: '/account/privacy', href: '/account/privacy', source: 'Privacy.dc.html' },
 ];
 
-export function screenFor(route: string): ScreenRoute {
-  const screen = screenRoutes.find((entry) => entry.route === route);
+/** The screen at a route; `id` picks between screens that share one ("/" is S01a or S01b). */
+export function screenFor(route: string, id?: string): ScreenRoute {
+  const screen = screenRoutes.find((entry) => entry.route === route && (id === undefined || entry.id === id));
   if (!screen) throw new Error(`No screen for route ${route}`);
   return screen;
 }

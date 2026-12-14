@@ -12,12 +12,14 @@ import { Text } from './Text';
 type Props = {
   /** The route as written in design/screens.md, for example "/trips/[id]/pack". */
   route: string;
+  /** Picks the screen when two share a route, for example S01b at "/". */
+  id?: string;
   children?: React.ReactNode;
 };
 
 /** Stands in for a screen until its build task. Names the screen and its design file. */
-export function Placeholder({ route, children }: Props) {
-  const screen = screenFor(route);
+export function Placeholder({ route, id, children }: Props) {
+  const screen = screenFor(route, id);
   const canGoBack = route !== '/';
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>

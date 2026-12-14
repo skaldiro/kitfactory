@@ -1,0 +1,158 @@
+import type { LucideIcon } from 'lucide-react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text as RNText, TextInput, View, type TextInputProps } from 'react-native';
+
+import { archivo, color, components, iconSize, padding, spacing, textStyle } from '@/theme';
+
+import { ICON_STROKE } from './IconButton';
+
+type FieldProps = Omit<TextInputProps, 'style' | 'placeholderTextColor'> & {
+  /** Required: every field is named for screen readers, even when a visible label sits nearby. */
+  accessibilityLabel: string;
+  /** Place names read heavier than other fields (S02). */
+  strong?: boolean;
+  /** Multiline note with no box of its own, inside a card (S02 "Anything else?"). */
+  bare?: boolean;
+};
+
+/** Input: card, 1.5 edge outline (decision 35), ink when focused, 48 tall. */
+export function TextField({ strong, bare, onFocus, onBlur, ...rest }: FieldProps) {
+  const token = components.input;
+  const [focused, setFocused] = useState(false);
+  return (
+    <TextInput
+      {...rest}
+      placeholderTextColor={color.muted}
+      onFocus={(e) => {
+        setFocused(true);
+        onFocus?.(e);
+      }}
+      onBlur={(e) => {
+        setFocused(false);
+        onBlur?.(e);
+      }}
+      style={[
+        textStyle(token.typography),
+        // A line height on a one-line TextInput pushes the text below centre on iOS.
+        !bare && { lineHeight: undefined },
+        { color: token.textColor },
+        strong && { fontFamily: archivo('600') },
+        bare
+          ? styles.bare
+          : [
+              padding(token.padding),
+              {
+                height: token.height,
+                backgroundColor: token.backgroundColor,
+                borderColor: focused ? token.focusBorderColor : token.borderColor,
+                borderWidth: token.borderWidth,
+                borderRadius: token.rounded,
+              },
+            ],
+      ]}
+    />
+  );
+}
+
+type SegmentedProps<T extends string> = {
+  /** Names the group, for example "Leo: adult or kid". */
+  label: string;
+  options: readonly { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+};
+
+/** Segmented: a mist track, the chosen segment in ink. Each segment reports whether it is selected. */
+export function Segmented<T extends string>({ label, options, value, onChange }: SegmentedProps<T>) {
+  const token = components.segmented;
+  const inner = token.height - token.padding * 2;
+  return (
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={label}
+      style={[styles.track, { height: token.height, padding: token.padding, borderRadius: token.rounded, backgroundColor: token.backgroundColor }]}
+    >
+      {options.map((option) => {
+        const on = option.value === value;
+        return (
+          <Pressable
+            key={option.value}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: on, checked: on }}
+            accessibilityLabel={option.label}
+            onPress={() => onChange(option.value)}
+            hitSlop={(spacing.touch - inner) / 2}
+            style={[
+              styles.segment,
+              { height: inner, borderRadius: token.rounded - token.padding, backgroundColor: on ? color.ink : 'transparent' },
+            ]}
+          >
+            <RNText style={[textStyle(components.chip.typography), styles.segmentText, { color: on ? color.mist : color.ink }]}>
+              {option.label}
+            </RNText>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+type StepperProps = {
+  /** Names the group, for example "Age of Leo". */
+  label: string;
+  value: string;
+  onMinus: () => void;
+  onPlus: () => void;
+  canMinus: boolean;
+  canPlus: boolean;
+  minusLabel: string;
+  plusLabel: string;
+  minusIcon: LucideIcon;
+  plusIcon: LucideIcon;
+};
+
+/** Stepper: minus, the value, plus, on a mist track 44 tall. An end it can't pass shows its icon in edge. */
+export function Stepper(props: StepperProps) {
+  const token = components.stepper;
+  const { minusIcon: Minus, plusIcon: Plus } = props;
+  return (
+    <View
+      accessibilityLabel={props.label}
+      style={[styles.stepper, { height: token.height, borderRadius: token.rounded, backgroundColor: token.backgroundColor }]}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={props.minusLabel}
+        accessibilityState={{ disabled: !props.canMinus }}
+        disabled={!props.canMinus}
+        onPress={props.onMinus}
+        style={styles.stepButton}
+      >
+        <Minus size={iconSize.regular} color={props.canMinus ? color.ink : color.edge} strokeWidth={ICON_STROKE} />
+      </Pressable>
+      <RNText accessibilityLiveRegion="polite" style={[textStyle(components['button-primary'].typography), styles.stepValue]}>
+        {props.value}
+      </RNText>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={props.plusLabel}
+        accessibilityState={{ disabled: !props.canPlus }}
+        disabled={!props.canPlus}
+        onPress={props.onPlus}
+        style={styles.stepButton}
+      >
+        <Plus size={iconSize.regular} color={props.canPlus ? color.ink : color.edge} strokeWidth={ICON_STROKE} />
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  bare: { minHeight: spacing.button + spacing['6'], padding: 0, textAlignVertical: 'top' },
+  track: { flexDirection: 'row', alignSelf: 'flex-start' },
+  segment: { width: spacing.button, alignItems: 'center', justifyContent: 'center' },
+  segmentText: { fontFamily: archivo('600') },
+  stepper: { flexDirection: 'row', alignItems: 'center' },
+  stepButton: { width: spacing.touch, height: spacing.touch, alignItems: 'center', justifyContent: 'center' },
+  stepValue: { minWidth: spacing.button + spacing['1'], textAlign: 'center', color: color.ink },
+});

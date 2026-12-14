@@ -1,6 +1,9 @@
+import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text as RNText } from 'react-native';
 
-import { archivo, color, components, padding, spacing, textStyle, type } from '@/theme';
+import { archivo, color, components, iconSize, padding, spacing, textStyle, type } from '@/theme';
+
+import { ICON_STROKE } from './IconButton';
 
 export type ButtonVariant = 'scout' | 'primary' | 'secondary' | 'danger' | 'onDark' | 'ghostOnDark';
 
@@ -24,9 +27,30 @@ type Props = {
   variant?: ButtonVariant;
   size?: 'regular' | 'small';
   disabled?: boolean;
+  /** Fills the width of its container, as every main button at a screen's foot does. */
+  wide?: boolean;
+  /** An icon after the label, for example ArrowRight on "Continue". */
+  trailingIcon?: LucideIcon;
+  /**
+   * Not ready yet but still tappable, so the screen can say what is missing
+   * (S02-3): drawn as a card with an edge outline and muted text, so it reads
+   * as waiting on any ground, and announced as dimmed.
+   */
+  inactive?: boolean;
+  accessibilityHint?: string;
 };
 
-export function Button({ label, onPress, variant = 'primary', size = 'regular', disabled }: Props) {
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  size = 'regular',
+  disabled,
+  wide,
+  trailingIcon: Icon,
+  inactive,
+  accessibilityHint,
+}: Props) {
   const token = tokenFor[variant] as {
     backgroundColor?: string;
     textColor: string;
@@ -37,27 +61,31 @@ export function Button({ label, onPress, variant = 'primary', size = 'regular', 
     typography: Parameters<typeof textStyle>[0];
   };
   const horizontal = padding(components['button-primary'].padding).paddingLeft;
+  const textColor = inactive ? color.muted : token.textColor;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
+      accessibilityState={{ disabled: !!disabled || !!inactive }}
+      accessibilityHint={accessibilityHint}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
         {
-          backgroundColor: token.backgroundColor ?? 'transparent',
-          borderColor: token.borderColor,
-          borderWidth: token.borderWidth ?? 0,
+          backgroundColor: inactive ? color.card : (token.backgroundColor ?? 'transparent'),
+          borderColor: inactive ? color.edge : token.borderColor,
+          borderWidth: inactive ? components['button-secondary'].borderWidth : (token.borderWidth ?? 0),
           borderRadius: token.rounded,
           height: size === 'small' ? spacing.touch : token.height,
           paddingHorizontal: size === 'small' ? spacing['4'] : horizontal,
           opacity: pressed || disabled ? 0.85 : 1,
         },
+        wide && styles.wide,
       ]}
     >
-      <RNText style={[textStyle(token.typography), { color: token.textColor }]}>{label}</RNText>
+      <RNText style={[textStyle(token.typography), { color: textColor }]}>{label}</RNText>
+      {Icon ? <Icon size={iconSize.regular} color={textColor} strokeWidth={ICON_STROKE} /> : null}
     </Pressable>
   );
 }
@@ -72,7 +100,8 @@ export function TextLink({ label, onPress, tone = 'ink' }: { label: string; onPr
 }
 
 const styles = StyleSheet.create({
-  base: { alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
+  base: { flexDirection: 'row', gap: spacing['2'], alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
+  wide: { alignSelf: 'stretch' },
   link: { minHeight: spacing.touch, justifyContent: 'center' },
   linkText: {
     fontFamily: archivo('600'),

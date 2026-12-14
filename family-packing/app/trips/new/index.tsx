@@ -1,5 +1,6 @@
-import { Placeholder } from '@/components/Placeholder';
+import { TripBasics } from '@/features/trip-draft/TripBasics';
 
+/** S02 · Trip basics. */
 export default function TripsNewScreen() {
-  return <Placeholder route="/trips/new" />;
+  return <TripBasics />;
 }
