@@ -2,6 +2,8 @@
 
 The catalog is the shared, read-only list of items the rule-based list is built from (spec 4.1.5). W3-03 writes catalog v1 in this format; W4-01's list generator reads it. The types and the validator are in `src/features/catalog/format.ts`; anything this page and that file disagree on, the file wins and this page is fixed.
 
+Catalog v1 is `src/features/catalog/catalog-v1.json`, loaded with `loadCatalogV1()` from `v1.ts`. `trace-v1.ts` is its Q20 check: every item packed on Daniel's 5 test trips traced to a catalog item, a custom item or nothing on the list, and `catalog-v1.test.ts` checks each line, including key quantities. Change the catalog in the JSON file, then keep that test passing.
+
 ## The file
 
 One JSON file:
@@ -62,6 +64,8 @@ A condition is one JSON object of one of these kinds. Facts and their values are
 | `wet_days_per_week_min` | `{ "wet_days_per_week_min": 3 }` | any stop has at least this many wet days a week |
 | `nights` | `{ "nights": { "min": 8 } }` | the trip's nights are within the bounds (inclusive) |
 | `abroad` | `{ "abroad": true }` | a stop is in a country other than home (plug adapters) |
+
+On a Shared line, a person fact (`travels_with`, `sleeping`, `getting_around`, `pull_ups`) holds when it holds for anyone on the trip: a stroller on Shared comes when any child travels with one. W4-01 implements this.
 
 A fact nobody has set is never true: `{ "fact": "ski_gear", "in": ["renting"] }` is false until it is known. Conditions nest at most 6 deep.
 

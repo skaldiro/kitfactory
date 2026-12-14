@@ -1,0 +1,3135 @@
+{
+  "format": "kitmunk-catalog",
+  "format_version": 1,
+  "catalog_version": "v1",
+  "items": [
+    {
+      "id": "clothing-outfits",
+      "name": "Outfits",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5"
+      ],
+      "quantity": {
+        "rule": "per_day"
+      },
+      "style_min": "light",
+      "tags": [
+        "basics",
+        "kids"
+      ]
+    },
+    {
+      "id": "clothing-tops",
+      "name": "Tops",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 2
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "clothing-bottoms",
+      "name": "Shorts, pants, skirts or dresses",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 3
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "clothing-underwear",
+      "name": "Underwear",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_day"
+      },
+      "when": {
+        "not": {
+          "fact": "pull_ups",
+          "in": [
+            "day_and_night"
+          ]
+        }
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "clothing-socks",
+      "name": "Socks",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_day"
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "clothing-pajamas",
+      "name": "Pajamas",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 4
+      },
+      "style_min": "light",
+      "tags": [
+        "basics",
+        "sleep"
+      ]
+    },
+    {
+      "id": "clothing-light-layer",
+      "name": "Light jacket or sweater",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics",
+        "layers"
+      ]
+    },
+    {
+      "id": "clothing-travel-outfit",
+      "name": "Comfy outfit for the flight",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "flying"
+      },
+      "style_min": "balanced",
+      "tags": [
+        "flying",
+        "travel_day"
+      ]
+    },
+    {
+      "id": "clothing-lounge",
+      "name": "Lounge clothes",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "staying_in",
+            "has": "rental"
+          },
+          {
+            "fact": "staying_in",
+            "has": "family_friends"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "rental",
+        "family"
+      ]
+    },
+    {
+      "id": "clothing-shoes",
+      "name": "Everyday shoes",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics",
+        "shoes"
+      ]
+    },
+    {
+      "id": "clothing-shoes-spare",
+      "name": "Second pair of shoes",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "balanced",
+      "tags": [
+        "shoes"
+      ]
+    },
+    {
+      "id": "clothing-sandals",
+      "name": "Sandals or flip-flops",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "warm"
+            ]
+          },
+          {
+            "any": [
+              {
+                "fact": "doing",
+                "has": "beach"
+              },
+              {
+                "fact": "doing",
+                "has": "swimming"
+              }
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "warm",
+        "beach",
+        "shoes"
+      ]
+    },
+    {
+      "id": "clothing-sun-hat",
+      "name": "Sun hat",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "warm"
+            ]
+          },
+          {
+            "any": [
+              {
+                "fact": "doing",
+                "has": "beach"
+              },
+              {
+                "fact": "doing",
+                "has": "swimming"
+              }
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "warm",
+        "sun"
+      ]
+    },
+    {
+      "id": "clothing-sunglasses",
+      "name": "Sunglasses",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "sun"
+      ]
+    },
+    {
+      "id": "clothing-rain-jacket",
+      "name": "Rain jacket",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "wet_days_per_week_min": 3
+      },
+      "style_min": "light",
+      "tags": [
+        "rain"
+      ]
+    },
+    {
+      "id": "clothing-warm-coat",
+      "name": "Warm coat",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "climate": [
+          "cold"
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "cold"
+      ]
+    },
+    {
+      "id": "clothing-snowsuit",
+      "name": "Snowsuit or bunting",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "climate": [
+          "cold"
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "cold",
+        "kids"
+      ]
+    },
+    {
+      "id": "clothing-warm-layers",
+      "name": "Warm layers (fleece or sweater)",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 3
+      },
+      "when": {
+        "climate": [
+          "cold"
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "cold",
+        "layers"
+      ]
+    },
+    {
+      "id": "clothing-base-layers",
+      "name": "Base layers",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 3
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "cold"
+            ]
+          },
+          {
+            "fact": "doing",
+            "has": "skiing"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "cold",
+        "ski",
+        "layers"
+      ]
+    },
+    {
+      "id": "clothing-winter-hat",
+      "name": "Winter hat",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "cold"
+            ]
+          },
+          {
+            "fact": "doing",
+            "has": "skiing"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "cold",
+        "ski"
+      ]
+    },
+    {
+      "id": "clothing-gloves",
+      "name": "Gloves or mittens",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "cold"
+            ]
+          },
+          {
+            "fact": "doing",
+            "has": "skiing"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "cold",
+        "ski"
+      ]
+    },
+    {
+      "id": "clothing-warm-socks",
+      "name": "Warm socks",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 2
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "cold"
+            ]
+          },
+          {
+            "fact": "doing",
+            "has": "skiing"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "cold",
+        "ski"
+      ]
+    },
+    {
+      "id": "clothing-snow-boots",
+      "name": "Snow boots",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "climate": [
+          "cold"
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "cold",
+        "shoes"
+      ]
+    },
+    {
+      "id": "clothing-dressy-outfit",
+      "name": "Dressy outfit",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 6
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "nice_dinners"
+          },
+          {
+            "fact": "dress_code",
+            "in": [
+              "formal",
+              "smart_casual"
+            ]
+          },
+          {
+            "fact": "staying_in",
+            "has": "cruise"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "dressy",
+        "event"
+      ]
+    },
+    {
+      "id": "clothing-dressy-shoes",
+      "name": "Dressy shoes",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "nice_dinners"
+          },
+          {
+            "fact": "dress_code",
+            "in": [
+              "formal",
+              "smart_casual"
+            ]
+          },
+          {
+            "fact": "staying_in",
+            "has": "cruise"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "dressy",
+        "event",
+        "shoes"
+      ]
+    },
+    {
+      "id": "clothing-formal-outfit",
+      "name": "Formal outfit (suit or dress)",
+      "category": "clothing",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "dress_code",
+            "in": [
+              "formal"
+            ]
+          },
+          {
+            "fact": "staying_in",
+            "has": "cruise"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "formal",
+        "event"
+      ]
+    },
+    {
+      "id": "toiletries-toothbrush",
+      "name": "Toothbrush",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "toiletries-toothpaste",
+      "name": "Toothpaste",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "toiletries-kit",
+      "name": "Toiletry kit (deodorant, skin care, razor)",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "toiletries-shampoo",
+      "name": "Shampoo and body wash",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "not": {
+          "fact": "staying_in",
+          "has": "hotel"
+        }
+      },
+      "style_min": "balanced",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "toiletries-travel-sizes",
+      "name": "Travel-size liquids (100 ml or less)",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "getting_there",
+            "has": "flying"
+          },
+          {
+            "fact": "luggage",
+            "in": [
+              "carry_on_only"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "flying",
+        "carry_on"
+      ]
+    },
+    {
+      "id": "toiletries-liquids-bag",
+      "name": "Clear liquids bag",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_person_shared",
+        "per": 2
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "flying"
+      },
+      "style_min": "light",
+      "tags": [
+        "flying",
+        "travel_day"
+      ]
+    },
+    {
+      "id": "toiletries-hairbrush",
+      "name": "Hairbrush and hair ties",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "toiletries-medicines",
+      "name": "Personal medicines",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "toiletries-first-aid",
+      "name": "First aid basics (bandages, thermometer)",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "balanced",
+      "tags": [
+        "basics"
+      ]
+    },
+    {
+      "id": "toiletries-sunscreen",
+      "name": "Sunscreen",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "warm"
+            ]
+          },
+          {
+            "any": [
+              {
+                "fact": "doing",
+                "has": "beach"
+              },
+              {
+                "fact": "doing",
+                "has": "swimming"
+              }
+            ]
+          },
+          {
+            "fact": "doing",
+            "has": "skiing"
+          },
+          {
+            "fact": "doing",
+            "has": "hiking"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "sun",
+        "warm",
+        "beach",
+        "ski"
+      ]
+    },
+    {
+      "id": "toiletries-insect-repellent",
+      "name": "Insect repellent",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "staying_in",
+            "has": "camping"
+          },
+          {
+            "fact": "doing",
+            "has": "hiking"
+          },
+          {
+            "all": [
+              {
+                "climate": [
+                  "warm"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "fact": "doing",
+                    "has": "beach"
+                  },
+                  {
+                    "fact": "doing",
+                    "has": "swimming"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "style_min": "ready",
+      "tags": [
+        "warm",
+        "camping",
+        "hike"
+      ]
+    },
+    {
+      "id": "toiletries-diapers",
+      "name": "Diapers",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "per_night_child",
+        "per_day": 5,
+        "per_night": 1
+      },
+      "when": {
+        "any": [
+          {
+            "age_band": [
+              "under1"
+            ]
+          },
+          {
+            "not": {
+              "fact": "pull_ups",
+              "in": [
+                "nights",
+                "day_and_night",
+                "no"
+              ]
+            }
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "diapers"
+      ]
+    },
+    {
+      "id": "toiletries-pull-ups",
+      "name": "Pull-ups",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12"
+      ],
+      "quantity": {
+        "rule": "per_night_child",
+        "per_day": 4,
+        "per_night": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "pull_ups",
+            "in": [
+              "nights",
+              "day_and_night"
+            ]
+          },
+          {
+            "fact": "travels_with",
+            "has": "pull_ups"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "kids",
+        "diapers"
+      ]
+    },
+    {
+      "id": "toiletries-wipes",
+      "name": "Wipes (packs)",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 10
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "diapers"
+      ]
+    },
+    {
+      "id": "toiletries-diaper-cream",
+      "name": "Diaper cream",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "diapers"
+      ]
+    },
+    {
+      "id": "toiletries-changing-pad",
+      "name": "Portable changing pad",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "diapers"
+      ]
+    },
+    {
+      "id": "toiletries-diaper-sacks",
+      "name": "Diaper disposal bags",
+      "category": "toiletries",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "balanced",
+      "tags": [
+        "baby",
+        "diapers"
+      ]
+    },
+    {
+      "id": "toiletries-kids-bath",
+      "name": "Kids shampoo and wash",
+      "category": "toiletries",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "balanced",
+      "tags": [
+        "kids"
+      ]
+    },
+    {
+      "id": "sleep-sound-machine",
+      "name": "Sound machine",
+      "category": "sleep_comfort",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "sleep"
+      ]
+    },
+    {
+      "id": "sleep-blackout-shade",
+      "name": "Blackout shade or tent",
+      "category": "sleep_comfort",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "travels_with",
+        "has": "blackout_shade"
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "sleep"
+      ]
+    },
+    {
+      "id": "sleep-travel-crib",
+      "name": "Travel crib",
+      "category": "sleep_comfort",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "travels_with",
+            "has": "travel_crib"
+          },
+          {
+            "fact": "sleeping",
+            "in": [
+              "travel_crib"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "sleep"
+      ]
+    },
+    {
+      "id": "sleep-crib-sheets",
+      "name": "Crib sheets",
+      "category": "sleep_comfort",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 2
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "travels_with",
+            "has": "travel_crib"
+          },
+          {
+            "fact": "sleeping",
+            "in": [
+              "travel_crib"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "sleep"
+      ]
+    },
+    {
+      "id": "sleep-sleep-sack",
+      "name": "Sleep sack",
+      "category": "sleep_comfort",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "sleep"
+      ]
+    },
+    {
+      "id": "sleep-comfort-item",
+      "name": "Comfort item (lovey or blanket)",
+      "category": "sleep_comfort",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "kids",
+        "sleep"
+      ]
+    },
+    {
+      "id": "sleep-pacifiers",
+      "name": "Pacifiers",
+      "category": "sleep_comfort",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 2
+      },
+      "style_min": "balanced",
+      "tags": [
+        "baby"
+      ]
+    },
+    {
+      "id": "sleep-toys",
+      "name": "A few toys and books",
+      "category": "sleep_comfort",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "kids"
+      ]
+    },
+    {
+      "id": "sleep-games",
+      "name": "Board games or cards",
+      "category": "sleep_comfort",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "staying_in",
+            "has": "rental"
+          },
+          {
+            "fact": "staying_in",
+            "has": "family_friends"
+          },
+          {
+            "fact": "staying_in",
+            "has": "camping"
+          }
+        ]
+      },
+      "style_min": "ready",
+      "tags": [
+        "rental",
+        "family"
+      ]
+    },
+    {
+      "id": "activities-swimsuit",
+      "name": "Swimsuit",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "beach"
+          },
+          {
+            "fact": "doing",
+            "has": "swimming"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "beach",
+        "swim"
+      ]
+    },
+    {
+      "id": "activities-swimsuit-second",
+      "name": "Second swimsuit",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "beach"
+          },
+          {
+            "fact": "doing",
+            "has": "swimming"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "beach",
+        "swim"
+      ]
+    },
+    {
+      "id": "activities-swim-diapers",
+      "name": "Swim diapers",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 3
+      },
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "fact": "doing",
+                "has": "beach"
+              },
+              {
+                "fact": "doing",
+                "has": "swimming"
+              }
+            ]
+          },
+          {
+            "age_band": [
+              "under1",
+              "1to2"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "beach",
+        "swim",
+        "baby"
+      ]
+    },
+    {
+      "id": "activities-sun-shirt",
+      "name": "Sun shirt (rash guard)",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "beach"
+          },
+          {
+            "fact": "doing",
+            "has": "swimming"
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "beach",
+        "swim",
+        "sun",
+        "kids"
+      ]
+    },
+    {
+      "id": "activities-cover-up",
+      "name": "Cover-up or wrap",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "beach"
+          },
+          {
+            "fact": "doing",
+            "has": "swimming"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "beach"
+      ]
+    },
+    {
+      "id": "activities-beach-towels",
+      "name": "Beach towels",
+      "category": "activities",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_person_shared",
+        "per": 1
+      },
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "fact": "doing",
+                "has": "beach"
+              },
+              {
+                "fact": "doing",
+                "has": "swimming"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "fact": "staying_in",
+                "has": "camping"
+              },
+              {
+                "fact": "staying_in",
+                "has": "rental"
+              }
+            ]
+          }
+        ]
+      },
+      "style_min": "ready",
+      "tags": [
+        "beach"
+      ]
+    },
+    {
+      "id": "activities-beach-toys",
+      "name": "Sand toys",
+      "category": "activities",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "doing",
+        "has": "beach"
+      },
+      "style_min": "ready",
+      "tags": [
+        "beach",
+        "kids"
+      ]
+    },
+    {
+      "id": "activities-ski-jacket",
+      "name": "Ski jacket",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "doing",
+        "has": "skiing"
+      },
+      "style_min": "light",
+      "tags": [
+        "ski"
+      ]
+    },
+    {
+      "id": "activities-ski-pants",
+      "name": "Ski pants or bib",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "doing",
+        "has": "skiing"
+      },
+      "style_min": "light",
+      "tags": [
+        "ski"
+      ]
+    },
+    {
+      "id": "activities-goggles",
+      "name": "Ski goggles",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "doing",
+        "has": "skiing"
+      },
+      "style_min": "light",
+      "tags": [
+        "ski"
+      ]
+    },
+    {
+      "id": "activities-helmet",
+      "name": "Ski or snowboard helmet",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "doing",
+            "has": "skiing"
+          },
+          {
+            "fact": "ski_gear",
+            "in": [
+              "own"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "ski"
+      ]
+    },
+    {
+      "id": "activities-skis",
+      "name": "Skis or snowboard, with boots",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "doing",
+            "has": "skiing"
+          },
+          {
+            "fact": "ski_gear",
+            "in": [
+              "own"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "ski"
+      ]
+    },
+    {
+      "id": "activities-hydration-pack",
+      "name": "Small hydration pack",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "skiing"
+          },
+          {
+            "fact": "hikes",
+            "in": [
+              "day_hikes"
+            ]
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "ski",
+        "hike"
+      ]
+    },
+    {
+      "id": "activities-hiking-shoes",
+      "name": "Hiking shoes",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "doing",
+            "has": "hiking"
+          },
+          {
+            "not": {
+              "fact": "hikes",
+              "in": [
+                "short_walks"
+              ]
+            }
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "hike",
+        "shoes"
+      ]
+    },
+    {
+      "id": "activities-day-pack",
+      "name": "Day backpack",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "balanced",
+      "tags": [
+        "basics",
+        "hike",
+        "sightseeing"
+      ]
+    },
+    {
+      "id": "activities-water-bottle",
+      "name": "Refillable water bottle",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "climate": [
+              "warm"
+            ]
+          },
+          {
+            "fact": "doing",
+            "has": "hiking"
+          },
+          {
+            "fact": "doing",
+            "has": "theme_park"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "warm",
+        "hike",
+        "theme_park"
+      ]
+    },
+    {
+      "id": "activities-poncho",
+      "name": "Rain poncho",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "doing",
+        "has": "theme_park"
+      },
+      "style_min": "balanced",
+      "tags": [
+        "theme_park",
+        "rain"
+      ]
+    },
+    {
+      "id": "activities-tent",
+      "name": "Tent",
+      "category": "activities",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_person_shared",
+        "per": 4
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "staying_in",
+            "has": "camping"
+          },
+          {
+            "not": {
+              "fact": "camping_gear",
+              "in": [
+                "provided"
+              ]
+            }
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "camping"
+      ]
+    },
+    {
+      "id": "activities-sleeping-bag",
+      "name": "Sleeping bag",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "staying_in",
+            "has": "camping"
+          },
+          {
+            "not": {
+              "fact": "camping_gear",
+              "in": [
+                "provided"
+              ]
+            }
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "camping"
+      ]
+    },
+    {
+      "id": "activities-sleeping-pad",
+      "name": "Sleeping pad",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "staying_in",
+            "has": "camping"
+          },
+          {
+            "not": {
+              "fact": "camping_gear",
+              "in": [
+                "provided"
+              ]
+            }
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "camping"
+      ]
+    },
+    {
+      "id": "activities-headlamp",
+      "name": "Headlamp",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "staying_in",
+        "has": "camping"
+      },
+      "style_min": "light",
+      "tags": [
+        "camping"
+      ]
+    },
+    {
+      "id": "activities-camp-kitchen",
+      "name": "Camp stove and cook kit",
+      "category": "activities",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "staying_in",
+            "has": "camping"
+          },
+          {
+            "not": {
+              "fact": "camping_gear",
+              "in": [
+                "provided"
+              ]
+            }
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "camping"
+      ]
+    },
+    {
+      "id": "activities-camp-chairs",
+      "name": "Camp chairs",
+      "category": "activities",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_person_shared",
+        "per": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "staying_in",
+            "has": "camping"
+          },
+          {
+            "not": {
+              "fact": "camping_gear",
+              "in": [
+                "provided"
+              ]
+            }
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "camping"
+      ]
+    },
+    {
+      "id": "activities-bath-towels",
+      "name": "Bath towels",
+      "category": "activities",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_person_shared",
+        "per": 1
+      },
+      "when": {
+        "fact": "staying_in",
+        "has": "camping"
+      },
+      "style_min": "light",
+      "tags": [
+        "camping"
+      ]
+    },
+    {
+      "id": "activities-lanyard",
+      "name": "Cruise card lanyard",
+      "category": "activities",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "staying_in",
+        "has": "cruise"
+      },
+      "style_min": "balanced",
+      "tags": [
+        "cruise"
+      ]
+    },
+    {
+      "id": "travel-phone-charger",
+      "name": "Phone charger",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "basics",
+        "tech"
+      ]
+    },
+    {
+      "id": "travel-plug-adapter",
+      "name": "Plug adapter",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "per_person_shared",
+        "per": 2
+      },
+      "when": {
+        "abroad": true
+      },
+      "style_min": "light",
+      "tags": [
+        "abroad",
+        "tech"
+      ]
+    },
+    {
+      "id": "travel-power-bank",
+      "name": "Power bank",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "flying"
+      },
+      "style_min": "ready",
+      "tags": [
+        "flying",
+        "tech"
+      ]
+    },
+    {
+      "id": "travel-tablet",
+      "name": "Tablet with downloads, and charger",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "getting_there",
+            "has": "flying"
+          },
+          {
+            "fact": "getting_there",
+            "has": "driving"
+          },
+          {
+            "fact": "getting_there",
+            "has": "train"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "flying",
+        "driving",
+        "tech"
+      ]
+    },
+    {
+      "id": "travel-headphones",
+      "name": "Headphones",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "flying"
+      },
+      "style_min": "balanced",
+      "tags": [
+        "flying",
+        "tech"
+      ]
+    },
+    {
+      "id": "travel-snacks",
+      "name": "Snacks for the journey",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "travel_day",
+        "food"
+      ]
+    },
+    {
+      "id": "travel-bookings",
+      "name": "Bookings saved offline (hotels, cars, tickets)",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "balanced",
+      "tags": [
+        "travel_day"
+      ]
+    },
+    {
+      "id": "travel-diaper-bag",
+      "name": "Diaper bag",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "travel_day"
+      ]
+    },
+    {
+      "id": "travel-spare-clothes-kid",
+      "name": "Spare outfit in the day bag",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "flying"
+      },
+      "style_min": "light",
+      "tags": [
+        "flying",
+        "kids",
+        "travel_day"
+      ]
+    },
+    {
+      "id": "travel-spare-shirt",
+      "name": "Spare shirt in the carry-on",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "flying"
+      },
+      "style_min": "balanced",
+      "tags": [
+        "flying",
+        "travel_day"
+      ]
+    },
+    {
+      "id": "travel-plane-toys",
+      "name": "New toys for the flight",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "flying"
+      },
+      "style_min": "balanced",
+      "tags": [
+        "flying",
+        "kids"
+      ]
+    },
+    {
+      "id": "travel-stroller",
+      "name": "Stroller",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "travels_with",
+            "has": "stroller"
+          },
+          {
+            "fact": "getting_around",
+            "in": [
+              "stroller",
+              "mix"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "kids"
+      ]
+    },
+    {
+      "id": "travel-stroller-cover",
+      "name": "Stroller weather cover",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "fact": "travels_with",
+                "has": "stroller"
+              },
+              {
+                "fact": "getting_around",
+                "in": [
+                  "stroller",
+                  "mix"
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "climate": [
+                  "cold"
+                ]
+              },
+              {
+                "wet_days_per_week_min": 3
+              }
+            ]
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "baby",
+        "cold",
+        "rain"
+      ]
+    },
+    {
+      "id": "travel-carrier",
+      "name": "Baby carrier",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_around",
+        "in": [
+          "carrier",
+          "mix"
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "baby"
+      ]
+    },
+    {
+      "id": "travel-car-seat",
+      "name": "Car seat",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "travels_with",
+            "has": "car_seat"
+          },
+          {
+            "fact": "car_seats",
+            "in": [
+              "bringing"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "kids",
+        "driving"
+      ]
+    },
+    {
+      "id": "travel-motion-bands",
+      "name": "Motion sickness bands",
+      "category": "travel_day",
+      "scope": "person",
+      "age_bands": [
+        "3to5",
+        "6to12"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "getting_there",
+            "has": "train"
+          },
+          {
+            "fact": "getting_there",
+            "has": "ferry"
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "train",
+        "ferry",
+        "kids"
+      ]
+    },
+    {
+      "id": "travel-car-charger",
+      "name": "Car phone charger",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "driving"
+      },
+      "style_min": "light",
+      "tags": [
+        "driving",
+        "tech"
+      ]
+    },
+    {
+      "id": "travel-car-kit",
+      "name": "Car kit (paper towels, trash bags)",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "getting_there",
+        "has": "driving"
+      },
+      "style_min": "balanced",
+      "tags": [
+        "driving"
+      ]
+    },
+    {
+      "id": "travel-snow-brush",
+      "name": "Snow brush and ice scraper",
+      "category": "travel_day",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "getting_there",
+            "has": "driving"
+          },
+          {
+            "climate": [
+              "cold"
+            ]
+          }
+        ]
+      },
+      "style_min": "light",
+      "tags": [
+        "driving",
+        "cold"
+      ]
+    },
+    {
+      "id": "other-formula",
+      "name": "Formula",
+      "category": "other",
+      "scope": "person",
+      "age_bands": [
+        "under1"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "food"
+      ]
+    },
+    {
+      "id": "other-bottles",
+      "name": "Bottles",
+      "category": "other",
+      "scope": "person",
+      "age_bands": [
+        "under1"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 3
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "food"
+      ]
+    },
+    {
+      "id": "other-baby-food",
+      "name": "Baby food pouches",
+      "category": "other",
+      "scope": "person",
+      "age_bands": [
+        "under1"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "balanced",
+      "tags": [
+        "baby",
+        "food"
+      ]
+    },
+    {
+      "id": "other-cups",
+      "name": "Sippy or straw cups",
+      "category": "other",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 2
+      },
+      "style_min": "light",
+      "tags": [
+        "kids",
+        "food"
+      ]
+    },
+    {
+      "id": "other-bibs",
+      "name": "Bibs",
+      "category": "other",
+      "scope": "person",
+      "age_bands": [
+        "under1",
+        "1to2"
+      ],
+      "quantity": {
+        "rule": "per_n_days",
+        "k": 2
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "food"
+      ]
+    },
+    {
+      "id": "other-kid-snacks",
+      "name": "Snacks for little ones",
+      "category": "other",
+      "scope": "person",
+      "age_bands": [
+        "1to2",
+        "3to5",
+        "6to12"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "style_min": "light",
+      "tags": [
+        "kids",
+        "food"
+      ]
+    },
+    {
+      "id": "other-feeding-chair",
+      "name": "Portable high chair",
+      "category": "other",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "fact": "travels_with",
+        "has": "high_chair"
+      },
+      "style_min": "light",
+      "tags": [
+        "baby",
+        "food"
+      ]
+    },
+    {
+      "id": "other-umbrella",
+      "name": "Umbrella",
+      "category": "other",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "wet_days_per_week_min": 2
+      },
+      "style_min": "light",
+      "tags": [
+        "rain"
+      ]
+    },
+    {
+      "id": "other-laundry-kit",
+      "name": "Laundry pods and a laundry bag",
+      "category": "other",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "all": [
+          {
+            "fact": "laundry",
+            "in": [
+              "once",
+              "weekly",
+              "whenever"
+            ]
+          },
+          {
+            "not": {
+              "fact": "staying_in",
+              "has": "rental"
+            }
+          },
+          {
+            "not": {
+              "fact": "staying_in",
+              "has": "family_friends"
+            }
+          }
+        ]
+      },
+      "style_min": "balanced",
+      "tags": [
+        "laundry"
+      ]
+    },
+    {
+      "id": "other-extra-bag",
+      "name": "Foldable extra bag for shopping",
+      "category": "other",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "nights": {
+          "min": 8
+        }
+      },
+      "style_min": "balanced",
+      "tags": [
+        "long_trip"
+      ]
+    },
+    {
+      "id": "other-wet-bag",
+      "name": "Wet bag for swimsuits",
+      "category": "other",
+      "scope": "shared",
+      "age_bands": [
+        "under1",
+        "1to2",
+        "3to5",
+        "6to12",
+        "13to17",
+        "adult"
+      ],
+      "quantity": {
+        "rule": "fixed",
+        "n": 1
+      },
+      "when": {
+        "any": [
+          {
+            "fact": "doing",
+            "has": "beach"
+          },
+          {
+            "fact": "doing",
+            "has": "swimming"
+          }
+        ]
+      },
+      "style_min": "ready",
+      "tags": [
+        "beach",
+        "swim"
+      ]
+    }
+  ]
+}
