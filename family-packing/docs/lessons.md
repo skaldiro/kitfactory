@@ -6,3 +6,4 @@ Format: `- YYYY-MM-DD | what to do (or never do), and why | PR or issue`
 
 - 2026-11-21 | The Claude Project's synced copy of this repo lagged GitHub by days (it still showed decisions.md and plan.md after they were removed). When repo state matters, read GitHub, not the Project's synced copy. | harness PR
 - 2026-11-22 | On a new Mac, install the GitHub CLI and sign in (`gh auth login`, then `gh auth setup-git`) before the first session. Without it, session-start can't read the issue, CI or open PRs, and `git pull` fails; W2-07 lost its start to this. Sign-ins that need a browser work as device codes (`gh auth login --web`, `eas login --device`), since founders can't type into Claude's terminal tabs. | W2-07
+- 2026-12-13 | On a new Mac, open Xcode once and let it finish installing components before a session that needs the iOS Simulator or Swift. Until then both fail with a license or first-launch error, and W3-06 lost its simulator run to this. | W3-06

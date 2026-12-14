@@ -17,6 +17,7 @@ const config: ExpoConfig = {
   owner: 'kitfactory',
   version: '1.0.0',
   orientation: 'portrait',
+  // Icons and splash are rendered from Logo A by scripts/make-app-icons.mjs (W3-06).
   icon: './assets/images/icon.png',
   scheme: 'kitmunk',
   userInterfaceStyle: 'light',
@@ -28,7 +29,6 @@ const config: ExpoConfig = {
     adaptiveIcon: {
       backgroundColor: tokens.color.flare,
       foregroundImage: './assets/images/android-icon-foreground.png',
-      backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
@@ -49,7 +49,8 @@ const config: ExpoConfig = {
       {
         backgroundColor: tokens.color.mist,
         image: './assets/images/splash-icon.png',
-        imageWidth: 76,
+        // The rounded flare tile, as on light grounds (design/system/assets/Logos/README.md).
+        imageWidth: 96,
       },
     ],
   ],
