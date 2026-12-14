@@ -17,6 +17,9 @@ const config: ExpoConfig = {
   owner: 'kitfactory',
   version: '1.0.0',
   orientation: 'portrait',
+  // Phones only (decision 9); web is Later (decision 12). Keeps `expo export`
+  // and `eas update` from bundling web, where expo-sqlite needs a wasm asset.
+  platforms: ['ios', 'android'],
   // Icons and splash are rendered from Logo A by scripts/make-app-icons.mjs (W3-06).
   icon: './assets/images/icon.png',
   scheme: 'kitmunk',

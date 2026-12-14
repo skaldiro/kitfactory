@@ -51,3 +51,9 @@ describe('app icon and splash', () => {
     for (const path of paths) expect(existsSync(join(__dirname, path!))).toBe(true);
   });
 });
+
+describe('platforms', () => {
+  it('builds and publishes phones only: web is Later (decisions 9 and 12)', () => {
+    expect(config.platforms).toEqual(['ios', 'android']);
+  });
+});
