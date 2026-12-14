@@ -45,17 +45,6 @@ input::placeholder{color:#56665F}
 
 <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #56665F">Removing a bag never removes what's in it.</p>
 
-<sc-if value="{{showTip}}" hint-placeholder-val="{{ true }}">
-<div style="border: 1.5px dashed #FF5B23; background: #FFF9F6; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #B23A0B"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.5" transform="rotate(45 12 12)" fill="#FF5B23"></rect><circle cx="12" cy="12" r="2.6" fill="#0E2A23"></circle></svg>Scout suggests</span>
-<span style="font-size: 14px; line-height: 1.4">Two train days. A small backpack for Ivy keeps her bunny and snacks close.</span>
-<div style="display: flex; gap: 8px">
-<button type="button" onClick="{{addTip}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #0E2A23; color: #EEF1EA; font: 700 14px Archivo, system-ui, sans-serif; cursor: pointer">Add it</button>
-<button type="button" onClick="{{hideTip}}" style="height: 44px; padding: 0 16px; box-sizing: border-box; border: 1.5px solid #7D8B85; border-radius: 14px; background: #FFFFFF; color: #0E2A23; font: 700 14px Archivo, system-ui, sans-serif; cursor: pointer">No thanks</button>
-</div>
-</div>
-</sc-if>
-
 <a href="Bags.dc.html" style="margin-top: auto; height: 56px; border-radius: 14px; background: #0E2A23; color: #EEF1EA; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">Done</a>
 </section>
 </div>
@@ -66,8 +55,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      bags: [{ name: 'Checked case', kind: 'Checked' }, { name: 'Carry-on', kind: 'Carry-on' }, { name: "Leo's backpack", kind: 'Backpack' }, { name: 'Day bag', kind: 'Backpack' }],
-      tip: true
+      bags: [{ name: 'Checked case', kind: 'Checked' }, { name: 'Carry-on', kind: 'Carry-on' }, { name: "Leo's backpack", kind: 'Backpack' }, { name: 'Day bag', kind: 'Backpack' }]
     };
   }
   renderVals() {
@@ -81,10 +69,7 @@ class Component extends DCLogic {
         cycle: () => setAt(i, { ...b, kind: KB_KINDS[(KB_KINDS.indexOf(b.kind) + 1) % KB_KINDS.length] }),
         remove: () => this.setState({ bags: s.bags.filter((x, j) => j !== i) })
       })),
-      add: () => this.setState({ bags: s.bags.concat({ name: '', kind: 'Carry-on' }) }),
-      showTip: s.tip,
-      addTip: () => this.setState({ bags: s.bags.concat({ name: "Ivy's backpack", kind: 'Backpack' }), tip: false }),
-      hideTip: () => this.setState({ tip: false })
+      add: () => this.setState({ bags: s.bags.concat({ name: '', kind: 'Carry-on' }) })
     };
   }
 }

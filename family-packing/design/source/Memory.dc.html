@@ -40,17 +40,6 @@ input::placeholder{color:#56665F}
 
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 96px">
 
-<sc-if value="{{showPend}}" hint-placeholder-val="{{ true }}">
-<section style="flex: none; border: 1.5px dashed #FF5B23; background: #FFF9F6; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #B23A0B"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.5" transform="rotate(45 12 12)" fill="#FF5B23"></rect><circle cx="12" cy="12" r="2.6" fill="#0E2A23"></circle></svg>Waiting for your OK</span>
-<p style="margin: 0; font-size: 14px; line-height: 1.4">You removed the kids' umbrella from your last 3 trips. Stop suggesting it?</p>
-<div style="display: flex; gap: 8px">
-<button type="button" onClick="{{stop}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #0E2A23; color: #EEF1EA; font: 700 14px Archivo, system-ui, sans-serif; cursor: pointer">Stop suggesting</button>
-<button type="button" onClick="{{keep}}" style="height: 44px; padding: 0 16px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #7D8B85; background: #FFFFFF; color: #0E2A23; font: 700 14px Archivo, system-ui, sans-serif; cursor: pointer">Keep it</button>
-</div>
-</section>
-</sc-if>
-
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
 <section style="flex: none; background: #FFFFFF; border-radius: 22px; padding: 12px 4px 4px 16px; display: flex; flex-direction: column">
 <div style="display: flex; align-items: center; gap: 8px; padding-bottom: 6px">
@@ -104,7 +93,7 @@ const KM_MEM = [
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { who: 'all', q: '', gone: {}, last: null, pend: true };
+    this.state = { who: 'all', q: '', gone: {}, last: null };
   }
   renderVals() {
     const s = this.state;
@@ -127,8 +116,6 @@ class Component extends DCLogic {
         const n = w[0] === 'all' ? live.length : live.filter((m) => m[1] === w[0]).length;
         return { label: w[1] + ' ' + n, dot: on && w[0] === 'U' ? '#EEF1EA' : w[2], pressed: on ? 'true' : 'false', bg: on ? '#0E2A23' : '#FFFFFF', fg: on ? '#EEF1EA' : '#0E2A23', bd: on ? '#0E2A23' : '#7D8B85', pick: () => this.setState({ who: w[0] }) };
       }),
-      showPend: s.pend && s.who === 'all' && !q,
-      stop: () => this.setState({ pend: false }), keep: () => this.setState({ pend: false }),
       groups, empty: groups.length === 0,
       hasToast: !!lastM,
       toast: lastM ? 'Forgot: ' + lastM[2] : '',

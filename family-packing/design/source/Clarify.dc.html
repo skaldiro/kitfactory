@@ -17,77 +17,96 @@ a:hover{color:#0E2A23}
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 16px 16px 22px; display: flex; flex-direction: column; overflow: hidden; background: #EEF1EA; color: #0E2A23; font-family: Archivo, system-ui, sans-serif">
 
-<header style="flex: none; height: 48px; display: flex; align-items: center; gap: 14px">
+<header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px">
 <a href="Describe.dc.html" aria-label="Back to trip basics" style="width: 44px; height: 44px; flex: none; border-radius: 999px; background: #FFFFFF; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
-<div style="flex: 1; display: flex; gap: 6px">
-<sc-for list="{{segs}}" as="g" hint-placeholder-count="3"><span style="flex: 1; height: 4px; border-radius: 999px; background: {{g.bg}}"></span></sc-for>
+<div role="progressbar" aria-label="{{stepAria}}" aria-valuemin="0" aria-valuemax="{{total}}" aria-valuenow="{{done}}" style="flex: 1; display: flex; gap: 4px">
+<sc-for list="{{segs}}" as="g" hint-placeholder-count="6"><span style="flex: 1; height: 4px; border-radius: 999px; background: {{g.bg}}"></span></sc-for>
 </div>
-<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">{{stepLabel}}</span>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{skipRest}}" style="height: 44px; flex: none; padding: 0 4px; border: 0; background: transparent; font: 600 14px Archivo, system-ui, sans-serif; color: #0E2A23; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Skip the rest</button>
+</sc-if>
+<sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
+<span style="flex: none; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">Done</span>
+</sc-if>
 </header>
 
-<section style="flex: none; margin-top: 12px; background: #0E2A23; color: #EEF1EA; border-radius: 22px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+
+<section aria-label="Usual weather for your dates" style="flex: none; margin-top: 12px; background: #0E2A23; color: #EEF1EA; border-radius: 22px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9FB5AC"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.5" transform="rotate(45 12 12)" fill="#FF5B23"></rect><circle cx="12" cy="12" r="2.6" fill="#0E2A23"></circle></svg>Usual weather for your dates</span>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #B6C8C0">Rome · Nov 20–23</span><span style="font-size: 28px; line-height: 1; font-weight: 900; font-stretch: 62.5%">46–60°F</span></div>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #B6C8C0">Florence · 23–26</span><span style="font-size: 28px; line-height: 1; font-weight: 900; font-stretch: 62.5%">42–56°F</span></div>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #B6C8C0">Cinque Terre · 26–29</span><span style="font-size: 28px; line-height: 1; font-weight: 900; font-stretch: 62.5%">47–58°F</span></div>
+<sc-for list="{{wx}}" as="w" hint-placeholder-count="3">
+<div role="group" aria-label="{{w.aria}}" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #B6C8C0">{{w.where}}</span><span style="font-size: 12px; font-weight: 600; color: #EEF1EA">Usually</span><span style="font-size: 28px; line-height: 1; font-weight: 900; font-stretch: 62.5%">{{w.range}}</span></div>
+</sc-for>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #B6C8C0">Cool with likely rain. I'll pack layers and rain shells.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #B6C8C0">Usually cool in late November, with rain about 2 days a week. I'll pack layers and rain shells. An average for these dates, not a forecast.</p>
 </section>
 
-<div style="flex: none; margin-top: 10px; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{hasAnswered}}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; margin-top: 10px; background: #FFFFFF; border-radius: 14px; padding: 0 4px 0 16px; display: flex; flex-direction: column">
 <sc-for list="{{answered}}" as="r" hint-placeholder-count="1">
-<div style="height: 48px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 4px 0 16px; display: flex; align-items: center; gap: 10px">
-<span style="width: 64px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">{{r.key}}</span>
-<span style="flex: 1; font-size: 16px; font-weight: 600; text-decoration: {{r.deco}}; text-decoration-color: #FF5B23; text-underline-offset: 4px">{{r.value}}</span>
-<button type="button" onClick="{{r.edit}}" style="height: 44px; padding: 0 12px; border: 0; background: transparent; font: 600 14px Archivo, system-ui, sans-serif; color: #0E2A23; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Change</button>
+<div style="height: 44px; box-sizing: border-box; border-bottom: 1px solid {{r.line}}; display: flex; align-items: center; gap: 10px">
+<span style="width: 64px; flex: none; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">{{r.key}}</span>
+<span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{r.deco}}; text-decoration-color: #FF5B23; text-underline-offset: 4px">{{r.value}}</span>
+<sc-if value="{{r.assumed}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; font-weight: 600; color: #B23A0B">Assumed</span></sc-if>
+<button type="button" onClick="{{r.edit}}" aria-label="{{r.editAria}}" style="height: 44px; flex: none; padding: 0 12px; border: 0; background: transparent; font: 600 14px Archivo, system-ui, sans-serif; color: #0E2A23; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Change</button>
 </div>
 </sc-for>
 </div>
+</sc-if>
 
 <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
 <section style="flex: none; margin-top: 20px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">{{stepLabel}}</span>
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #B23A0B"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.5" transform="rotate(45 12 12)" fill="#FF5B23"></rect><circle cx="12" cy="12" r="2.6" fill="#0E2A23"></circle></svg>Asking because {{why}}</span>
-<h1 style="margin: 0; font-size: 40px; line-height: 0.95; font-weight: 900; font-stretch: 62.5%">{{q}}</h1>
+<h1 style="margin: 0; font-size: 36px; line-height: 0.95; font-weight: 900; font-stretch: 62.5%">{{q}}</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.4; color: #56665F">{{sub}}</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
-<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="grid-column: {{o.col}}; height: 96px; box-sizing: border-box; border-radius: 22px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer; font-family: Archivo, system-ui, sans-serif">
-<span style="font-size: 28px; line-height: 1; font-weight: 900; font-stretch: 62.5%">{{o.label}}</span>
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="grid-column: {{o.col}}; height: 88px; box-sizing: border-box; border-radius: 22px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; padding: 12px 16px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer; font-family: Archivo, system-ui, sans-serif">
+<span style="font-size: 26px; line-height: 1; font-weight: 900; font-stretch: 62.5%">{{o.label}}</span>
 <span style="font-size: 14px; color: {{o.sub}}">{{o.detail}}</span>
 </button>
 </sc-for>
 </div>
-<sc-if value="{{hasSkip}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{skip}}" style="align-self: center; height: 44px; padding: 0 16px; border: 0; background: transparent; font: 600 14px Archivo, system-ui, sans-serif; color: #0E2A23; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{skipLabel}}</button>
-</sc-if>
 </section>
 </sc-if>
 
 <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
-<section style="flex: none; margin-top: 20px; background: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<section style="flex: none; margin-top: 16px; background: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #B23A0B"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.5" transform="rotate(45 12 12)" fill="#FF5B23"></rect><circle cx="12" cy="12" r="2.6" fill="#0E2A23"></circle></svg>Scout</span>
 <h1 style="margin: 0; font-size: 40px; line-height: 0.95; font-weight: 900; font-stretch: 62.5%">That's all I need.</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.4; color: #56665F">Underlined in orange means I guessed. You can change it next.</p>
 </section>
-<a href="Review.dc.html" style="flex: none; margin-top: auto; height: 56px; border-radius: 14px; background: #0E2A23; color: #EEF1EA; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 700">Review the trip<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EEF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</sc-if>
+
+</div>
+
+<sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
+<a href="Review.dc.html" style="flex: none; margin-top: 12px; height: 56px; border-radius: 14px; background: #0E2A23; color: #EEF1EA; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 700">Review the trip<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EEF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"startStep":{"editor":"enum","options":["1","2","3","Done"],"default":"2"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"startStep":{"editor":"enum","options":["1","2","3","4","5","6","Done"],"default":"2"},"$preview":{"width":390,"height":844}}'>
+const KB_WX = [['Rome', 'Nov 20–23', 46, 60], ['Florence', 'Nov 23–26', 42, 56], ['Cinque Terre', 'Nov 26–29', 47, 58]];
 const KB_QS = [
   { id: 'around', key: 'Around', why: 'Ivy is 3', q: 'How does Ivy get around on sightseeing days?', sub: 'It changes the shared gear and the day bag.', skip: ['Stroller', "Skip, I'll assume the stroller"], opts: [['Stroller', 'You said she naps in it'], ['Carrier', 'Hands free on stairs'], ['On foot', 'She walks it'], ['A mix', 'Stroller plus carrier']] },
-  { id: 'style', key: 'Style', why: '3 stops, 2 train days', q: 'Three stops in ten days. How do you like to pack?', sub: 'Fewer bags are easier on trains.', skip: ['Balanced', 'Skip, go balanced'], opts: [['Light', 'Carry-ons only'], ['Balanced', 'One checked bag'], ['Ready', 'For anything']] },
-  { id: 'nights', key: 'Nights', why: 'Ivy is 3', q: 'Does Ivy still need pull-ups?', sub: 'So I can count them instead of guessing.', skip: null, opts: [['Nights only', 'About 12 for the trip'], ['Day and night', "I'll count more"], ['Not anymore', 'None packed']] }
+  { id: 'style', key: 'Style', why: 'you have three stops', q: 'Three stops in nine nights. How do you like to pack?', sub: 'Fewer bags are easier on trains.', skip: ['Balanced', 'Skip, go balanced'], opts: [['Light', 'Carry-ons only'], ['Balanced', 'One checked bag'], ['Ready', 'For anything']] },
+  { id: 'nights', key: 'Pull-ups', why: 'Ivy is 3', q: 'Does Ivy still need pull-ups?', sub: 'So I can count them instead of guessing.', skip: ['Nights only', "Skip, I'll pack them for nights"], opts: [['Nights only', 'About 12 for the trip'], ['Day and night', "I'll count more"], ['Not anymore', 'None packed']] },
+  { id: 'leg', key: 'To coast', why: 'you have three stops', q: 'How are you getting from Florence to Cinque Terre?', sub: 'It decides what goes in the travel-day bag.', skip: ['Train', "Skip, I'll assume the train"], opts: [['Flying', 'Liquids bag'], ['Driving', 'Car kit, car seats'], ['Train', 'Snacks, one bag each'], ['Ferry', 'Motion bands for Leo']] },
+  { id: 'stay', key: 'Stay', why: 'you have three stops', q: 'Staying somewhere different in Cinque Terre?', sub: 'A rental means no towels to pack. A hotel means no laundry kit.', skip: ['Hotel', "Skip, I'll assume a hotel"], opts: [['Hotel', 'Towels there'], ['Rental', 'Kitchen, maybe a washer'], ['Family or friends', 'Guest basics'], ['Camping', 'Shared gear']] },
+  { id: 'hikes', key: 'Hikes', why: 'you picked hiking', q: 'What kind of hikes?', sub: 'Trail shoes and day packs, or just good sneakers.', skip: ['Day hikes', "Skip, I'll assume day hikes"], opts: [['Short walks', 'Sneakers are fine'], ['Day hikes', 'Boots, packs, water']] }
 ];
+const KB_N = KB_QS.length;
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    const map = { '1': 0, '2': 1, '3': 2, 'Done': 3 };
+    const map = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, '6': 5, 'Done': KB_N };
     const step = map[props.startStep || '2'] ?? 1;
-    const preset = { around: { v: 'Stroller' }, style: { v: 'Balanced' }, nights: { v: 'Nights only' } };
+    const preset = { around: { v: 'Stroller' }, style: { v: 'Balanced' }, nights: { v: 'Nights only' }, leg: { v: 'Train' }, stay: { v: 'Hotel', assumed: true }, hikes: { v: 'Day hikes' } };
     const answers = {};
     KB_QS.forEach((q, i) => { if (i < step) answers[q.id] = preset[q.id]; });
     this.state = { step, answers };
@@ -95,9 +114,16 @@ class Component extends DCLogic {
   renderVals() {
     const { step, answers } = this.state;
     const cur = KB_QS[step];
-    const answered = KB_QS.map((q, i) => ({ q, i })).filter((x) => answers[x.q.id] && (x.i < step || step === 3)).map((x) => {
+    const go = (a) => this.setState({ answers: a, step: Math.min(KB_N, step + 1) });
+    const rows = KB_QS.map((q, i) => ({ q, i })).filter((x) => answers[x.q.id] && (x.i < step || step === KB_N));
+    const answered = rows.map((x, j) => {
       const a = answers[x.q.id];
-      return { key: x.q.key, value: a.v, deco: a.assumed ? 'underline dashed' : 'none', edit: () => this.setState({ step: x.i }) };
+      return {
+        key: x.q.key, value: a.v, assumed: !!a.assumed, deco: a.assumed ? 'underline dashed' : 'none',
+        line: j === rows.length - 1 ? 'transparent' : '#EDF0EA',
+        editAria: 'Change ' + x.q.key + ', now ' + a.v,
+        edit: () => this.setState({ step: x.i })
+      };
     });
     const n = cur ? cur.opts.length : 0;
     const opts = cur ? cur.opts.map((o, i) => {
@@ -106,22 +132,30 @@ class Component extends DCLogic {
         label: o[0], detail: o[1], pressed: on ? 'true' : 'false',
         col: (n % 2 === 1 && i === n - 1) ? 'span 2' : 'auto',
         bg: on ? '#0E2A23' : '#FFFFFF', fg: on ? '#EEF1EA' : '#0E2A23', bd: on ? '#0E2A23' : '#7D8B85', sub: on ? '#B6C8C0' : '#56665F',
-        pick: () => this.setState({ answers: { ...answers, [cur.id]: { v: o[0] } }, step: Math.min(3, step + 1) })
+        pick: () => go({ ...answers, [cur.id]: { v: o[0] } })
       };
     }) : [];
+    const done = Math.min(step, KB_N);
     return {
-      segs: [0, 1, 2].map((i) => ({ bg: i <= step ? '#0E2A23' : '#D9DFD6' })),
-      stepLabel: step === 3 ? 'Done' : (step + 1) + ' of 3',
-      answered,
+      wx: KB_WX.map((w) => ({ where: w[0] + ' · ' + w[1], range: w[2] + '–' + w[3] + '°F', aria: w[0] + ', ' + w[1] + ': usually ' + w[2] + ' to ' + w[3] + '°F in November' })),
+      segs: KB_QS.map((q, i) => ({ bg: i < step ? '#0E2A23' : (i === step ? '#56665F' : '#D9DFD6') })),
+      total: KB_N, done,
+      stepLabel: cur ? 'Question ' + (step + 1) + ' of ' + KB_N : '',
+      stepAria: cur ? 'Question ' + (step + 1) + ' of ' + KB_N : 'All questions done',
+      answered, hasAnswered: answered.length > 0,
       asking: !!cur,
       finished: !cur,
       why: cur ? cur.why : '',
       q: cur ? cur.q : '',
       sub: cur ? cur.sub : '',
       opts,
-      hasSkip: !!(cur && cur.skip),
-      skipLabel: cur && cur.skip ? cur.skip[1] : '',
-      skip: () => { if (!cur || !cur.skip) return; this.setState({ answers: { ...answers, [cur.id]: { v: cur.skip[0], assumed: true } }, step: Math.min(3, step + 1) }); }
+      skipLabel: cur ? cur.skip[1] : '',
+      skip: () => { if (cur) go({ ...answers, [cur.id]: { v: cur.skip[0], assumed: true } }); },
+      skipRest: () => {
+        const a = { ...answers };
+        KB_QS.forEach((q, i) => { if (i >= step) a[q.id] = { v: q.skip[0], assumed: true }; });
+        this.setState({ answers: a, step: KB_N });
+      }
     };
   }
 }

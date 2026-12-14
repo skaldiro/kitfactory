@@ -2,6 +2,7 @@
 
 One line per merged task, newest first.
 
+- 2026-12-13: W2-31: design export from the Dec 13 canvas: 20 changed artboards and canvas.json in design/source/ (byte-identical to the canvas), their 2x images in design/screens/ from the canvas's own PNG export; the canvas now follows the signed spec (mic only on S02 with V1 and V2, up to 6 questions with usual weather, no bag sort or bag suggestion, no memory pattern card, no Recent feed, archive with undo, admin and member views on S11 and A1, C1 variants per spec); screens.md states and README updated.
 - 2026-11-23: W2-09: spec v2 signed. Every Q1 to Q34 answered in section 1 and applied; decisions 6 to 10, 12, 13, 30, 32 to 34, 36 closed and 37 (household admin), 38 (adults-only accounts), 39 (no health data) added; Decided synced 2026-11-23; dates only (no length mode); Scout writes up to 6 skippable questions; per-day counts without style caps; voice on S02 only (W10-07) with development builds in week 9 (W9-10); free at launch with an access check, usage counts and limits as app settings; architecture.md week 9 development builds.
 - 2026-11-22: W2-10 follow-up: .github/workflows/preview-cleanup.yml deletes a PR's EAS branch pr-<number> when the PR is merged or closed.
 - 2026-11-21: W2-24: the weekly drift audit moves from a scheduled task into the session-start skill (step 5); findings go to the tracker's Drift log tab, the only tracker write a session may make.

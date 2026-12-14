@@ -28,7 +28,10 @@ a:hover{color:#0E2A23}
 <h1 style="margin: 0; font-size: 40px; line-height: 0.95; font-weight: 900; font-stretch: 62.5%">{{headline}}</h1>
 </div>
 
-<p style="flex: none; margin: 24px 4px 0; font-size: 20px; line-height: 1.4; font-weight: 500; color: #9FB5AC">“Italy for ten days, Rome then Florence then the coast. Two of us and the kids, Leo is six and Ivy is three, the apartment in Florence has a washer.”</p>
+<p style="flex: none; margin: 24px 4px 0; font-size: 20px; line-height: 1.4; font-weight: 500; color: #9FB5AC">“Italy, Rome then Florence then the coast, November twentieth to the twenty-ninth. Two of us and the kids, Leo is six and Ivy is three, the apartment in Florence has a washer.”</p>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<p style="flex: none; margin: 16px 4px 0; font-size: 14px; line-height: 1.4; color: #EEF1EA">Next you'll check the trip basics I filled in: stops, dates and who's coming. The extra details show as Scout caught.</p>
+</sc-if>
 
 <div style="flex: 1; display: grid; place-items: center">
 <div aria-hidden="true" style="width: 96px; height: 96px; display: grid; place-items: center; animation: kmPulse 1.6s ease-in-out infinite">
@@ -37,14 +40,16 @@ a:hover{color:#0E2A23}
 </div>
 
 <div style="flex: none; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{working}}" hint-placeholder-val="{{ true }}">
 <div aria-hidden="true" style="position: relative; height: 4px; border-radius: 999px; background: #21463B; overflow: hidden">
 <span style="position: absolute; top: 0; left: -40%; width: 40%; height: 4px; border-radius: 999px; background: #FF5B23; animation: kmSweep 1.4s ease-in-out infinite"></span>
 </div>
-<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-<a href="Describe.dc.html" style="height: 56px; border-radius: 14px; background: #EEF1EA; color: #0E2A23; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">Check what Scout filled in</a>
 </sc-if>
-<sc-if value="{{working}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="Describe.dc.html" style="height: 56px; border-radius: 14px; background: #EEF1EA; color: #0E2A23; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">Check what Scout filled in</a>
 <a href="VoiceRecord.dc.html" style="height: 44px; display: grid; place-items: center; color: #EEF1EA; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Record again</a>
+</div>
 </sc-if>
 </div>
 </div>

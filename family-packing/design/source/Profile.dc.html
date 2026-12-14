@@ -35,20 +35,38 @@ textarea::placeholder{color:#9FB5AC}
 <input id="pName" value="{{name}}" onChange="{{onName}}" placeholder="Their name" style="width: 100%; box-sizing: border-box; border: 0; padding: 0; outline: none; background: transparent; font: 900 40px/1 Archivo, system-ui, sans-serif; font-stretch: 62.5%; color: #0E2A23">
 </div>
 </div>
+<div role="group" aria-label="Adult or kid" style="display: flex; padding: 3px; border-radius: 14px; background: #EEF1EA">
+<button type="button" onClick="{{setAdult}}" aria-pressed="{{adultPressed}}" style="flex: 1; height: 44px; border: 0; border-radius: 11px; background: {{adultBg}}; color: {{adultFg}}; font: 600 14px Archivo, system-ui, sans-serif; cursor: pointer">Adult</button>
+<button type="button" onClick="{{setKid}}" aria-pressed="{{kidPressed}}" style="flex: 1; height: 44px; border: 0; border-radius: 11px; background: {{kidBg}}; color: {{kidFg}}; font: 600 14px Archivo, system-ui, sans-serif; cursor: pointer">Kid</button>
+</div>
+<sc-if value="{{kid}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">Age</span>
+<sc-if value="{{stepper}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="{{ageAria}}" style="flex: none; display: flex; align-items: center; border-radius: 14px; border: 1.5px solid #7D8B85">
+<button type="button" onClick="{{minus}}" aria-label="{{minusAria}}" style="width: 44px; height: 44px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<span aria-live="polite" style="width: 64px; text-align: center; font-size: 16px; font-weight: 700">{{ageNow}}</span>
+<button type="button" onClick="{{plus}}" aria-label="{{plusAria}}" style="width: 44px; height: 44px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{fromBirth}}" hint-placeholder-val="{{ true }}">
+<span style="flex: none; text-align: right; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">{{ageNow}}</span><span style="font-size: 12px; color: #56665F">From the birth month</span></span>
+</sc-if>
+</div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
-<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">Born</span>
-<span style="font-size: 12px; color: #56665F">Month and year only</span>
+<span id="bornLbl" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">Born</span>
+<span style="font-size: 12px; font-weight: 600; color: #56665F">Optional</span>
 </div>
-<div style="display: grid; grid-template-columns: 3fr 2fr; gap: 8px">
-<label style="position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Birth month</span><select value="{{bm}}" onChange="{{onBm}}" style="width: 100%; height: 48px; box-sizing: border-box; border: 0; border-radius: 14px; background: #EEF1EA; padding: 0 30px 0 14px; font: 600 16px Archivo, system-ui, sans-serif; color: #0E2A23; appearance: none; -webkit-appearance: none; cursor: pointer"><sc-for list="{{months}}" as="o" hint-placeholder-count="13"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#56665F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 12px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></label>
-<label style="position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Birth year</span><select value="{{by}}" onChange="{{onBy}}" style="width: 100%; height: 48px; box-sizing: border-box; border: 0; border-radius: 14px; background: #EEF1EA; padding: 0 30px 0 14px; font: 600 16px Archivo, system-ui, sans-serif; color: #0E2A23; appearance: none; -webkit-appearance: none; cursor: pointer"><sc-for list="{{years}}" as="o" hint-placeholder-count="20"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#56665F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 12px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></label>
+<div role="group" aria-labelledby="bornLbl" style="display: grid; grid-template-columns: 3fr 2fr; gap: 8px">
+<label style="position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Birth month, optional</span><select value="{{bm}}" onChange="{{onBm}}" style="width: 100%; height: 48px; box-sizing: border-box; border: 1.5px solid #7D8B85; border-radius: 14px; background: #FFFFFF; padding: 0 30px 0 14px; font: 600 16px Archivo, system-ui, sans-serif; color: #0E2A23; appearance: none; -webkit-appearance: none; cursor: pointer"><sc-for list="{{months}}" as="o" hint-placeholder-count="13"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#56665F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 12px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></label>
+<label style="position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Birth year, optional</span><select value="{{by}}" onChange="{{onBy}}" style="width: 100%; height: 48px; box-sizing: border-box; border: 1.5px solid #7D8B85; border-radius: 14px; background: #FFFFFF; padding: 0 30px 0 14px; font: 600 16px Archivo, system-ui, sans-serif; color: #0E2A23; appearance: none; -webkit-appearance: none; cursor: pointer"><sc-for list="{{years}}" as="o" hint-placeholder-count="20"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#56665F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 12px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></label>
 </div>
-<div style="min-height: 44px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #D9DFD6; padding: 8px 14px; display: flex; align-items: center; gap: 10px">
-<span style="font-size: 20px; font-weight: 700">{{ageNow}}</span>
-<span style="flex: 1; font-size: 12px; line-height: 1.35; color: #56665F">{{ageNote}}</span>
+<span style="font-size: 12px; line-height: 1.4; color: #56665F">{{ageNote}}</span>
 </div>
 </div>
+</sc-if>
 <div style="display: flex; align-items: center; gap: 2px">
 <span style="flex: 1; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #56665F">Their color</span>
 <sc-for list="{{swatches}}" as="w" hint-placeholder-count="6">
@@ -60,8 +78,7 @@ textarea::placeholder{color:#9FB5AC}
 <section style="flex: none; background: #0E2A23; color: #EEF1EA; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
 <label for="pTell" style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9FB5AC"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.5" transform="rotate(45 12 12)" fill="#FF5B23"></rect><circle cx="12" cy="12" r="2.6" fill="#0E2A23"></circle></svg>{{tellLabel}}</label>
 <div style="position: relative">
-<textarea id="pTell" value="{{text}}" onChange="{{onText}}" placeholder="What do they always need, never use, or refuse to sleep without?" style="width: 100%; height: 96px; box-sizing: border-box; border: 0; outline: none; resize: none; border-radius: 14px; background: #163A31; padding: 12px 56px 12px 14px; font: 500 16px/1.4 Archivo, system-ui, sans-serif; color: #EEF1EA"></textarea>
-<a href="VoiceRecord.dc.html" aria-label="Talk instead of typing" style="position: absolute; right: 6px; bottom: 10px; width: 44px; height: 44px; border-radius: 999px; background: #21463B; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EEF1EA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></a>
+<textarea id="pTell" value="{{text}}" onChange="{{onText}}" placeholder="What do they always need, never use, or refuse to sleep without?" style="width: 100%; height: 96px; box-sizing: border-box; border: 0; outline: none; resize: none; border-radius: 14px; background: #163A31; padding: 12px 14px; font: 500 16px/1.4 Archivo, system-ui, sans-serif; color: #EEF1EA"></textarea>
 </div>
 <span style="font-size: 12px; color: #B6C8C0">Scout only saves what you approve.</span>
 
@@ -119,7 +136,11 @@ textarea::placeholder{color:#9FB5AC}
 const KB_SW = [['#AFC6FF', '#2D55D6', 'Blue'], ['#7BE0B5', '#0F8A5F', 'Mint'], ['#FFC94A', '#B57A00', 'Yellow'], ['#FF9BAE', '#E0476A', 'Pink'], ['#C9B8FF', '#6A4FD0', 'Lavender'], ['#FFB38F', '#C4561D', 'Peach']];
 const KM_MON_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const KM_MONTHS = [{ v: '', label: 'Month' }].concat(KM_MON_FULL.map((m, i) => ({ v: String(i), label: m })));
-const KM_YEARS = [{ v: '', label: 'Year' }].concat(Array.from({ length: 19 }, (x, i) => ({ v: String(2026 - i), label: String(2026 - i) })));
+const KM_YEARS = [{ v: '', label: 'Year' }].concat(Array.from({ length: 18 }, (x, i) => ({ v: String(2026 - i), label: String(2026 - i) })));
+const KM_MAX = 204;
+const kmAge = (m) => (m < 24 ? m + (m === 1 ? ' mo' : ' mos') : Math.floor(m / 12) + ' yrs');
+const kmUp = (m) => (m < 24 ? m + 1 : Math.min(KM_MAX, m + 12));
+const kmDown = (m) => (m > 24 ? m - 12 : Math.max(0, m - 1));
 const KB_NEEDS = ['Stroller', 'Pull-ups', 'Car seat', 'Travel crib', 'High chair', 'Blackout shade'];
 const KB_HEAR = [
   ['stroller', /stroller/, 'Naps in the stroller', 'Bring the stroller and a light blanket', 'Stroller'],
@@ -134,14 +155,17 @@ class Component extends DCLogic {
     super(props);
     const fresh = props.mode === 'new';
     this.state = fresh
-      ? { fresh, name: '', bm: '', by: '', color: 4, text: '', handled: {}, always: [], needs: {}, notes: [], newItem: '' }
-      : { fresh, name: 'Ivy', bm: '6', by: '2023', color: 3, text: 'She naps in the stroller and still needs pull-ups at night.', handled: {}, always: ['Bunny (the one)', 'Night-light', 'Favorite blanket'], needs: { 'Blackout shade': true }, notes: ['The bunny goes in the carry-on'], newItem: '' };
+      ? { fresh, name: '', kid: false, m: 60, bm: '', by: '', color: 4, text: '', handled: {}, always: [], needs: {}, notes: [], newItem: '' }
+      : { fresh, name: 'Ivy', kid: true, m: 36, bm: '6', by: '2023', color: 3, text: 'She naps in the stroller and still needs pull-ups at night.', handled: {}, always: ['Bunny (the one)', 'Night-light', 'Favorite blanket'], needs: { 'Blackout shade': true }, notes: ['The bunny goes in the carry-on'], newItem: '' };
   }
   renderVals() {
     const s = this.state;
     const sw = KB_SW[s.color];
     const who = s.name.trim() || 'them';
-    const age = s.bm !== '' && s.by !== '' ? Math.floor(((2026 - Number(s.by)) * 12 + (10 - Number(s.bm))) / 12) : null;
+    const born = s.by !== '';
+    const bmo = s.bm !== '' ? Number(s.bm) : 6;
+    const months = born ? Math.max(0, (2026 - Number(s.by)) * 12 + (10 - bmo)) : s.m;
+    const Who = who.charAt(0).toUpperCase() + who.slice(1);
     const low = s.text.toLowerCase();
     const heard = KB_HEAR.filter((h) => !s.handled[h[0]] && h[1].test(low)).map((h) => ({
       title: h[2], detail: h[3], skipAria: 'Skip: ' + h[2],
@@ -157,8 +181,20 @@ class Component extends DCLogic {
       onBm: (e) => this.setState({ bm: e.target.value }),
       onBy: (e) => this.setState({ by: e.target.value }),
       months: KM_MONTHS, years: KM_YEARS,
-      ageNow: age === null ? 'Adult' : (age < 1 ? 'Under 1' : age + (age === 1 ? ' yr' : ' yrs')),
-      ageNote: age === null ? 'No birth date needed for adults. Add one if you like.' : 'Updates on its own. ' + who.charAt(0).toUpperCase() + who.slice(1) + ' turns ' + (age + 1) + ' in ' + KM_MON_FULL[Number(s.bm)] + '. Scout uses the age on each trip date.',
+      kid: s.kid,
+      adultPressed: s.kid ? 'false' : 'true', kidPressed: s.kid ? 'true' : 'false',
+      adultBg: s.kid ? 'transparent' : '#0E2A23', adultFg: s.kid ? '#0E2A23' : '#EEF1EA',
+      kidBg: s.kid ? '#0E2A23' : 'transparent', kidFg: s.kid ? '#EEF1EA' : '#0E2A23',
+      setAdult: () => this.setState({ kid: false }),
+      setKid: () => this.setState({ kid: true }),
+      stepper: !born, fromBirth: born,
+      ageNow: kmAge(months),
+      ageAria: 'Age of ' + who, minusAria: 'Younger, now ' + kmAge(s.m), plusAria: 'Older, now ' + kmAge(s.m),
+      minus: () => this.setState({ m: kmDown(s.m) }),
+      plus: () => this.setState({ m: kmUp(s.m) }),
+      ageNote: born && s.bm !== ''
+        ? Who + ' turns ' + (Math.floor(months / 12) + 1) + ' in ' + KM_MON_FULL[bmo] + '. Scout uses the age on each trip date.'
+        : (born ? 'With a year only, Scout counts from July. Add the month if you like.' : 'Optional. Without it, Scout uses the age you set and adds a year each year.'),
       swatches: KB_SW.map((w, i) => ({ c: w[0], aria: w[2], pressed: i === s.color ? 'true' : 'false', sel: i === s.color ? '0 0 0 2px #FFFFFF, 0 0 0 4.5px ' + w[1] : 'none', pick: () => this.setState({ color: i }) })),
       tellLabel: 'Tell Scout about ' + who,
       text: s.text, onText: (e) => this.setState({ text: e.target.value }),

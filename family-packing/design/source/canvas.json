@@ -6,7 +6,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "S01 \u00b7 Home, first run",
+      "title": "S01 · Home, first run",
       "is_interactive": true,
       "radius": 44
     },
@@ -16,7 +16,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "S02 \u00b7 Trip basics + your own words (scrolls in Play)",
+      "title": "S02 · Trip basics (scrolls in Play; afterVoice in props)",
       "is_interactive": true,
       "radius": 44
     },
@@ -26,7 +26,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "S02 \u00b7 Date picker",
+      "title": "S02 · Date picker",
       "is_interactive": true,
       "radius": 44
     },
@@ -36,7 +36,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "S03 \u00b7 Scout's tailored questions",
+      "title": "S03 · Scout's tailored questions",
       "is_interactive": true,
       "radius": 44
     },
@@ -46,7 +46,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "S04 \u00b7 Trip ticket review",
+      "title": "S04 · Trip ticket review",
       "is_interactive": true,
       "radius": 44
     },
@@ -56,7 +56,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "S04 \u00b7 Generating",
+      "title": "S04 · Generating",
       "is_interactive": true,
       "radius": 44
     },
@@ -66,7 +66,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "S04 \u00b7 Generation failed",
+      "title": "S04 · Generation failed",
       "is_interactive": true,
       "radius": 44
     },
@@ -76,7 +76,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S05 \u00b7 Trip home",
+      "title": "S05 · Trip home",
       "is_interactive": true,
       "radius": 44
     },
@@ -86,7 +86,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S06 \u00b7 Packing workspace",
+      "title": "S06 · Packing workspace",
       "is_interactive": true,
       "radius": 44
     },
@@ -96,7 +96,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S06 \u00b7 Scrolled, header collapsed",
+      "title": "S06 · Scrolled, header collapsed",
       "is_interactive": true,
       "radius": 44
     },
@@ -106,7 +106,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S07 \u00b7 Item sheet",
+      "title": "S07 · Item sheet",
       "is_interactive": true,
       "radius": 44
     },
@@ -116,7 +116,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S07 \u00b7 Add an item",
+      "title": "S07 · Add an item",
       "is_interactive": true,
       "radius": 44
     },
@@ -126,7 +126,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S08 \u00b7 Ask Scout, opening state",
+      "title": "S08 · Ask Scout, opening state",
       "is_interactive": true,
       "radius": 44
     },
@@ -136,7 +136,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S08 \u00b7 Ask Scout, change preview",
+      "title": "S08 · Ask Scout, change preview",
       "is_interactive": true,
       "radius": 44
     },
@@ -146,7 +146,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S10 \u00b7 Bags",
+      "title": "S10 · Bags",
       "is_interactive": true,
       "radius": 44
     },
@@ -156,7 +156,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "S10 \u00b7 Bag setup sheet",
+      "title": "S10 · Bag setup sheet",
       "is_interactive": true,
       "radius": 44
     },
@@ -166,7 +166,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "Trip menu \u00b7 edit, duplicate, archive",
+      "title": "Trip menu · edit, duplicate, archive",
       "is_interactive": true,
       "radius": 44
     },
@@ -186,7 +186,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S01 \u00b7 Home, returning family",
+      "title": "S01 · Home, returning family",
       "is_interactive": true,
       "radius": 44
     },
@@ -196,7 +196,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S01 \u00b7 Home, loading",
+      "title": "S01 · Home, loading",
       "radius": 44
     },
     {
@@ -205,7 +205,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S01 \u00b7 Home, could not load",
+      "title": "S01 · Home, could not load",
       "is_interactive": true,
       "radius": 44
     },
@@ -215,7 +215,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S01 \u00b7 Past and archived trips",
+      "title": "S01 · Past and archived trips",
       "is_interactive": true,
       "radius": 44
     },
@@ -225,7 +225,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S09 \u00b7 Crew profiles and memory",
+      "title": "S09 · Crew profiles and memory",
       "is_interactive": true,
       "radius": 44
     },
@@ -235,7 +235,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S09 \u00b7 One person, edit or add (scrolls in Play)",
+      "title": "S09 · One person, edit or add (scrolls in Play)",
       "is_interactive": true,
       "radius": 44
     },
@@ -245,7 +245,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S12 \u00b7 Pack like a past trip",
+      "title": "S12 · Pack like a past trip",
       "is_interactive": true,
       "radius": 44
     },
@@ -255,7 +255,7 @@
       "y": 5056,
       "w": 390,
       "h": 844,
-      "title": "S13 \u00b7 Sign in or save",
+      "title": "S13 · Sign in or save",
       "is_interactive": true,
       "radius": 44
     },
@@ -265,7 +265,7 @@
       "y": 5056,
       "w": 390,
       "h": 844,
-      "title": "S13 \u00b7 Join from an invite",
+      "title": "S13 · Join from an invite",
       "is_interactive": true,
       "radius": 44
     },
@@ -275,7 +275,7 @@
       "y": 5056,
       "w": 390,
       "h": 844,
-      "title": "S11 \u00b7 Pack together, invites",
+      "title": "S11 · Pack together (Admin or Member in props)",
       "is_interactive": true,
       "radius": 44
     },
@@ -285,7 +285,7 @@
       "y": 5056,
       "w": 390,
       "h": 844,
-      "title": "Account and settings",
+      "title": "A1 · Account and settings (Admin or Member in props)",
       "is_interactive": true,
       "radius": 44
     },
@@ -295,7 +295,7 @@
       "y": -1384,
       "w": 1200,
       "h": 2260,
-      "title": "kitmunk \u00b7 design system v1.0"
+      "title": "kitmunk · design system v1.0"
     },
     {
       "file": "VoiceRecord.dc.html",
@@ -303,7 +303,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "Voice \u00b7 recording (every mic opens this)",
+      "title": "V1 · Voice, recording (only S02's Rather just talk?)",
       "is_interactive": true,
       "radius": 44
     },
@@ -313,7 +313,7 @@
       "y": 1264,
       "w": 390,
       "h": 844,
-      "title": "Voice \u00b7 transcribing",
+      "title": "V2 · Voice, transcribing",
       "is_interactive": true,
       "radius": 44
     },
@@ -323,7 +323,7 @@
       "y": 2528,
       "w": 390,
       "h": 844,
-      "title": "Confirmations \u00b7 one pattern, 9 variants (pick in props)",
+      "title": "C1 · Confirmations, 9 variants (pick in props)",
       "is_interactive": true,
       "radius": 44
     },
@@ -333,7 +333,7 @@
       "y": 3792,
       "w": 390,
       "h": 844,
-      "title": "S09 \u00b7 What Scout remembers",
+      "title": "S09 · What Scout remembers",
       "is_interactive": true,
       "radius": 44
     },
@@ -355,7 +355,7 @@
       "y": 984,
       "w": 240,
       "maxW": 4150,
-      "text": "01 \u00b7 Start a trip",
+      "text": "01 · Start a trip",
       "kind": "title1"
     },
     {
@@ -364,7 +364,7 @@
       "y": 2248,
       "w": 240,
       "maxW": 5560,
-      "text": "02 \u00b7 Pack it",
+      "text": "02 · Pack it",
       "kind": "title1"
     },
     {
@@ -373,7 +373,7 @@
       "y": 3512,
       "w": 240,
       "maxW": 3680,
-      "text": "03 \u00b7 Home and family memory",
+      "text": "03 · Home and family memory",
       "kind": "title1"
     },
     {
@@ -382,16 +382,16 @@
       "y": 4776,
       "w": 240,
       "maxW": 2270,
-      "text": "04 \u00b7 Accounts and sharing",
+      "text": "04 · Accounts and sharing",
       "kind": "title1"
     },
     {
       "id": "rowV2",
       "x": 0,
-      "y": -1544,
+      "y": -1664,
       "w": 240,
       "maxW": 1200,
-      "text": "00 \u00b7 Design system",
+      "text": "00 · Design system",
       "kind": "title1"
     }
   ],

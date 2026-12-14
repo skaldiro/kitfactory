@@ -34,32 +34,32 @@ a:hover{color:#0E2A23}
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
 <a href="{{goHref}}" style="height: 56px; border-radius: 14px; background: {{goBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{go}}</a>
+<sc-if value="{{hasAlt}}" hint-placeholder-val="{{ false }}">
+<a href="{{altHref}}" style="height: 56px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #0E2A23; background: #FFFFFF; color: #0E2A23; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{alt}}</a>
+</sc-if>
 <a href="{{backHref}}" style="height: 56px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #7D8B85; background: #FFFFFF; color: #0E2A23; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{back}}</a>
 </div>
 </section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["Delete trip","Archive trip","Remove item","Remove person","Discard new trip","Forget a memory","Forget everything","Leave household","Sign out","Delete account"],"default":"Delete trip"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["Delete trip","Remove person","Discard new trip","Forget everything","Leave household","Sign out","Delete account (member)","Delete account (admin)","Remove account"],"default":"Delete trip"},"$preview":{"width":390,"height":844}}'>
 const KM_DANGER = '#B42318';
 const KM_INK = '#0E2A23';
 const KM_ICONS = {
   trash: 'M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12',
-  archive: 'M4 6h16v4H4zM6 10v9h12v-9M10 14h4',
-  minus: 'M6 12h12',
   person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4.5 4.2-7 8-7s7 2.5 8 7',
   door: 'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10'
 };
 const KM_V = {
-  'Delete trip': ['trash', true, 'Delete Italy for everyone?', 'The list and its 160 items go for the whole household. Your crew and what Scout learned stay.', 'Delete trip', 'Keep it', 'Trips.dc.html', 'TripMenu.dc.html'],
-  'Archive trip': ['archive', false, 'Archive Italy?', 'It moves to past trips. You can still pack like it later.', 'Archive', 'Cancel', 'Trips.dc.html', 'TripMenu.dc.html'],
-  'Remove item': ['minus', false, "Remove Pajamas from Ivy's list?", "It won't count toward packing. You can undo it for a few seconds.", 'Remove', 'Cancel', 'Pack.dc.html', 'Item.dc.html'],
-  'Remove person': ['person', true, 'Remove Leo from this trip?', "His 34 items come off the list. He stays in your crew for other trips.", 'Remove from trip', 'Keep him', 'Crew.dc.html', 'Crew.dc.html'],
+  'Delete trip': ['trash', true, 'Delete Italy for everyone?', 'The list and its 160 items go for the whole household, Sam included. Your crew and what Scout learned stay.', 'Delete trip', 'Keep it', 'Trips.dc.html', 'TripMenu.dc.html'],
+  'Remove person': ['person', true, 'Remove Leo from this trip?', "His 34 items come off the list. He stays in your crew for other trips.", 'Remove from trip', 'Keep him', 'Reveal.dc.html', 'TripMenu.dc.html'],
   'Discard new trip': ['trash', true, 'Discard this trip?', "What you've entered so far will be lost.", 'Discard', 'Keep editing', 'Main.dc.html', 'Describe.dc.html'],
-  'Forget a memory': ['minus', false, 'Forget "Leo runs cold at night"?', "Scout won't use it on future trips. Lists you already made don't change.", 'Forget it', 'Keep it', 'Memory.dc.html', 'Memory.dc.html'],
-  'Forget everything': ['trash', true, 'Forget everything Scout knows?', 'Scout keeps your crew and trips but starts fresh on what it learned. This cannot be undone.', 'Forget everything', 'Keep it', 'Memory.dc.html', 'Memory.dc.html'],
-  'Leave household': ['door', true, 'Leave the household?', "You'll lose access to shared trips and the crew. Nothing is deleted for the others.", 'Leave', 'Stay', 'Main.dc.html', 'Account.dc.html'],
+  'Forget everything': ['trash', true, 'Forget everything Scout knows?', 'Scout keeps your crew and trips but forgets all 12 things it learned. Lists you already made stay the same. This cannot be undone.', 'Forget everything', 'Keep it', 'Memory.dc.html', 'Memory.dc.html'],
+  'Leave household': ['door', true, "Leave Nadia's household?", "You lose access to its 6 trips and the crew. Nothing is deleted for the others. You keep your login with an empty household.", 'Leave', 'Stay', 'Main.dc.html', 'Account.dc.html'],
   'Sign out': ['door', false, 'Sign out?', 'Your trips stay saved to your account.', 'Sign out', 'Cancel', 'Main.dc.html', 'Account.dc.html'],
-  'Delete account': ['trash', true, 'Delete your account?', 'This removes your trips, crew and memories for good. It cannot be undone.', 'Delete account', 'Cancel', 'Main.dc.html', 'Account.dc.html']
+  'Delete account (member)': ['trash', true, 'Delete your account?', "Your login and settings go for good. Nadia's household, its 6 trips and the crew stay for the others. This cannot be undone.", 'Delete account', 'Cancel', 'Main.dc.html', 'Account.dc.html'],
+  'Delete account (admin)': ['trash', true, 'Delete your account and the household?', "You're the admin, so this deletes the household: 6 trips, the crew and everything Scout learned, for Sam too. Sam keeps his login with an empty household. This cannot be undone.", 'Delete everything', 'Cancel', 'Main.dc.html', 'Account.dc.html', 'Make Sam the admin first', 'Share.dc.html'],
+  'Remove account': ['person', true, 'Remove Sam from the household?', "Sam loses access to your trips. His crew profile stays, so the lists keep working. He keeps his login with an empty household.", 'Remove', 'Keep Sam', 'Share.dc.html', 'Share.dc.html']
 };
 class Component extends DCLogic {
   renderVals() {
@@ -71,6 +71,7 @@ class Component extends DCLogic {
       iconInk: danger ? KM_DANGER : KM_INK,
       title: v[2], body: v[3], go: v[4], back: v[5],
       goHref: v[6], backHref: v[7],
+      hasAlt: !!v[8], alt: v[8] || '', altHref: v[9] || '',
       goBg: danger ? KM_DANGER : KM_INK
     };
   }

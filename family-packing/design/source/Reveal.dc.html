@@ -37,10 +37,11 @@ a:hover{color:#0E2A23}
 
 <ol style="position: relative; margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{stops}}" as="s" hint-placeholder-count="3">
-<li style="border-radius: 14px; background: #163A31; padding: 10px 10px; display: flex; flex-direction: column; gap: 2px">
+<li aria-label="{{s.aria}}" style="border-radius: 14px; background: #163A31; padding: 10px 10px; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 12px; font-weight: 600; color: #9FB5AC">{{s.dates}}</span>
 <span style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span>
 <span style="font-size: 12px; color: #B6C8C0">{{s.wx}}</span>
+<span style="font-size: 12px; color: #9FB5AC">{{s.sky}}</span>
 </li>
 </sc-for>
 </ol>
@@ -148,7 +149,7 @@ class Component extends DCLogic {
     const answer = (v) => { if (cur) this.setState({ ans: { ...s.ans, [cur.id]: v }, last: cur.id }); };
     return {
       crew, first,
-      stops: [['Nov 20–23', 'Rome', '46–60°F, showers'], ['Nov 23–26', 'Florence', '42–56°F, rain'], ['Nov 26–29', 'Cinque Terre', '47–58°F, windy']].map((x) => ({ dates: x[0], name: x[1], wx: x[2] })),
+      stops: [['Nov 20–23', 'Rome', 46, 60, 'Some showers'], ['Nov 23–26', 'Florence', 42, 56, 'Rainy days'], ['Nov 26–29', 'Cinque Terre', 47, 58, 'Windy']].map((x) => ({ dates: x[0], name: x[1], wx: 'Usually ' + x[2] + '–' + x[3] + '°F', sky: x[4], aria: x[1] + ', ' + x[0] + ': usually ' + x[2] + ' to ' + x[3] + '°F in November, ' + x[4].toLowerCase() })),
       kicker: first ? 'Your lists are ready · Nov 20–29' : 'Nov 20–29 · leaving in 9 days',
       pct: Math.round(dn / tot * 100) + '%',
       progress: first ? tot + ' things to pack' : dn + ' of ' + tot + ' packed',
