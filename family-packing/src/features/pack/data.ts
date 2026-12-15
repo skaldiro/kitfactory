@@ -52,6 +52,24 @@ export function packLine(store: Store, line: ItemLine, packed: number, now: Date
   return next;
 }
 
+/** Writes a line as it is now (S07, S07b, S10) and queues the write. */
+export function saveLine(store: Store, line: ItemLine): void {
+  void enqueue(store, () => store.put('item_lines', line)).catch(() => undefined);
+}
+
+/** Deletes a line (S07 Remove). Undo puts the same line back with `saveLine`. */
+export function deleteLine(store: Store, id: string): void {
+  void enqueue(store, () => store.remove('item_lines', id)).catch(() => undefined);
+}
+
+export function saveBag(store: Store, bag: Bag): void {
+  void enqueue(store, () => store.put('bags', bag)).catch(() => undefined);
+}
+
+export function deleteBag(store: Store, id: string): void {
+  void enqueue(store, () => store.remove('bags', id)).catch(() => undefined);
+}
+
 /** Everything S05 and S06 draw for one trip, after pending writes land. Null when the trip isn't on this phone. */
 export async function loadTrip(store: Store, tripId: string): Promise<TripData | null> {
   await settled(store);
@@ -102,5 +120,37 @@ export function useTrip(tripId: string | undefined) {
     });
   }, []);
 
-  return { state, store, replaceLines };
+  /**
+   * Applies a change on screen at once: lines and bags replaced by id or
+   * added, and the ids in `removed` taken out. Writes are queued separately.
+   */
+  const apply = useCallback(
+    (change: { lines?: ItemLine[]; bags?: Bag[]; removedLines?: string[]; removedBags?: string[] }) => {
+      setState((s) => {
+        if (s.kind !== 'ready') return s;
+        return {
+          kind: 'ready',
+          data: {
+            ...s.data,
+            lines: merge(s.data.lines, change.lines ?? [], change.removedLines ?? []),
+            bags: merge(s.data.bags, change.bags ?? [], change.removedBags ?? []),
+          },
+        };
+      });
+    },
+    [],
+  );
+
+  return { state, store, replaceLines, apply };
+}
+
+/** Replaces rows by id, appends new ones, and drops removed ids, keeping order. */
+export function merge<R extends { id: string }>(rows: readonly R[], changed: readonly R[], removed: readonly string[]): R[] {
+  if (changed.length === 0 && removed.length === 0) return rows as R[];
+  const byId = new Map(changed.map((r) => [r.id, r]));
+  const gone = new Set(removed);
+  const out = rows.filter((r) => !gone.has(r.id)).map((r) => byId.get(r.id) ?? r);
+  const have = new Set(out.map((r) => r.id));
+  for (const r of changed) if (!have.has(r.id) && !gone.has(r.id)) out.push(r);
+  return out;
 }

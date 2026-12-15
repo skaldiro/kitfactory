@@ -5,12 +5,14 @@
  * about 170 points a compact bar with the trip name and mini rings fades in on
  * a smoothstep tied to scroll (S06-5). Check boxes pack or unpack the whole
  * line with a 5-second toast and Undo (R9); partial counts come from S07.
+ * Tapping a row opens the item sheet (S07); the add button opens S07b. Every
+ * change shows the same toast with Undo.
  */
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ChevronDown, ChevronLeft, Ellipsis } from 'lucide-react-native';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { IconButton, ICON_STROKE } from '@/components/IconButton';
@@ -18,14 +20,18 @@ import { ItemRow } from '@/components/ItemRow';
 import { ScoutBar } from '@/components/Scout';
 import { Toast } from '@/components/Sheet';
 import { Text } from '@/components/Text';
-import type { ItemLine } from '@/features/model/entities';
+import type { Bag, ItemLine } from '@/features/model/entities';
 import { progressByOwner } from '@/features/model/progress';
 import type { Store } from '@/features/store/store';
 import { todayOn } from '@/features/trip-draft/dates';
 import { archivo, color, components, iconSize, motion, radius, spacing, type } from '@/theme';
 
+import { AddItemSheet } from './AddItemSheet';
+import { byPosition } from './bags';
 import { CrewRail, MiniRail } from './CrewRail';
-import { packLine, useTrip, type TripData } from './data';
+import { deleteLine, packLine, saveLine, useTrip, type TripData } from './data';
+import { ItemSheet } from './ItemSheet';
+import { addedText, addToList, lineChanged, removedText, updatedText, type AddChoice } from './items';
 import { TripMissing } from './TripMissing';
 import {
   defaultOwner,
@@ -46,21 +52,34 @@ import {
 type Props = { tripId: string | undefined; person?: string; filter?: Filter };
 
 export function PackScreen({ tripId, person, filter }: Props) {
-  const { state, store, replaceLines } = useTrip(tripId);
-  if (state.kind === 'missing') return <TripMissing />;
-  if (state.kind === 'loading' || !store) return <View style={styles.screen} />;
-  return (
-    <Workspace
-      store={store}
-      data={state.data}
-      person={person}
-      initialFilter={filter ?? null}
-      onPack={(line, packed) => {
-        replaceLines([packLine(store, line, packed)]);
-      }}
-    />
+  const { state, store, replaceLines, apply } = useTrip(tripId);
+  const writes = useMemo<Writes | null>(
+    () =>
+      store && {
+        pack: (line, packed) => replaceLines([packLine(store, line, packed)]),
+        save: (line) => {
+          apply({ lines: [line] });
+          saveLine(store, line);
+        },
+        remove: (line) => {
+          apply({ removedLines: [line.id] });
+          deleteLine(store, line.id);
+        },
+      },
+    [store, replaceLines, apply],
   );
+  if (state.kind === 'missing') return <TripMissing />;
+  if (state.kind === 'loading' || !store || !writes) return <View style={styles.screen} />;
+  return <Workspace store={store} data={state.data} person={person} initialFilter={filter ?? null} writes={writes} />;
 }
+
+/** What the workspace may change; each updates the screen at once and queues the write. */
+type Writes = {
+  pack: (line: ItemLine, packed: number) => void;
+  /** Insert or replace a line (S07 edits, S07b adds, undo). */
+  save: (line: ItemLine) => void;
+  remove: (line: ItemLine) => void;
+};
 
 // Collapse --------------------------------------------------------------
 
@@ -72,21 +91,26 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const COLLAPSE_INPUT = Array.from({ length: STEPS + 1 }, (_, i) => COLLAPSE_FROM + ((COLLAPSE_TO - COLLAPSE_FROM) * i) / STEPS);
 const COLLAPSE_OUTPUT = Array.from({ length: STEPS + 1 }, (_, i) => smooth(i / STEPS));
 const BAR_HEIGHT = spacing.touch + spacing['6'] - spacing['1'];
+/** An added line is scrolled to about a third of the way down, under the collapsed bar. */
+const REVEAL_FROM_TOP = 260;
 
-type Change = { line: ItemLine; prev: number; text: string; packed: boolean };
+/** The last change, for the toast and the row highlight; `packed` keeps the row under To pack (S06-3). */
+type Change = { lineId: string; text: string; packed: boolean; undo: () => void };
+
+type Open = { kind: 'item'; line: ItemLine } | { kind: 'add' } | null;
 
 function Workspace({
   store,
   data,
   person,
   initialFilter,
-  onPack,
+  writes,
 }: {
   store: Store;
   data: TripData;
   person?: string;
   initialFilter: Filter | null;
-  onPack: (line: ItemLine, packed: number) => void;
+  writes: Writes;
 }) {
   const insets = useSafeAreaInsets();
   const today = todayOn(new Date());
@@ -98,6 +122,12 @@ function Workspace({
   const [change, setChange] = useState<Change | null>(null);
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const [collapsed, setCollapsed] = useState(false);
+  const [open, setOpen] = useState<Open>(null);
+  // S07b shows the line it added: where the list and each category card sit, and the line to bring into view.
+  const scroller = useRef<ScrollViewInstance>(null);
+  const listY = useRef(0);
+  const cardY = useRef(new Map<string, number>());
+  const [reveal, setReveal] = useState<string | null>(null);
   const closedPref = `closed-categories/${trip.id}`;
 
   // Category open or closed is remembered per trip and person on this phone.
@@ -120,31 +150,105 @@ function Workspace({
   const owner = owners.find((o) => o.key === selected) ?? owners[0];
   const mine = progress.get(owner.key) ?? { done: 0, total: 0 };
   const counts = filterCounts(lines, owner.key);
-  const recentId = change?.packed ? change.line.id : null;
+  const recentId = change?.packed ? change.lineId : null;
   const groups = groupsFor(lines, owner.key, filter, recentId);
   const bagNames = useMemo(() => new Map(bags.map((b) => [b.id, b.name])), [bags]);
+  const sortedBags = useMemo<Bag[]>(() => [...bags].sort(byPosition), [bags]);
   const ownerName = useMemo(() => new Map(owners.map((o) => [o.key, o.name])), [owners]);
 
   // Read through refs so `toggle` never changes and only the tapped row redraws (S06-8).
-  const latest = useRef({ lines, ownerName, onPack });
+  const latest = useRef({ lines, ownerName, writes });
   useLayoutEffect(() => {
-    latest.current = { lines, ownerName, onPack };
+    latest.current = { lines, ownerName, writes };
   });
+
+  // After the list has drawn the added line, scroll so it sits in the middle of the screen.
+  useEffect(() => {
+    if (!reveal) return;
+    const t = setTimeout(() => {
+      const line = latest.current.lines.find((l) => l.id === reveal);
+      setReveal(null);
+      if (!line) return;
+      const key = `${ownerKey(line)}:${line.category}`;
+      const group = groupsFor(latest.current.lines, ownerKey(line), null).find((g) => g.category === line.category);
+      const y = cardY.current.get(key);
+      if (!group || y === undefined) return;
+      const row = group.lines.findIndex((l) => l.id === line.id);
+      const top = listY.current + y + spacing.input + row * components['item-row'].height;
+      scroller.current?.scrollTo({ y: Math.max(0, top - REVEAL_FROM_TOP), animated: true });
+    }, motion.sheet.duration);
+    return () => clearTimeout(t);
+  }, [reveal]);
+
   const toggle = useCallback((id: string) => {
-    const { lines: now, ownerName: names, onPack: pack } = latest.current;
+    const { lines: now, ownerName: names, writes: w } = latest.current;
     const line = now.find((l) => l.id === id);
     if (!line) return;
     const packed = nextPacked(line);
-    pack(line, packed);
-    setChange({ line, prev: line.packed, packed: packed > 0, text: toastText(line, packed > 0, names.get(ownerKey(line)) ?? '') });
+    w.pack(line, packed);
+    const prev = line.packed;
+    setChange({
+      lineId: line.id,
+      packed: packed > 0,
+      text: toastText(line, packed > 0, names.get(ownerKey(line)) ?? ''),
+      undo: () => {
+        const current = latest.current.lines.find((l) => l.id === id);
+        if (current) latest.current.writes.pack(current, prev);
+      },
+    });
+  }, []);
+
+  const openLine = useCallback((id: string) => {
+    const line = latest.current.lines.find((l) => l.id === id);
+    if (line) setOpen({ kind: 'item', line });
   }, []);
 
   const undo = useCallback(() => {
-    if (!change) return;
-    const current = latest.current.lines.find((l) => l.id === change.line.id);
-    if (current) latest.current.onPack(current, change.prev);
+    change?.undo();
     setChange(null);
   }, [change]);
+
+  // S07 closed: one toast for everything changed while it was open; Undo puts the line back as it was.
+  const closeItem = (before: ItemLine) => {
+    setOpen(null);
+    const after = latest.current.lines.find((l) => l.id === before.id);
+    if (!after || !lineChanged(before, after)) return;
+    setChange({
+      lineId: after.id,
+      packed: false,
+      text: updatedText(after, ownerName.get(ownerKey(after)) ?? ''),
+      undo: () => latest.current.writes.save({ ...before, updated_at: new Date().toISOString() }),
+    });
+  };
+
+  const removeItem = (line: ItemLine) => {
+    setOpen(null);
+    writes.remove(line);
+    setChange({
+      lineId: line.id,
+      packed: false,
+      text: removedText(line, ownerName.get(ownerKey(line)) ?? ''),
+      undo: () => latest.current.writes.save(line),
+    });
+  };
+
+  // S07b: close, select the owner, show the new line and the toast.
+  const addItem = (choice: AddChoice) => {
+    const { line, previous } = addToList(lines, choice, { householdId: trip.household_id, tripId: trip.id, updatedBy: null });
+    writes.save(line);
+    setOpen(null);
+    setSelected(choice.owner);
+    setFilter(null);
+    const category = `${choice.owner}:${line.category}`;
+    if (closed[category]) toggleCategory(category);
+    setReveal(line.id);
+    setChange({
+      lineId: line.id,
+      packed: false,
+      text: addedText(line, previous, ownerName.get(choice.owner) ?? ''),
+      undo: () => (previous ? latest.current.writes.save(previous) : latest.current.writes.remove(line)),
+    });
+  };
 
   const pick = useCallback((key: string) => {
     setSelected(key);
@@ -179,6 +283,7 @@ function Workspace({
     <View style={styles.screen}>
       <StatusBar style="dark" />
       <Animated.ScrollView
+        ref={scroller}
         onScroll={onScroll}
         scrollEventThrottle={16}
         contentContainerStyle={{ paddingTop: insets.top + spacing['3'], paddingBottom: footer + spacing['6'] + spacing.toast }}
@@ -219,20 +324,22 @@ function Workspace({
           </View>
         </Animated.View>
 
-        <View style={styles.list}>
+        <View style={styles.list} onLayout={(e) => (listY.current = e.nativeEvent.layout.y)}>
           {mine.total > 0 && mine.done === mine.total && filter === null ? <AllPacked owner={owner} /> : null}
           {groups.map((g) => {
             const key = `${owner.key}:${g.category}`;
             return (
               <CategoryCard
                 key={key}
+                onY={(y) => cardY.current.set(key, y)}
                 group={g}
                 open={!closed[key]}
                 onToggle={() => toggleCategory(key)}
                 owner={owner}
                 bagNames={bagNames}
-                recentId={change?.line.id ?? null}
+                recentId={change?.lineId ?? null}
                 onToggleLine={toggle}
+                onOpenLine={openLine}
               />
             );
           })}
@@ -285,9 +392,30 @@ function Workspace({
       ) : null}
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + spacing['3'] }]}>
-        {/* Ask Scout (S08a) is built in W8-01; Add an item (S07b) in W5-03. */}
-        <ScoutBar />
+        {/* Ask Scout (S08a) is built in W8-01. */}
+        <ScoutBar onAdd={() => setOpen({ kind: 'add' })} />
       </View>
+
+      {open?.kind === 'item' ? (
+        <ItemSheet
+          line={open.line}
+          owner={owners.find((o) => o.key === ownerKey(open.line)) ?? owner}
+          bags={sortedBags}
+          onChange={writes.save}
+          onRemove={removeItem}
+          onClose={() => closeItem(open.line)}
+        />
+      ) : null}
+      {open?.kind === 'add' ? (
+        <AddItemSheet
+          owners={owners}
+          lines={lines}
+          bags={sortedBags}
+          defaultOwner={owner.key}
+          onAdd={addItem}
+          onClose={() => setOpen(null)}
+        />
+      ) : null}
     </View>
   );
 }
@@ -336,7 +464,10 @@ const CategoryCard = memo(function CategoryCard({
   bagNames,
   recentId,
   onToggleLine,
+  onOpenLine,
+  onY,
 }: {
+  onY: (y: number) => void;
   group: Group;
   open: boolean;
   onToggle: () => void;
@@ -344,9 +475,10 @@ const CategoryCard = memo(function CategoryCard({
   bagNames: ReadonlyMap<string, string>;
   recentId: string | null;
   onToggleLine: (id: string) => void;
+  onOpenLine: (id: string) => void;
 }) {
   return (
-    <View style={styles.card}>
+    <View style={styles.card} onLayout={(e) => onY(e.nativeEvent.layout.y)}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${group.name}, ${leftLabel(group.left)}`}
@@ -373,6 +505,7 @@ const CategoryCard = memo(function CategoryCard({
               bag={l.bag_id ? bagNames.get(l.bag_id) : undefined}
               highlighted={l.id === recentId}
               onToggleLine={onToggleLine}
+              onOpenLine={onOpenLine}
             />
           ))
         : null}
@@ -386,14 +519,17 @@ const Row = memo(function Row({
   bag,
   highlighted,
   onToggleLine,
+  onOpenLine,
 }: {
   line: ItemLine;
   crew: Owner['crew'];
   bag: string | undefined;
   highlighted: boolean;
   onToggleLine: (id: string) => void;
+  onOpenLine: (id: string) => void;
 }) {
   const onToggle = useCallback(() => onToggleLine(line.id), [onToggleLine, line.id]);
+  const onPress = useCallback(() => onOpenLine(line.id), [onOpenLine, line.id]);
   return (
     <ItemRow
       name={line.name}
@@ -404,7 +540,7 @@ const Row = memo(function Row({
       bag={bag}
       highlighted={highlighted}
       onToggle={onToggle}
-      // Tapping the row opens the item sheet (S07), built in W5-03.
+      onPress={onPress}
     />
   );
 });
