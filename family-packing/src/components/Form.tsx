@@ -13,10 +13,12 @@ type FieldProps = Omit<TextInputProps, 'style' | 'placeholderTextColor'> & {
   strong?: boolean;
   /** Multiline note with no box of its own, inside a card (S02 "Anything else?"). */
   bare?: boolean;
+  /** Takes the free width in a row beside other controls (S10b bag name). */
+  grow?: boolean;
 };
 
 /** Input: card, 1.5 edge outline (decision 35), ink when focused, 48 tall. */
-export function TextField({ strong, bare, onFocus, onBlur, ...rest }: FieldProps) {
+export function TextField({ strong, bare, grow, onFocus, onBlur, ...rest }: FieldProps) {
   const token = components.input;
   const [focused, setFocused] = useState(false);
   return (
@@ -37,6 +39,7 @@ export function TextField({ strong, bare, onFocus, onBlur, ...rest }: FieldProps
         !bare && { lineHeight: undefined },
         { color: token.textColor },
         strong && { fontFamily: archivo('600') },
+        grow && styles.grow,
         bare
           ? styles.bare
           : [
@@ -60,17 +63,19 @@ type SegmentedProps<T extends string> = {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /** Stretch across the row, segments sharing the width (S07, S07b Shopping). */
+  fill?: boolean;
 };
 
 /** Segmented: a mist track, the chosen segment in ink. Each segment reports whether it is selected. */
-export function Segmented<T extends string>({ label, options, value, onChange }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ label, options, value, onChange, fill }: SegmentedProps<T>) {
   const token = components.segmented;
   const inner = token.height - token.padding * 2;
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={[styles.track, { height: token.height, padding: token.padding, borderRadius: token.rounded, backgroundColor: token.backgroundColor }]}
+      style={[styles.track, fill && styles.trackFill, { height: token.height, padding: token.padding, borderRadius: token.rounded, backgroundColor: token.backgroundColor }]}
     >
       {options.map((option) => {
         const on = option.value === value;
@@ -84,6 +89,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
             hitSlop={(spacing.touch - inner) / 2}
             style={[
               styles.segment,
+              fill && styles.segmentFill,
               { height: inner, borderRadius: token.rounded - token.padding, backgroundColor: on ? color.ink : 'transparent' },
             ]}
           >
@@ -148,9 +154,12 @@ export function Stepper(props: StepperProps) {
 }
 
 const styles = StyleSheet.create({
+  grow: { flex: 1, minWidth: 0 },
   bare: { minHeight: spacing.button + spacing['6'], padding: 0, textAlignVertical: 'top' },
   track: { flexDirection: 'row', alignSelf: 'flex-start' },
+  trackFill: { alignSelf: 'stretch' },
   segment: { width: spacing.button, alignItems: 'center', justifyContent: 'center' },
+  segmentFill: { width: undefined, flex: 1 },
   segmentText: { fontFamily: archivo('600') },
   stepper: { flexDirection: 'row', alignItems: 'center' },
   stepButton: { width: spacing.touch, height: spacing.touch, alignItems: 'center', justifyContent: 'center' },
