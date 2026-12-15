@@ -110,7 +110,7 @@ Rule: no code path returns an empty or trimmed Scout result as a success. `scout
 ## Evals (feeds W7-03 and W8)
 
 - Deterministic tests on every PR: validator, quantity math, and that no Scout output changes a list without a preview.
-- The eval set: the 20 test trips (5 held out and never used while tuning prompts), the 30 parent utterances, and about 15 adversarial cases. Every real edge case from beta is added.
+- The eval set: the 15 test trips (decided Dec 14; 5 held out and never used while tuning prompts), the 30 parent utterances, and about 15 adversarial cases. Every real edge case from beta is added.
 - Code graders first (schema validity, invented items, quantity errors, duplicates, latency, cost, fallback and partial rates). Founders' grades are the gold standard. A model grader only after it agrees with founders' grades at the bar set in week 8.
 - A 5-trip smoke run in `scripts/check.sh` for any change under Scout; the full run before each beta build.
 - The runtime model per job is chosen by eval score per dollar against decision 11.

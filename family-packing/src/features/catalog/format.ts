@@ -59,18 +59,28 @@ export type Condition =
   | { wet_days_per_week_min: number }
   /** Nights in the whole trip, inclusive bounds. */
   | { nights: { min?: number; max?: number } }
-  /** A stop is in a country other than home (plug adapters). */
-  | { abroad: true };
+  /** A stop is in a country other than home (passports, decision 42). */
+  | { abroad: true }
+  /** A stop is in a country where home plugs don't fit (plug adapters; plugs.ts). */
+  | { foreign_plugs: true }
+  /**
+   * At least one child on the trip for whom the inner condition holds, checked
+   * with that child's age band and facts (kids' shampoo when a child under 13
+   * comes). Cannot nest inside another `any_child` or a `per_child_shared` rule.
+   */
+  | { any_child: Condition };
 
-const conditionSchema: Schema<Condition> = {
+/** A condition schema; `perChild` marks one already checked per child, where `any_child` can't nest. */
+const conditionSchemaFor = (perChild: boolean): Schema<Condition> => ({
   optional: false,
   json: () => ({ type: 'object', description: 'Condition; see docs/catalog-format.md' }),
   check(value, path, issues) {
-    checkCondition(value, path, issues, 0);
+    checkCondition(value, path, issues, 0, perChild);
   },
-};
+});
+const conditionSchema = conditionSchemaFor(false);
 
-function checkCondition(v: unknown, path: string, issues: Issue[], depth: number): void {
+function checkCondition(v: unknown, path: string, issues: Issue[], depth: number, perChild: boolean): void {
   if (depth > 6) {
     issues.push({ path, message: 'nested more than 6 deep' });
     return;
@@ -90,10 +100,14 @@ function checkCondition(v: unknown, path: string, issues: Issue[], depth: number
     case 'any':
       if (!Array.isArray(c[keys]) || (c[keys] as unknown[]).length === 0) {
         issues.push({ path: `${path}.${keys}`, message: 'expected a non-empty list' });
-      } else (c[keys] as unknown[]).forEach((x, i) => checkCondition(x, `${path}.${keys}[${i}]`, issues, depth + 1));
+      } else (c[keys] as unknown[]).forEach((x, i) => checkCondition(x, `${path}.${keys}[${i}]`, issues, depth + 1, perChild));
       return;
     case 'not':
-      checkCondition(c.not, `${path}.not`, issues, depth + 1);
+      checkCondition(c.not, `${path}.not`, issues, depth + 1, perChild);
+      return;
+    case 'any_child':
+      if (perChild) issues.push({ path, message: 'any_child is already checked per child here; it cannot nest' });
+      else checkCondition(c.any_child, `${path}.any_child`, issues, depth + 1, true);
       return;
     case 'fact,has':
     case 'fact,in': {
@@ -132,7 +146,8 @@ function checkCondition(v: unknown, path: string, issues: Issue[], depth: number
       return;
     }
     case 'abroad':
-      if (c.abroad !== true) issues.push({ path: `${path}.abroad`, message: 'expected true' });
+    case 'foreign_plugs':
+      if (c[keys] !== true) issues.push({ path: `${path}.${keys}`, message: 'expected true' });
       return;
     default:
       issues.push({ path, message: `unknown condition with keys ${keys || '(none)'}` });
@@ -149,6 +164,7 @@ const QuantityRuleSchema = tagged('rule', {
     per_night: int({ min: 1, max: 4 }),
   }),
   per_person_shared: obj({ rule: oneOf(['per_person_shared'] as const), per: opt(int({ min: 1, max: 10 })) }),
+  per_child_shared: obj({ rule: oneOf(['per_child_shared'] as const), who: opt(conditionSchemaFor(true)) }),
 }) as Schema<QuantityRule>;
 
 export const CatalogItemSchema = refine(
@@ -170,8 +186,8 @@ export const CatalogItemSchema = refine(
   }),
   (item) => {
     const problems: string[] = [];
-    if (item.quantity.rule === 'per_person_shared' && item.scope !== 'shared') {
-      problems.push('quantity: per_person_shared is for shared items');
+    if ((item.quantity.rule === 'per_person_shared' || item.quantity.rule === 'per_child_shared') && item.scope !== 'shared') {
+      problems.push(`quantity: ${item.quantity.rule} is for shared items`);
     }
     if (item.quantity.rule === 'per_night_child') {
       const adultOnly = item.age_bands.some((b) => !(CHILD_AGE_BANDS as readonly string[]).includes(b));
@@ -206,15 +222,23 @@ export function parseCatalog(value: unknown): ParseResult<CatalogFile> {
   return parse(CatalogFileSchema, value);
 }
 
+export type Facts = Partial<Record<FactKey, readonly string[]>>;
+
+/** One child on the trip, for `any_child` and `per_child_shared`. */
+export type ChildContext = { ageBand: AgeBand; facts: Facts };
+
 /** What a condition is checked against, for one owner on one trip. */
 export type ConditionContext = {
-  facts: Partial<Record<FactKey, readonly string[]>>;
+  facts: Facts;
   /** Null for Shared lines: age band conditions are then false. */
   ageBand: AgeBand | null;
   climateBands: readonly ClimateBand[];
   maxWetDaysPerWeek: number;
   nights: number;
   abroad: boolean;
+  foreignPlugs: boolean;
+  /** Every child on the trip, with their own facts merged over the trip's. */
+  children: readonly ChildContext[];
 };
 
 export function conditionHolds(c: Condition, ctx: ConditionContext): boolean {
@@ -227,7 +251,18 @@ export function conditionHolds(c: Condition, ctx: ConditionContext): boolean {
   if ('climate' in c) return ctx.climateBands.some((b) => c.climate.includes(b));
   if ('wet_days_per_week_min' in c) return ctx.maxWetDaysPerWeek >= c.wet_days_per_week_min;
   if ('nights' in c) return ctx.nights >= (c.nights.min ?? 0) && ctx.nights <= (c.nights.max ?? Infinity);
+  if ('any_child' in c) return childrenWhere(c.any_child, ctx) > 0;
+  if ('foreign_plugs' in c) return ctx.foreignPlugs;
   return ctx.abroad;
+}
+
+/**
+ * How many children on the trip the condition holds for, each checked with
+ * their own age band and facts. No condition counts every child.
+ */
+export function childrenWhere(c: Condition | undefined, ctx: ConditionContext): number {
+  return ctx.children.filter((child) => !c || conditionHolds(c, { ...ctx, ageBand: child.ageBand, facts: child.facts, children: [] }))
+    .length;
 }
 
 /** True when `style` packs an item whose lightest style is `styleMin`. */

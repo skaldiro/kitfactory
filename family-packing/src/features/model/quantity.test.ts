@@ -92,4 +92,9 @@ describe('the other rules', () => {
     expect(quantityFor({ rule: 'per_person_shared' }, ctx({ travelers: 5 }))).toBe(5);
     expect(quantityFor({ rule: 'per_person_shared', per: 2 }, ctx({ travelers: 5 }))).toBe(3);
   });
+
+  it('per_child_shared: one per matching child (the generator leaves the line off at 0)', () => {
+    expect(quantityFor({ rule: 'per_child_shared' }, ctx({ travelers: 5, children: 2 }))).toBe(2);
+    expect(quantityFor({ rule: 'per_child_shared' }, ctx({ travelers: 5, children: 0 }))).toBe(1);
+  });
 });

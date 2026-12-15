@@ -70,10 +70,10 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
   const onCreate = () => {
     setProblem(null);
     create().then(
-      () => {
+      (trip) => {
         // Leave the whole new-trip flow, so Back from S04b doesn't reopen the form.
         if (router.canDismiss()) router.dismissAll();
-        router.replace('/trips/new/generating');
+        router.replace({ pathname: '/trips/new/generating', params: { trip: trip.id } });
       },
       (e: unknown) => setProblem(e instanceof Error ? e.message : String(e)),
     );
