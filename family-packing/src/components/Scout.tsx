@@ -85,7 +85,7 @@ export function ScoutBar({ onAsk, onAdd }: { onAsk?: () => void; onAdd?: () => v
       >
         <ScoutMark size={iconSize.large} />
         <Text tone="muted" numberOfLines={1} style={styles.flex}>
-          Ask {SCOUT_NAME}
+          Ask {SCOUT_NAME} to change anything
         </Text>
         <View style={[styles.disc, { width: send, height: send, backgroundColor: color.flare }]}>
           <ArrowUp size={iconSize.regular} color={color.ink} strokeWidth={ICON_STROKE} />

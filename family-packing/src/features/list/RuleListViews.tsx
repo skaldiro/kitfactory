@@ -1,8 +1,6 @@
 /**
- * Plain stand-ins so the rule list can be checked on a phone (issue #9):
- * the build step inside the S04b placeholder, and the list inside the S05
- * placeholder. W7-02 builds S04b and W4-02 builds S05 and S06; both replace
- * these views.
+ * A plain stand-in so the rule list can be built on a phone (issue #9): the
+ * build step inside the S04b placeholder. W7-02 builds S04b and replaces it.
  */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -10,9 +8,6 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Text } from '@/components/Text';
-import { loadCatalogV1 } from '@/features/catalog/v1';
-import type { ItemLine, Person, Trip } from '@/features/model/entities';
-import { CATEGORIES } from '@/features/model/vocab';
 import { useStore } from '@/features/store/StoreProvider';
 import { color, radius, spacing } from '@/theme';
 
@@ -73,75 +68,6 @@ export function RuleListBuild({ tripId }: { tripId: string | undefined }) {
     >
       <Button label="See the list" wide onPress={() => router.replace({ pathname: '/trips/[id]', params: { id: tripId } })} />
     </Card>
-  );
-}
-
-type Loaded = { trip: Trip; people: Person[]; lines: ItemLine[] };
-
-const CATALOG_ORDER = new Map(loadCatalogV1().items.map((item, i) => [item.id, i]));
-
-/** S06's category order, then catalog order; custom lines last in their category. */
-function byListOrder(a: ItemLine, b: ItemLine): number {
-  const category = CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category);
-  const at = (l: ItemLine) => CATALOG_ORDER.get(l.catalog_item_id ?? '') ?? Number.MAX_SAFE_INTEGER;
-  return category || at(a) - at(b);
-}
-
-/** The trip's lines, one section per person in trip order, then Shared. */
-export function RuleListPreview({ tripId }: { tripId: string | undefined }) {
-  const { store } = useStore();
-  const [data, setData] = useState<Loaded | null | 'missing'>(null);
-
-  useEffect(() => {
-    if (!store || !tripId) return;
-    let live = true;
-    (async () => {
-      let trip = await store.get('trips', tripId);
-      if (!trip) return live && setData('missing');
-      // A trip left building (the app closed before its list was made) gets its list now (S04b-2).
-      if (trip.status === 'building') trip = (await buildAndSaveRuleList(store, tripId)).trip;
-      const people = await store.list('people', (p) => trip.people.includes(p.id));
-      const lines = (await store.list('item_lines', (l) => l.trip_id === tripId)).sort(byListOrder);
-      if (live) setData({ trip, people, lines });
-    })().catch(() => live && setData('missing'));
-    return () => {
-      live = false;
-    };
-  }, [store, tripId]);
-
-  if (data === 'missing' || !tripId) return <Card title="Trip not found" body="It may have been deleted on this phone." />;
-  if (data === null) return <Card title="Opening the trip" body="" />;
-
-  const owners: { key: string | null; name: string }[] = [
-    ...data.trip.people.flatMap((id) => {
-      const person = data.people.find((p) => p.id === id);
-      return person ? [{ key: id, name: person.first_name }] : [];
-    }),
-    { key: null, name: 'Shared' },
-  ];
-  return (
-    <View style={styles.stack}>
-      <Card
-        title={data.trip.name}
-        body={`${data.lines.length} things to pack. A plain list until W4-02 builds the trip home and packing screens.`}
-      />
-      {owners.map(({ key, name }) => {
-        const lines = data.lines.filter((l) => l.owner_person_id === key);
-        return (
-          <View key={key ?? 'shared'} style={styles.card}>
-            <Text variant="heading" accessibilityRole="header">
-              {name} · {lines.length} things
-            </Text>
-            {lines.map((l) => (
-              <View key={l.id} style={styles.row} accessible accessibilityLabel={`${l.name}, ${l.need}`}>
-                <Text style={styles.name}>{l.name}</Text>
-                <Text tone="muted">×{l.need}</Text>
-              </View>
-            ))}
-          </View>
-        );
-      })}
-    </View>
   );
 }
 
