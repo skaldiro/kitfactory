@@ -21,7 +21,7 @@ Naming: the app and the company are **Kitmunk** (decision 1, closed Nov 17). The
 
 ## Decided
 
-Synced from the tracker's Decisions tab on 2026-12-14 (decision 42 added, decision 43 listed as open; decision 41 added Dec 13). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
+Synced from the tracker's Decisions tab on 2026-12-14 (decision 43 closed and added; decision 42 added Dec 14, decision 41 Dec 13). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
 
 - 1 · Name: Kitmunk, for the app and the company. Domain kitmunk.com.
 - 2 · Logo: A, "the Case" (suitcase with four ribs in the crew colors, on an orange tile, lowercase kitmunk wordmark). Scout keeps the blaze. Assets: `design/system/assets/Logos/`.
@@ -49,7 +49,8 @@ Synced from the tracker's Decisions tab on 2026-12-14 (decision 42 added, decisi
 - 39 · No health data: never asked; Scout never saves health details in a fact, reason, memory or log, and never proposes a memory with a medicine name. Parent-typed items are stored as typed.
 - 41 · Store identifier: `com.kitmunk.app` for both the iOS bundle ID and the Android package. Never changes after the first store upload. Set in `app.config.ts` (issue #55).
 - 42 · Passports: one per person on any trip with a stop outside the US, on the Shared list (spec 4.1.5, issue #62).
-- Still open, do not assume: 11 cost ceiling per list (week 8; working targets in spec 4.2.5), 31 Scout's model per job (week 8; starting models in spec 4.2.1), 43 place suggestions in the S02 place field (Sat Dec 19 meeting; issue #64).
+- 43 · Place suggestions in the S02 place field: a bundled offline place list (GeoNames cities over 15,000 people, plus countries, US states and counties; CC BY 4.0, attribution in the app); free text still allowed. Built in W6-08 (Mon Dec 21), before the weather step (W6-03); that pull request moves it from Later to Must have in spec section 2 and amends the stop model (issue #64).
+- Still open, do not assume: 11 cost ceiling per list (week 8; working targets in spec 4.2.5), 31 Scout's model per job (week 8; starting models in spec 4.2.1).
 
 ## Stack
 
