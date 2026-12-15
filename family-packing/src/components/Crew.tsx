@@ -26,10 +26,12 @@ type AvatarProps = {
   size?: AvatarSize;
   /** 0 to 1. When set, the ring shows packing progress instead of a full circle. */
   progress?: number;
+  /** Inside a control that carries the label ("Ivy, 19 of 41 packed"): hidden from screen readers. */
+  decorative?: boolean;
 };
 
 /** Everyone is a circle: a crew fill, a 2.5 ring in the deep shade, and an initial. */
-export function CrewAvatar({ name, crew, size = 40, progress }: AvatarProps) {
+export function CrewAvatar({ name, crew, size = 40, progress, decorative = false }: AvatarProps) {
   const colors = crewColors(crew);
   const ring = components.avatar.ringWidth;
   const r = (size - ring) / 2;
@@ -38,8 +40,9 @@ export function CrewAvatar({ name, crew, size = 40, progress }: AvatarProps) {
   const filled = progress === undefined ? 1 : Math.max(0, Math.min(1, progress));
   return (
     <View
-      accessible
-      accessibilityLabel={progress === undefined ? name : `${name}, ${Math.round(filled * 100)} percent packed`}
+      accessible={!decorative}
+      accessibilityLabel={decorative ? undefined : name}
+      importantForAccessibility={decorative ? 'no-hide-descendants' : 'auto'}
       style={{ width: size, height: size }}
     >
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
@@ -47,17 +50,20 @@ export function CrewAvatar({ name, crew, size = 40, progress }: AvatarProps) {
         {progress !== undefined && (
           <Circle cx={size / 2} cy={size / 2} r={r} stroke={color.track} strokeWidth={ring} fill="none" />
         )}
-        <Circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke={colors.deep}
-          strokeWidth={ring}
-          fill="none"
-          strokeDasharray={`${circumference * filled} ${circumference}`}
-          strokeLinecap={filled < 1 ? 'round' : 'butt'}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        />
+        {/* Nothing packed draws no arc: a round cap on a zero-length dash would show as a dot. */}
+        {filled > 0 && (
+          <Circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            stroke={colors.deep}
+            strokeWidth={ring}
+            fill="none"
+            strokeDasharray={`${circumference * filled} ${circumference}`}
+            strokeLinecap={filled < 1 ? 'round' : 'butt'}
+            transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          />
+        )}
       </Svg>
       <View style={styles.center}>
         <RNText

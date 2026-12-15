@@ -92,6 +92,8 @@ const PREFIX = `kitmunk/v${STORE_VERSION}/`;
 const keyFor = (table: TableName, id: string) => `${PREFIX}${table}/${id}`;
 /** Outside every table's prefix, so `list` and `exportHousehold` never see it. */
 export const DRAFT_KEY = `${PREFIX}draft/new-trip`;
+/** View settings on this phone; outside every table's prefix too. */
+export const PREFS_PREFIX = `${PREFIX}prefs/`;
 
 export class StoreError extends Error {}
 
@@ -167,6 +169,24 @@ export function createStore(backend: KeyValueBackend) {
 
     async clearDraft(): Promise<void> {
       await backend.removeItem(DRAFT_KEY);
+    },
+
+    /**
+     * A small view setting kept on this phone only (never synced or exported),
+     * for example which S06 categories are closed. A damaged value reads as none.
+     */
+    async getPref<V>(name: string): Promise<V | null> {
+      const raw = await backend.getItem(`${PREFS_PREFIX}${name}`);
+      if (raw === null) return null;
+      try {
+        return JSON.parse(raw) as V;
+      } catch {
+        return null;
+      }
+    },
+
+    async putPref(name: string, value: unknown): Promise<void> {
+      await backend.setItem(`${PREFS_PREFIX}${name}`, JSON.stringify(value));
     },
 
     /** Every record of one household, by table: what moves to the account at sign-in. */

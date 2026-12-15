@@ -16,8 +16,9 @@ import { color, components, iconSize, radius, spacing } from '@/theme';
 
 /**
  * "/": S01a when the phone has no trips (spec S01a), else S01b. S01b is built
- * in W10-04; until then its stand-in lists the trips on this phone, starts a
- * new one, and links to the component gallery and every placeholder route.
+ * in W10-04; until then its stand-in lists the trips on this phone (each
+ * opens S05), starts a new one, and links to the component gallery and every
+ * placeholder route.
  */
 export default function Home() {
   const { store, error } = useStore();
@@ -50,14 +51,12 @@ export default function Home() {
       </Text>
       <View style={styles.card}>
         {trips.map((trip) => (
-          <View key={trip.id} style={styles.row}>
-            <View style={styles.flex}>
-              <Text variant="body-strong">{trip.name}</Text>
-              <Text variant="small" tone="muted">
-                {trip.people.length} people · {trip.status}
-              </Text>
-            </View>
-          </View>
+          <NavRow
+            key={trip.id}
+            href={{ pathname: '/trips/[id]', params: { id: trip.id } }}
+            title={trip.name}
+            detail={`${trip.people.length} people · ${trip.status}`}
+          />
         ))}
       </View>
       <View style={styles.card}>
