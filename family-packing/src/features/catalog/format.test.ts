@@ -1,6 +1,7 @@
 import {
   CATALOG_FORMAT,
   CATALOG_FORMAT_VERSION,
+  childrenWhere,
   conditionHolds,
   parseCatalog,
   styleIncludes,
@@ -39,7 +40,7 @@ const adapter: CatalogItem = {
   category: 'travel_day',
   scope: 'shared',
   age_bands: ['under1', '1to2', '3to5', '6to12', '13to17', 'adult'],
-  when: { abroad: true },
+  when: { foreign_plugs: true },
   quantity: { rule: 'per_person_shared', per: 2 },
   style_min: 'light',
   tags: ['abroad'],
@@ -75,8 +76,14 @@ describe('catalog file format', () => {
     expect(parseCatalog(file([{ ...socks, quantity: { rule: 'fixed', n: 0 } }])).ok).toBe(false);
   });
 
-  it('per_person_shared is for shared items; per_night_child for kids only', () => {
+  it('per_person_shared and per_child_shared are for shared items; per_night_child for kids only', () => {
     expect(parseCatalog(file([{ ...socks, quantity: { rule: 'per_person_shared' } }])).ok).toBe(false);
+    expect(parseCatalog(file([{ ...socks, quantity: { rule: 'per_child_shared' } }])).ok).toBe(false);
+    const carSeat = { ...adapter, id: 'travel-car-seat', when: undefined, quantity: { rule: 'per_child_shared' } };
+    expect(parseCatalog(file([carSeat])).ok).toBe(true);
+    const who = { fact: 'travels_with', has: 'car_seat' };
+    expect(parseCatalog(file([{ ...carSeat, quantity: { rule: 'per_child_shared', who } }])).ok).toBe(true);
+    expect(parseCatalog(file([{ ...carSeat, quantity: { rule: 'per_child_shared', who: { fact: 'x', in: ['y'] } } }])).ok).toBe(false);
     const diapers = { ...swimDiapers, when: undefined, quantity: { rule: 'per_night_child', per_day: 6, per_night: 1 } };
     expect(parseCatalog(file([diapers])).ok).toBe(true);
     expect(parseCatalog(file([{ ...diapers, age_bands: ['1to2', 'adult'] }])).ok).toBe(false);
@@ -93,6 +100,17 @@ describe('catalog file format', () => {
     expect(bad({ nights: { min: 8 } })).toBe(true);
     expect(bad({ nights: { from: 8 } })).toBe(false);
     expect(bad({ climate: ['cold'], abroad: true })).toBe(false);
+    expect(bad({ foreign_plugs: true })).toBe(true);
+    expect(bad({ foreign_plugs: false })).toBe(false);
+  });
+
+  it('any_child holds a condition checked per child, and never nests', () => {
+    const bad = (when: unknown) => parseCatalog(file([{ ...socks, when }])).ok;
+    expect(bad({ any_child: { age_band: ['under1', '3to5'] } })).toBe(true);
+    expect(bad({ any_child: { age_band: ['baby'] } })).toBe(false);
+    expect(bad({ any_child: { not: { any_child: { age_band: ['3to5'] } } } })).toBe(false);
+    const nested = { rule: 'per_child_shared', who: { any_child: { age_band: ['3to5'] } } };
+    expect(parseCatalog(file([{ ...adapter, quantity: nested }])).ok).toBe(false);
   });
 });
 
@@ -104,6 +122,11 @@ describe('conditions', () => {
     maxWetDaysPerWeek: 1,
     nights: 9,
     abroad: true,
+    foreignPlugs: false,
+    children: [
+      { ageBand: '1to2', facts: { travels_with: ['car_seat'] } },
+      { ageBand: '13to17', facts: {} },
+    ],
     ...o,
   });
 
@@ -125,6 +148,18 @@ describe('conditions', () => {
     expect(conditionHolds({ nights: { min: 8 } }, ctx())).toBe(true);
     expect(conditionHolds({ nights: { max: 7 } }, ctx())).toBe(false);
     expect(conditionHolds({ abroad: true }, ctx({ abroad: false }))).toBe(false);
+    expect(conditionHolds({ foreign_plugs: true }, ctx())).toBe(false);
+    expect(conditionHolds({ foreign_plugs: true }, ctx({ foreignPlugs: true }))).toBe(true);
+  });
+
+  it('any_child checks each child with their own age band and facts', () => {
+    expect(conditionHolds({ any_child: { age_band: ['1to2'] } }, ctx({ ageBand: null }))).toBe(true);
+    expect(conditionHolds({ any_child: { age_band: ['6to12'] } }, ctx())).toBe(false);
+    expect(conditionHolds({ any_child: { age_band: ['1to2', '3to5', '6to12'] } }, ctx({ children: [] }))).toBe(false);
+    const seat: Condition = { fact: 'travels_with', has: 'car_seat' };
+    expect(childrenWhere(seat, ctx())).toBe(1);
+    expect(childrenWhere(undefined, ctx())).toBe(2);
+    expect(childrenWhere({ age_band: ['adult'] }, ctx())).toBe(0);
   });
 
   it('an unknown fact is never true', () => {

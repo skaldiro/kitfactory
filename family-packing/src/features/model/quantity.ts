@@ -2,6 +2,7 @@
  * Quantity rules the catalog uses (spec 4.1.5, Q30). W4-01's list generator
  * calls these; W3-03 tunes the numbers in the catalog, not here.
  */
+import type { Condition } from '../catalog/format';
 import { nightsBetween } from './age';
 import type { Stop, TripFact } from './entities';
 import { NEED_MAX, NEED_MIN } from './vocab';
@@ -16,7 +17,12 @@ export type QuantityRule =
   /** Diapers and pull-ups: per day, or per night when K1 says nights only. */
   | { rule: 'per_night_child'; per_day: number; per_night: number }
   /** One per `per` travelers (default 1), owned by Shared (adapters: per 2). */
-  | { rule: 'per_person_shared'; per?: number };
+  | { rule: 'per_person_shared'; per?: number }
+  /**
+   * One per child on the trip for whom `who` holds (every child without it),
+   * owned by Shared (car seats, #60). No such child: the line is left off.
+   */
+  | { rule: 'per_child_shared'; who?: Condition };
 
 /** When laundry can happen on a trip. */
 export type LaundryPlan =
@@ -86,6 +92,8 @@ export type QuantityContext = {
   laundry: LaundryPlan;
   /** People on the trip, for Shared items. */
   travelers: number;
+  /** Children `who` holds for, for `per_child_shared` (from `childrenWhere`). */
+  children?: number;
   /** The K1 answer for this child is "Nights only". */
   nightsOnly?: boolean;
 };
@@ -104,5 +112,7 @@ export function quantityFor(rule: QuantityRule, ctx: QuantityContext): number {
       return boundNeed(ctx.nightsOnly ? ctx.nights * rule.per_night : days * rule.per_day);
     case 'per_person_shared':
       return boundNeed(ctx.travelers / (rule.per ?? 1));
+    case 'per_child_shared':
+      return boundNeed(ctx.children ?? 0);
   }
 }

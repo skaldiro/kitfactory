@@ -1,8 +1,9 @@
 /**
  * The Q20 check for catalog v1 (spec 4.1.5): every item packed on Daniel's
- * 5 test trips (eval/trips/01 to 05) traces back to a catalog item whose
- * conditions hold on the trip's facts, or is a custom item, or is not a
- * list item at launch. catalog-v1.test.ts checks every line here.
+ * 5 test trips (eval/trips/01 to 05) traces back to a line the rule list
+ * makes for that trip, or is a custom item, or is not a list item at launch.
+ * src/features/list/trips.test.ts runs the list generator (W4-01) on every
+ * trip here and checks each line; every file in eval/trips needs a trip here.
  *
  * The facts are what the app would know after S02, S03 and S09b for that
  * trip; usual weather is what the trip file says, as a climate band.
@@ -36,16 +37,18 @@ export type TraceTrip = {
   facts: Facts;
   climate: ClimateBand[];
   wetDaysPerWeek: number;
-  abroad: boolean;
+  /** Each stop's country (ISO 3166-1 alpha-2), for passports and plug adapters. */
+  countries: string[];
   laundry: LaundryPlan;
   people: TracePerson[];
   lines: TraceLine[];
   /** Catalog items the rule list adds that the family did not pack or want; checked to be on the list. */
   excess: { id: string; why: string }[];
+  /** Catalog items the rule list must leave off this trip (W3-04 review fixes); checked to be absent. */
+  absent: { id: string; why: string }[];
 };
 
 const L = (owners: string, packed: string, ...refs: TraceRef[]): TraceLine => ({ owners, packed, refs });
-const PASSPORTS = { outside: 'Passports and travel documents are out of scope at launch (spec 4.1.5)' };
 const BAGS = { outside: 'Bags are not items; S10b bags are made by hand (spec 4.1.2, Luggage)' };
 const ADULTS: TracePerson[] = [
   { name: 'Dad', band: 'adult' },
@@ -60,7 +63,7 @@ export const TRACE_V1: TraceTrip[] = [
     facts: { getting_there: ['flying'], staying_in: ['hotel'], laundry: ['none'], doing: ['sightseeing', 'event'] },
     climate: ['warm'],
     wetDaysPerWeek: 4,
-    abroad: true,
+    countries: ['MX'],
     laundry: { kind: 'none' },
     people: [
       ...ADULTS,
@@ -82,7 +85,7 @@ export const TRACE_V1: TraceTrip[] = [
       L('Shared', 'Umbrella (missing)', 'other-umbrella'),
       L('Dad', 'Personal medicines', 'toiletries-medicines'),
       L('Dad+Mom', 'Phone chargers', 'travel-phone-charger'),
-      L('Shared', '3 passports', PASSPORTS),
+      L('Shared', '3 passports', { id: 'travel-passports', need: 3 }),
       L('Milo', '5 outfits', { id: 'clothing-outfits', need: 5 }),
       L('Milo', 'About 20 diapers', { id: 'toiletries-diapers', need: 20 }),
       L('Milo', 'Wipes', 'toiletries-wipes'),
@@ -92,11 +95,12 @@ export const TRACE_V1: TraceTrip[] = [
       L('Milo', 'A few toys', 'sleep-toys'),
       L('Milo', 'Diaper bag', 'travel-diaper-bag'),
       L('Milo', 'Travel stroller', 'travel-stroller'),
-      L('Milo', 'Car seat (checked, used in taxis)', 'travel-car-seat'),
+      L('Milo', 'Car seat (checked, used in taxis)', { id: 'travel-car-seat', need: 1 }),
       L('Milo', 'Blackout cover for the hotel crib', 'sleep-blackout-shade'),
       L('Milo', 'Sound machine', 'sleep-sound-machine'),
     ],
     excess: [{ id: 'clothing-rain-jacket', why: 'Not packed; the family wished for rain gear (umbrella missing)' }],
+    absent: [{ id: 'travel-plug-adapter', why: 'Mexico takes US plugs (#62 item 4)' }],
   },
   {
     file: '02-south-lake-tahoe-feb-2026.md',
@@ -111,7 +115,7 @@ export const TRACE_V1: TraceTrip[] = [
     },
     climate: ['cold'],
     wetDaysPerWeek: 2,
-    abroad: false,
+    countries: ['US'],
     laundry: { kind: 'none' },
     people: [
       { name: 'Dad', band: 'adult' },
@@ -136,7 +140,7 @@ export const TRACE_V1: TraceTrip[] = [
       L('Dad+Mom', '2 base layers (Mom unused)', { id: 'clothing-base-layers', need: 2 }),
       L('Dad+Mom', 'Gloves (Mom unused)', 'clothing-gloves'),
       L('Dad+Mom', 'Small hydration pack (Mom unused)', 'activities-hydration-pack'),
-      L('Dad+Mom', 'Headphones (Mom unused)', { custom: 'Headphones for the slopes; the catalog has them for flights only' }),
+      L('Dad+Mom', 'Headphones (Mom unused)', 'travel-headphones'),
       L('Dad+Mom', 'Wool socks (Mom unused)', 'clothing-warm-socks'),
       L('Dad+Mom', 'Snacks and protein bars (Mom unused)', 'travel-snacks'),
       L('Dad+Mom+Milo', '1 beanie', 'clothing-winter-hat'),
@@ -151,7 +155,7 @@ export const TRACE_V1: TraceTrip[] = [
       L('Milo', 'Pack and play', 'sleep-travel-crib'),
       L('Milo', 'Blackout cover', 'sleep-blackout-shade'),
       L('Milo', 'Sound machine', 'sleep-sound-machine'),
-      L('Milo', 'Car seat', 'travel-car-seat'),
+      L('Milo', 'Car seat', { id: 'travel-car-seat', need: 1 }),
       L('Milo', 'Stroller', 'travel-stroller'),
       L('Milo', 'Stroller weather cover', 'travel-stroller-cover'),
       L('Milo', 'Formula', 'other-formula'),
@@ -166,6 +170,10 @@ export const TRACE_V1: TraceTrip[] = [
     excess: [
       { id: 'activities-skis', why: 'Mom\'s gear went unused: "doing skiing" is a trip fact, so every adult gets ski gear (W3-04 gap)' },
     ],
+    absent: [
+      { id: 'travel-passports', why: 'A trip inside the US (decision 42)' },
+      { id: 'travel-plug-adapter', why: 'A trip inside the US' },
+    ],
   },
   {
     file: '03-japan-fiji-jun-2024.md',
@@ -179,7 +187,7 @@ export const TRACE_V1: TraceTrip[] = [
     },
     climate: ['warm'],
     wetDaysPerWeek: 3,
-    abroad: true,
+    countries: ['JP', 'FJ'],
     laundry: { kind: 'once', washDay: 7 },
     people: ADULTS,
     lines: [
@@ -199,7 +207,7 @@ export const TRACE_V1: TraceTrip[] = [
       L('Dad+Mom', 'Refillable water bottles', 'activities-water-bottle'),
       L('Dad+Mom', 'Toiletries', 'toiletries-kit', 'toiletries-toothbrush', 'toiletries-toothpaste'),
       L('Dad+Mom', 'Personal medicines', 'toiletries-medicines'),
-      L('Shared', '2 passports', PASSPORTS),
+      L('Shared', '2 passports', { id: 'travel-passports', need: 2 }),
       L('Shared', '2 plug adapters', 'travel-plug-adapter'),
       L('Shared', '1 large checked suitcase', BAGS),
       L('Dad+Mom', '1 backpack', 'activities-day-pack'),
@@ -210,6 +218,7 @@ export const TRACE_V1: TraceTrip[] = [
       { id: 'other-umbrella', why: 'Not brought, not missed' },
       { id: 'other-laundry-kit', why: 'Not on the list; the laundromat had what they needed' },
     ],
+    absent: [{ id: 'toiletries-kids-bath', why: 'No child on the trip (#62 item 8)' }],
   },
   {
     file: '04-turkey-greece-sep-2026.md',
@@ -224,7 +233,7 @@ export const TRACE_V1: TraceTrip[] = [
     },
     climate: ['warm'],
     wetDaysPerWeek: 0,
-    abroad: true,
+    countries: ['TR', 'GR'],
     laundry: { kind: 'once', washDay: 7 },
     people: [
       ...ADULTS,
@@ -259,7 +268,7 @@ export const TRACE_V1: TraceTrip[] = [
       L('Dad+Mom+Milo', 'Personal medicines', 'toiletries-medicines'),
       L('Dad+Mom', 'Phone chargers', 'travel-phone-charger'),
       L('Shared', 'Plug adapters', { id: 'travel-plug-adapter', need: 2 }),
-      L('Shared', '3 passports', PASSPORTS),
+      L('Shared', '3 passports', { id: 'travel-passports', need: 3 }),
       L('Dad', 'Tablet', 'travel-tablet'),
       L('Milo', 'About 80 diapers (about 15 left over)', { id: 'toiletries-diapers', need: 80 }),
       L('Milo', 'Wipes', { id: 'toiletries-wipes', need: 2 }),
@@ -271,12 +280,13 @@ export const TRACE_V1: TraceTrip[] = [
       L('Milo', 'Travel stroller', 'travel-stroller'),
       L('Milo', 'Pack and play (checked)', 'sleep-travel-crib'),
       L('Milo', 'Blackout tent', 'sleep-blackout-shade'),
-      L('Milo', 'Car seat (checked)', 'travel-car-seat'),
+      L('Milo', 'Car seat (checked)', { id: 'travel-car-seat', need: 1 }),
       L('Shared', '2 large checked suitcases, 1 carry-on', BAGS),
       L('Milo', '1 diaper bag', 'travel-diaper-bag'),
       L('Dad', '1 backpack', 'activities-day-pack'),
     ],
     excess: [],
+    absent: [],
   },
   {
     file: '05-barranquilla-dec-2026.md',
@@ -291,7 +301,7 @@ export const TRACE_V1: TraceTrip[] = [
     },
     climate: ['warm'],
     wetDaysPerWeek: 1,
-    abroad: true,
+    countries: ['US', 'CO'],
     laundry: { kind: 'every', days: 7 },
     people: [
       ...ADULTS,
@@ -336,7 +346,7 @@ export const TRACE_V1: TraceTrip[] = [
       L('Milo', 'A few toys from home', 'sleep-toys'),
       L('Milo', 'New plane toys (to buy)', 'travel-plane-toys'),
       L('Milo', 'Personal medicines', 'toiletries-medicines'),
-      L('Shared', '3 passports', PASSPORTS),
+      L('Shared', '3 passports', { id: 'travel-passports', need: 3 }),
       L('Shared', 'Check-MIG form, filed online', { custom: "Colombia's entry form; Scout adds it from the note" }),
       L('Shared', 'Miami hotel booking', 'travel-bookings'),
       L('Dad+Mom', 'Toiletries', 'toiletries-kit', 'toiletries-toothbrush', 'toiletries-toothpaste'),
@@ -348,9 +358,12 @@ export const TRACE_V1: TraceTrip[] = [
       L('Shared', '1 checked bag, 1 carry-on', BAGS),
     ],
     excess: [
-      { id: 'travel-plug-adapter', why: 'Colombia uses US plugs; "abroad" is by country, not plug type (W3-04 gap)' },
       { id: 'toiletries-sunscreen', why: 'Removed by the parent: they buy it there' },
       { id: 'other-kid-snacks', why: 'The grandparents cover food and snacks' },
+    ],
+    absent: [
+      { id: 'travel-plug-adapter', why: 'Miami and Colombia take US plugs (#62 item 4)' },
+      { id: 'travel-car-seat', why: 'The grandparents have a car seat (K4: not needed)' },
     ],
   },
 ];

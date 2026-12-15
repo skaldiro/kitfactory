@@ -21,7 +21,7 @@ Naming: the app and the company are **Kitmunk** (decision 1, closed Nov 17). The
 
 ## Decided
 
-Synced from the tracker's Decisions tab on 2026-12-13 (decision 41 added; decision 10 wording completed Dec 7). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
+Synced from the tracker's Decisions tab on 2026-12-14 (decision 42 added, decision 43 listed as open; decision 41 added Dec 13). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
 
 - 1 · Name: Kitmunk, for the app and the company. Domain kitmunk.com.
 - 2 · Logo: A, "the Case" (suitcase with four ribs in the crew colors, on an orange tile, lowercase kitmunk wordmark). Scout keeps the blaze. Assets: `design/system/assets/Logos/`.
@@ -48,7 +48,8 @@ Synced from the tracker's Decisions tab on 2026-12-13 (decision 41 added; decisi
 - 38 · Accounts are for adults 18 and over. Kids are profiles. Teen accounts Later.
 - 39 · No health data: never asked; Scout never saves health details in a fact, reason, memory or log, and never proposes a memory with a medicine name. Parent-typed items are stored as typed.
 - 41 · Store identifier: `com.kitmunk.app` for both the iOS bundle ID and the Android package. Never changes after the first store upload. Set in `app.config.ts` (issue #55).
-- Still open, do not assume: 11 cost ceiling per list (week 8; working targets in spec 4.2.5), 31 Scout's model per job (week 8; starting models in spec 4.2.1).
+- 42 · Passports: one per person on any trip with a stop outside the US, on the Shared list (spec 4.1.5, issue #62).
+- Still open, do not assume: 11 cost ceiling per list (week 8; working targets in spec 4.2.5), 31 Scout's model per job (week 8; starting models in spec 4.2.1), 43 place suggestions in the S02 place field (Sat Dec 19 meeting; issue #64).
 
 ## Stack
 

@@ -131,7 +131,7 @@ Sized to the tracker's 16 weeks: 9 build weeks (3 to 11, with weeks 6 and 7 over
 - Asking for, or saving as a fact about a person, any health information (decision 39).
 - Ads, ad or tracking SDKs, selling data, using trips to train models (A2 promises).
 - Uploading or storing voice audio (decision 8).
-- Itinerary planning, reservations, flight imports, passport storage, price comparison and shopping integrations, jet-lag advice, photo recognition of items (PRD "Not in this MVP"; none of them is packing).
+- Itinerary planning, reservations, flight imports, passport storage (numbers or scans; the Passports packing line is decision 42), price comparison and shopping integrations, jet-lag advice, photo recognition of items (PRD "Not in this MVP"; none of them is packing).
 
 ### 2.2 Design vs PRD conflicts
 
@@ -262,13 +262,13 @@ The six facts S04 counts ("All 6 covered"), plus the per-stop and per-person fac
 
 | Fact | Values | Asked in | When unknown (rule default) | What it changes in the list |
 | --- | --- | --- | --- | --- |
-| Getting there | any of flying, driving, train, ferry | S02 chips | Not driving | Flying: liquids bag, travel-day kit, carry-on comfort items. Driving: car kit, car seats question. Train or ferry: motion sickness items when a child is under 10. |
+| Getting there | any of flying, driving, train, ferry | S02 chips | Not driving | Flying: liquids bag, travel-day kit, carry-on comfort items, headphones. Driving: car kit, headphones (W3-04 review), car seats question. Train or ferry: motion sickness items when a child is under 10. |
 | Staying in | any of hotel, rental, family or friends, camping, cruise; per stop when the note says so | S02 chips, note | Hotel | Rental or family: kitchen and laundry basics are not packed, toiletries are. Hotel: no towels. Camping: shared camping gear (4.1.4). Cruise: formal night outfit, lanyard. |
 | Laundry | none, once (with the stop), weekly, whenever | Note, an S03 question | None for 7 nights or fewer; one wash a week beyond 7 nights | Per-day clothing covers the days until the first wash plus a spare. |
 | Luggage | follows packing style and getting there: Light means carry-ons only, Balanced one checked bag, Ready checked bags as needed | Derived; editable through style | From style | Quantity caps; liquids under 100 ml when carry-ons only and flying. Bags are not created from it (S10b stays manual). |
 | Doing | any of the nine S02 activity chips, plus events read from the note | S02 chips, note | Sightseeing | Each activity adds its catalog group (swim, hike, ski, formal, theme park). Some trigger a question (4.1.3). |
 | Packing style | light, balanced, ready | A1 default, an S03 question | Balanced | Decides optional extras only (a second swimsuit, spare shoes, a dressy outfit); never changes per-day counts (Q30). |
-| Per stop: place | free text; resolved to latitude, longitude, place label and country by J1 | S02 | Required | Climate (below), plug adapter when the country differs from home (US, decision 10). |
+| Per stop: place | free text; resolved to latitude, longitude, place label and country by J1 | S02 | Required | Climate (below). Passports, one per person on Shared, when any stop is outside the US (decision 42). A plug adapter when the country's sockets don't take US plugs (types A and B), not for every country abroad: none for Canada, Mexico, Colombia or Japan (W3-04 review; the list is `src/features/model/plugs.ts`). A place not resolved yet counts as home. |
 | Per stop: getting there from the last stop | flying, driving, train, ferry | Note, an S03 question when there are 2 or more stops | Same as the trip's Getting there | Travel-day items per leg (a liquids bag for a flight leg, motion items for a ferry leg); a driving leg triggers the car seats question. |
 | Per stop: dates | arrive and leave dates | S02, S02b | Required | Days per stop, total days, per-day quantities, climate months. |
 | Per stop: usual weather | low and high temperature, wet days per week, a short sky line; a climate average, never a forecast | Fetched from NASA POWER climatology (decision 7), never asked unless unavailable | A weather question, else "mild with rain" | Warm, cold and rain clothing groups and their quantities. |
@@ -364,12 +364,13 @@ This is what W2-08 builds as TypeScript types and on-phone storage, and what W5-
 - `per_day`: days = nights + 1; with laundry, quantity = days until the first wash + 1 spare. Over 7 nights with laundry unknown or skipped, assume one wash a week. No caps by style (Q30).
 - `per_n_days k`: one per k days, at least 1 (pajamas every 3 days).
 - `per_night_child`: diapers and pull-ups by age band and K1 answer; this is the one rule with no cap.
-- `per_person_shared`: one per traveler, owned by Shared (passports are out of scope; adapters are per 2 people).
+- `per_person_shared`: one per traveler, owned by Shared (passports one per traveler on a trip with a stop outside the US, decision 42; adapters are per 2 people).
+- `per_child_shared`: one per child on the trip, optionally only the children a condition holds for, owned by Shared; with no such child the line is left off (car seats, one per child who needs one, issue #60).
 - Every quantity is then bounded to 1 to 99.
 
 **Not in the model on purpose**: who packs an item (decision 5), item photos, prices, shopping links, a per-item weight.
 
-**Check against the test trips** (W2-16 step 4): moved to W3-03, which builds catalog v1 from the 20 trips and must show every item on those trips traces back to a fact above or is a custom item. Q20.
+**Check against the test trips** (W2-16 step 4): moved to W3-03, which builds catalog v1 from every trip in eval/trips (5 now; 15 once the W2-12 trips land) and must show every item on those trips traces back to a fact above or is a custom item. Q20. Since W4-01 the trace runs through the list generator, and a test fails when a file in `eval/trips/` has no trace.
 
 ### 4.2 Scout: follow-ups, building lists, changing lists (W2-17)
 
@@ -438,7 +439,7 @@ Detail in `docs/scout-design.md`. Summary:
 | J3 | Schema valid; invented items (not catalog, not flagged custom); quantity outside the rule band; duplicates; must-have items present (founder-labeled per trip); fallback and partial rates; p95 latency; cost | Each list: missing, wrong, excess (W8-03, W8-04) | Set in week 8 |
 | J4 | The 30 parent requests plus adversarial cases: expected change set precision and recall; no change outside the trip; no silent memory | Spot-check 10 | Set in week 8 |
 
-Held out: 5 of the 20 trips are never used while writing prompts. Tracing across a whole trip's runs (for example OpenTelemetry next to `scout_runs`) is considered in W7-03 (Q26). About 15 adversarial cases (instructions hidden in a note, a 30-night trip with 6 kids, a request in another language, contradictory facts, a note with health details and an email address, a request to delete everything) run on every Scout change.
+Held out: 5 of the 15 trips (the harness set, decided Dec 14) are never used while writing prompts. Tracing across a whole trip's runs (for example OpenTelemetry next to `scout_runs`) is considered in W7-03 (Q26). About 15 adversarial cases (instructions hidden in a note, a 30-night trip with 6 kids, a request in another language, contradictory facts, a note with health details and an email address, a request to delete everything) run on every Scout change.
 
 #### 4.2.8 Things Scout must never do
 
