@@ -30,6 +30,7 @@ import { IconButton, ICON_STROKE } from '@/components/IconButton';
 import { packState } from '@/components/ItemRow';
 import { Sheet, Toast } from '@/components/Sheet';
 import { Text } from '@/components/Text';
+import { LoadError } from '@/components/LoadError';
 import type { Bag, ItemLine } from '@/features/model/entities';
 import { isDone } from '@/features/model/progress';
 import type { BagType } from '@/features/model/vocab';
@@ -62,8 +63,9 @@ import { checkLabel, nextPacked, ownerKey, ownersOf, toastText, type Owner } fro
 const BAG_ICON: Record<BagType, LucideIcon> = { checked: Luggage, carry_on: Briefcase, backpack: Backpack, tote: ShoppingBag };
 
 export function BagsScreen({ tripId }: { tripId: string | undefined }) {
-  const { state, store, replaceLines, apply } = useTrip(tripId);
+  const { state, store, replaceLines, apply, retry } = useTrip(tripId);
   if (state.kind === 'missing') return <TripMissing />;
+  if (state.kind === 'error') return <LoadError onRetry={retry} />;
   if (state.kind === 'loading' || !store) return <View style={styles.screen} />;
   return (
     <Bags
@@ -520,8 +522,9 @@ const styles = StyleSheet.create({
   toast: { position: 'absolute', left: spacing['screen-edge'], right: spacing['screen-edge'] },
   setupRow: { flexDirection: 'row', alignItems: 'center', gap: spacing['3'] },
   typeChip: {
-    width: 96,
-    height: input.height,
+    minWidth: 96,
+    paddingHorizontal: spacing['2'],
+    minHeight: input.height,
     borderRadius: radius.control,
     backgroundColor: color.mist,
     alignItems: 'center',
@@ -530,7 +533,7 @@ const styles = StyleSheet.create({
   typeText: { fontFamily: archivo('600') },
   removeHit: { width: spacing.touch, height: input.height, alignItems: 'center', justifyContent: 'center' },
   addBag: {
-    height: spacing.input,
+    minHeight: spacing.input,
     borderRadius: radius.control,
     backgroundColor: color.mist,
     flexDirection: 'row',

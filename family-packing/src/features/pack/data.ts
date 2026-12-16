@@ -8,7 +8,7 @@
  * reverts what the person sees.
  */
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { buildAndSaveRuleList } from '../list/save';
 import type { Bag, ItemLine, Person, Stop, Trip } from '../model/entities';
@@ -92,29 +92,38 @@ export async function loadTrip(store: Store, tripId: string): Promise<TripData |
   return { trip, stops, people, lines, bags };
 }
 
-export type Loaded = { kind: 'loading' } | { kind: 'missing' } | { kind: 'ready'; data: TripData };
+/** `error`: the store couldn't be read; the screen shows the shared error with Try again (R22). */
+export type Loaded = { kind: 'loading' } | { kind: 'missing' } | { kind: 'error' } | { kind: 'ready'; data: TripData };
 
 /** Loads the trip whenever the screen gains focus, so S05 shows what S06 just packed. */
 export function useTrip(tripId: string | undefined) {
   const { store, error } = useStore();
   const [state, setState] = useState<Loaded>({ kind: 'loading' });
+  const live = useRef(true);
+
+  const load = useCallback(async () => {
+    if (error || !tripId) {
+      setState({ kind: 'missing' });
+      return;
+    }
+    if (!store) return;
+    try {
+      const data = await loadTrip(store, tripId);
+      if (live.current) setState(data ? { kind: 'ready', data } : { kind: 'missing' });
+    } catch {
+      // A read that fails is not a missing trip: the trip is still on the phone.
+      if (live.current) setState({ kind: 'error' });
+    }
+  }, [store, error, tripId]);
 
   useFocusEffect(
     useCallback(() => {
-      if (error || !tripId) {
-        setState({ kind: 'missing' });
-        return;
-      }
-      if (!store) return;
-      let live = true;
-      loadTrip(store, tripId).then(
-        (data) => live && setState(data ? { kind: 'ready', data } : { kind: 'missing' }),
-        () => live && setState({ kind: 'missing' }),
-      );
+      live.current = true;
+      void load();
       return () => {
-        live = false;
+        live.current = false;
       };
-    }, [store, error, tripId]),
+    }, [load]),
   );
 
   /** Replaces lines on screen at once (the write is queued by `packLine`). */
@@ -147,7 +156,7 @@ export function useTrip(tripId: string | undefined) {
     [],
   );
 
-  return { state, store, replaceLines, apply };
+  return { state, store, replaceLines, apply, retry: load };
 }
 
 /** Replaces rows by id, appends new ones, and drops removed ids, keeping order. */

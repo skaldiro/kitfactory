@@ -44,7 +44,7 @@ export function Confirm({ visible, icon: Icon, title, body, go, back, danger = t
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onBack}>
       <View style={[styles.scrim, { backgroundColor: components.sheet.scrim }]}>
-        <Pressable style={styles.flex} accessibilityLabel={back} onPress={onBack} />
+        <Pressable style={styles.flex} accessibilityRole="button" accessibilityLabel={back} onPress={onBack} />
         <View
           accessibilityViewIsModal
           accessibilityRole="alert"

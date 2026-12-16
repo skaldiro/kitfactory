@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text as RNText, TextInput, View, type TextInputProps } from 'react-native';
 
-import { archivo, color, components, iconSize, padding, spacing, textStyle } from '@/theme';
+import { archivo, color, components, iconSize, MAX_FONT_SCALE, padding, spacing, textStyle } from '@/theme';
 
 import { ICON_STROKE } from './IconButton';
 
@@ -22,7 +22,7 @@ export function TextField({ strong, bare, grow, onFocus, onBlur, ...rest }: Fiel
   const token = components.input;
   const [focused, setFocused] = useState(false);
   return (
-    <TextInput
+    <TextInput maxFontSizeMultiplier={MAX_FONT_SCALE}
       {...rest}
       placeholderTextColor={color.muted}
       onFocus={(e) => {
@@ -45,7 +45,7 @@ export function TextField({ strong, bare, grow, onFocus, onBlur, ...rest }: Fiel
           : [
               padding(token.padding),
               {
-                height: token.height,
+                minHeight: token.height,
                 backgroundColor: token.backgroundColor,
                 borderColor: focused ? token.focusBorderColor : token.borderColor,
                 borderWidth: token.borderWidth,
@@ -77,7 +77,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, f
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={[styles.track, fill && styles.trackFill, { height: token.height, padding: token.padding, borderRadius: token.rounded, backgroundColor: onMist ? color.card : token.backgroundColor }]}
+      style={[styles.track, fill && styles.trackFill, { minHeight: token.height, padding: token.padding, borderRadius: token.rounded, backgroundColor: onMist ? color.card : token.backgroundColor }]}
     >
       {options.map((option) => {
         const on = option.value === value;
@@ -92,10 +92,10 @@ export function Segmented<T extends string>({ label, options, value, onChange, f
             style={[
               styles.segment,
               fill && styles.segmentFill,
-              { height: inner, borderRadius: token.rounded - token.padding, backgroundColor: on ? color.ink : 'transparent' },
+              { minHeight: inner, borderRadius: token.rounded - token.padding, backgroundColor: on ? color.ink : 'transparent' },
             ]}
           >
-            <RNText style={[textStyle(components.chip.typography), styles.segmentText, { color: on ? color.mist : color.ink }]}>
+            <RNText maxFontSizeMultiplier={MAX_FONT_SCALE} style={[textStyle(components.chip.typography), styles.segmentText, { color: on ? color.mist : color.ink }]}>
               {option.label}
             </RNText>
           </Pressable>
@@ -119,14 +119,29 @@ type StepperProps = {
   plusIcon: LucideIcon;
 };
 
-/** Stepper: minus, the value, plus, on a mist track 44 tall. An end it can't pass shows its icon in edge. */
+/**
+ * Stepper: minus, the value, plus, on a mist track 44 tall. An end it can't
+ * pass shows its icon in edge. Screen readers get one adjustable control
+ * ("Age of Leo, 3 yrs"; swipe up or down to change it) instead of three stops.
+ */
 export function Stepper(props: StepperProps) {
   const token = components.stepper;
   const { minusIcon: Minus, plusIcon: Plus } = props;
   return (
     <View
+      accessible
+      accessibilityRole="adjustable"
       accessibilityLabel={props.label}
-      style={[styles.stepper, { height: token.height, borderRadius: token.rounded, backgroundColor: token.backgroundColor }]}
+      accessibilityValue={{ text: props.value }}
+      accessibilityActions={[
+        { name: 'increment', label: props.plusLabel },
+        { name: 'decrement', label: props.minusLabel },
+      ]}
+      onAccessibilityAction={(e) => {
+        if (e.nativeEvent.actionName === 'increment' && props.canPlus) props.onPlus();
+        if (e.nativeEvent.actionName === 'decrement' && props.canMinus) props.onMinus();
+      }}
+      style={[styles.stepper, { minHeight: token.height, borderRadius: token.rounded, backgroundColor: token.backgroundColor }]}
     >
       <Pressable
         accessibilityRole="button"
@@ -138,7 +153,7 @@ export function Stepper(props: StepperProps) {
       >
         <Minus size={iconSize.regular} color={props.canMinus ? color.ink : color.edge} strokeWidth={ICON_STROKE} />
       </Pressable>
-      <RNText accessibilityLiveRegion="polite" style={[textStyle(components['button-primary'].typography), styles.stepValue]}>
+      <RNText maxFontSizeMultiplier={MAX_FONT_SCALE} accessibilityLiveRegion="polite" style={[textStyle(components['button-primary'].typography), styles.stepValue]}>
         {props.value}
       </RNText>
       <Pressable
@@ -160,8 +175,8 @@ const styles = StyleSheet.create({
   bare: { minHeight: spacing.button + spacing['6'], padding: 0, textAlignVertical: 'top' },
   track: { flexDirection: 'row', alignSelf: 'flex-start' },
   trackFill: { alignSelf: 'stretch' },
-  segment: { width: spacing.button, alignItems: 'center', justifyContent: 'center' },
-  segmentFill: { width: undefined, flex: 1 },
+  segment: { minWidth: spacing.button, paddingHorizontal: spacing['2'], alignItems: 'center', justifyContent: 'center' },
+  segmentFill: { minWidth: 0, flex: 1 },
   segmentText: { fontFamily: archivo('600') },
   stepper: { flexDirection: 'row', alignItems: 'center' },
   stepButton: { width: spacing.touch, height: spacing.touch, alignItems: 'center', justifyContent: 'center' },

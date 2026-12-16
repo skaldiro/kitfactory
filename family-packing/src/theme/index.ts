@@ -129,3 +129,11 @@ export const iconSize = { regular: 20, large: 24 } as const;
 
 /** The scrim's color, for sheets and dialogs. */
 export const scrim = tokens.color.scrim;
+
+/**
+ * R19: text follows the phone's text size up to the largest standard size
+ * (iOS xxxLarge, about 1.35 times body; Android's largest standard step is
+ * 1.3). Every Text and TextInput passes this as maxFontSizeMultiplier, so the
+ * accessibility sizes past it stop here instead of clipping buttons.
+ */
+export const MAX_FONT_SCALE = 1.35;

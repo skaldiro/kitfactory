@@ -19,6 +19,7 @@ import { CrewAvatar } from '@/components/Crew';
 import { IconButton, ICON_STROKE } from '@/components/IconButton';
 import { Tag } from '@/components/ItemRow';
 import { Text } from '@/components/Text';
+import { LoadError } from '@/components/LoadError';
 import { todayOn } from '@/features/trip-draft/dates';
 import { goHomeWith, TripMenu } from '@/features/trips/TripMenu';
 import { canArchive, tripSpanOf } from '@/features/trips/trips';
@@ -32,8 +33,9 @@ const HERO_RINGS = [{ x: 330, y: 110, scales: [0.5, 1.1, 1.8, 2.6] }];
 const HERO_RING_HEIGHT = 300;
 
 export function TripHomeScreen({ tripId }: { tripId: string | undefined }) {
-  const { state } = useTrip(tripId);
+  const { state, retry } = useTrip(tripId);
   if (state.kind === 'missing') return <TripMissing />;
+  if (state.kind === 'error') return <LoadError onRetry={retry} />;
   if (state.kind === 'loading') return <View style={styles.loading} />;
   return <TripHome data={state.data} />;
 }

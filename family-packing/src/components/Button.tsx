@@ -1,7 +1,17 @@
 import type { LucideIcon } from 'lucide-react-native';
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text as RNText } from 'react-native';
+import Animated, {
+  cancelAnimation,
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 
-import { archivo, color, components, iconSize, padding, spacing, textStyle, type } from '@/theme';
+import { archivo, color, components, iconSize, MAX_FONT_SCALE, motion, padding, spacing, textStyle, type } from '@/theme';
 
 import { ICON_STROKE } from './IconButton';
 
@@ -40,6 +50,11 @@ type Props = {
    */
   inactive?: boolean;
   accessibilityHint?: string;
+  /**
+   * Working on it (S01d "Trying again…"): the leading icon turns, the button
+   * is announced as busy, and taps are ignored until it settles.
+   */
+  busy?: boolean;
 };
 
 export function Button({
@@ -53,6 +68,7 @@ export function Button({
   leadingIcon: Lead,
   inactive,
   accessibilityHint,
+  busy,
 }: Props) {
   const token = tokenFor[variant] as {
     backgroundColor?: string;
@@ -69,10 +85,11 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled || !!inactive }}
+      accessibilityState={{ disabled: !!disabled || !!inactive, busy: !!busy }}
       accessibilityHint={accessibilityHint}
       disabled={disabled}
-      onPress={onPress}
+      // Busy ignores taps but isn't dimmed: VoiceOver says busy, not unavailable.
+      onPress={busy ? undefined : onPress}
       style={({ pressed }) => [
         styles.base,
         {
@@ -80,18 +97,40 @@ export function Button({
           borderColor: inactive ? color.edge : token.borderColor,
           borderWidth: inactive ? components['button-secondary'].borderWidth : (token.borderWidth ?? 0),
           borderRadius: token.rounded,
-          height: size === 'small' ? spacing.touch : token.height,
+          minHeight: size === 'small' ? spacing.touch : token.height,
           paddingHorizontal: size === 'small' ? spacing['4'] : horizontal,
           opacity: pressed || disabled ? 0.85 : 1,
         },
         wide && styles.wide,
       ]}
     >
-      {Lead ? <Lead size={iconSize.regular} color={textColor} strokeWidth={ICON_STROKE} /> : null}
-      <RNText style={[textStyle(token.typography), { color: textColor }]}>{label}</RNText>
+      {Lead ? (
+        <Turning on={!!busy}>
+          <Lead size={iconSize.regular} color={textColor} strokeWidth={ICON_STROKE} />
+        </Turning>
+      ) : null}
+      <RNText maxFontSizeMultiplier={MAX_FONT_SCALE} style={[textStyle(token.typography), { color: textColor }]}>{label}</RNText>
       {Icon ? <Icon size={iconSize.regular} color={textColor} strokeWidth={ICON_STROKE} /> : null}
     </Pressable>
   );
+}
+
+/** Turns its child once per scout-stage beat while `on`; reduced motion keeps it still (R20). */
+function Turning({ on, children }: { on: boolean; children: React.ReactNode }) {
+  const reduced = useReducedMotion();
+  const turn = useSharedValue(0);
+  useEffect(() => {
+    if (!on || reduced) {
+      cancelAnimation(turn);
+      turn.value = 0;
+      return;
+    }
+    // DESIGN.md has no spinner beat; half of Scout's stage beat reads as busy without racing.
+    turn.value = withRepeat(withTiming(1, { duration: motion['scout-stage'].duration / 2, easing: Easing.linear }), -1);
+    return () => cancelAnimation(turn);
+  }, [on, reduced, turn]);
+  const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 360}deg` }] }));
+  return <Animated.View style={spin}>{children}</Animated.View>;
 }
 
 /**
@@ -112,13 +151,21 @@ export function TextLink({
 }) {
   return (
     <Pressable accessibilityRole={role} onPress={onPress} hitSlop={spacing['3']} style={styles.link}>
-      <RNText style={[type.small, styles.linkText, { color: color[tone] }]}>{label}</RNText>
+      <RNText maxFontSizeMultiplier={MAX_FONT_SCALE} style={[type.small, styles.linkText, { color: color[tone] }]}>{label}</RNText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { flexDirection: 'row', gap: spacing['2'], alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
+  base: {
+    flexDirection: 'row',
+    gap: spacing['2'],
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+    // Larger text sizes grow the button instead of clipping its label (R19).
+    paddingVertical: spacing['2'],
+  },
   wide: { alignSelf: 'stretch' },
   link: { minHeight: spacing.touch, justifyContent: 'center' },
   linkText: {

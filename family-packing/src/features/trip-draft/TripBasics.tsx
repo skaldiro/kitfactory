@@ -21,6 +21,7 @@ import { Toast } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { ageLabel } from '@/features/model/age';
 import { ACTIVITIES, STAY_TYPES, TRANSPORT } from '@/features/model/vocab';
+import { useAnnounce } from '@/lib/a11y';
 import { archivo, color, iconSize, motion, radius, spacing } from '@/theme';
 
 import { DatePickerSheet } from './DatePickerSheet';
@@ -83,6 +84,7 @@ export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
   // Once everything is filled in, the "what's missing" line goes away.
   const stillMissing = draft ? missingForContinue(draft) : null;
   const shownMissing = missing && stillMissing ? stillMissing : null;
+  useAnnounce(shownMissing);
 
   if (!draft) {
     return (
@@ -473,7 +475,7 @@ const styles = StyleSheet.create({
   railLine: { flex: 1, width: 2, marginVertical: spacing['1'] },
   stopBody: { flex: 1, paddingBottom: spacing['3'], gap: spacing['2'] - 2 },
   dateButton: {
-    height: spacing.touch,
+    minHeight: spacing.touch,
     marginRight: spacing.input,
     borderRadius: radius.control,
     borderWidth: 1.5,
