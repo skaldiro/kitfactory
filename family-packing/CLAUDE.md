@@ -21,7 +21,7 @@ Naming: the app and the company are **Kitmunk** (decision 1, closed Nov 17). The
 
 ## Decided
 
-Synced from the tracker's Decisions tab on 2026-12-14 (decision 43 closed and added; decision 42 added Dec 14, decision 41 Dec 13). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
+Synced from the tracker's Decisions tab on 2026-12-15 (decisions 44 and 45 added, decision 46 listed as open; decisions 42 and 43 added Dec 14). If this date is more than 8 days old, or a decision your task needs is not here, stop and ask. `docs/spec-v2.md` has the detail; where this list and the spec differ, the tracker wins, then the spec.
 
 - 1 · Name: Kitmunk, for the app and the company. Domain kitmunk.com.
 - 2 · Logo: A, "the Case" (suitcase with four ribs in the crew colors, on an orange tile, lowercase kitmunk wordmark). Scout keeps the blaze. Assets: `design/system/assets/Logos/`.
@@ -50,7 +50,9 @@ Synced from the tracker's Decisions tab on 2026-12-14 (decision 43 closed and ad
 - 41 · Store identifier: `com.kitmunk.app` for both the iOS bundle ID and the Android package. Never changes after the first store upload. Set in `app.config.ts` (issue #55).
 - 42 · Passports: one per person on any trip with a stop outside the US, on the Shared list (spec 4.1.5, issue #62).
 - 43 · Place suggestions in the S02 place field: a bundled offline place list (GeoNames cities over 15,000 people, plus countries, US states and counties; CC BY 4.0, attribution in the app); free text still allowed. Built in W6-08 (Mon Dec 21), before the weather step (W6-03); that pull request moves it from Later to Must have in spec section 2 and amends the stop model (issue #64).
-- Still open, do not assume: 11 cost ceiling per list (week 8; working targets in spec 4.2.5), 31 Scout's model per job (week 8; starting models in spec 4.2.1).
+- 44 · Supabase development project: `kitmunk` in us-east-2 (Ohio), not a new `family-packing-dev` in West US (spec 4.4.7). The production project is separate (W9-01).
+- 45 · Secure by default: a new table or function in the `public` schema gives the app no access until a migration grants it. Every new table needs its grant and a household access rule in a migration.
+- Still open, do not assume: 11 cost ceiling per list (week 8; working targets in spec 4.2.5), 31 Scout's model per job (week 8; starting models in spec 4.2.1), 46 what removing a person from the crew does to their lists and memories (Sat Jan 9 meeting; spec S09b and 4.4.6 disagree, so settle it before W10-03).
 
 ## Stack
 
