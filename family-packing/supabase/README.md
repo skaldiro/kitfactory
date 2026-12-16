@@ -40,7 +40,7 @@ Run from `family-packing/`.
 
 | What | Command |
 | --- | --- |
-| Database and access tests (local Postgres, no keys, no project) | `npm run test:db` |
+| Database and access tests (local Postgres, no keys, no project). Part of the gate: required in CI on every pull request; skipped with a notice on a computer without Postgres or on Windows (#77) | `npm run test:db` |
 | Function and value-list tests | `npm test` (part of the gate) |
 
 Applying migrations to the project and deploying functions are done by Claude Code through the Supabase connection, after a founder's yes (CLAUDE.md, Approvals). Never paste keys into a chat or the repo: functions get `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from Supabase itself.

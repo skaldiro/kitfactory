@@ -18,6 +18,7 @@ step "No design drift in code"                 node scripts/check-drift.mjs
 step "Type check"                              npx tsc --noEmit
 step "Lint, no warnings"                       npx expo lint --max-warnings 0
 step "Tests, including text contrast 4.5:1"    npx jest --ci
+step "Database and access tests"              node scripts/test-db.mjs
 step "expo-doctor"                             npx --yes expo-doctor
 
 echo
