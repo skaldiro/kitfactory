@@ -49,6 +49,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint --max-warnings 0",
     "test": "jest",
+    "test:db": "node scripts/test-db.mjs",
     "check": "bash scripts/check.sh"
   },
   "private": true,
