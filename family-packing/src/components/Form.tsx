@@ -65,17 +65,19 @@ type SegmentedProps<T extends string> = {
   onChange: (value: T) => void;
   /** Stretch across the row, segments sharing the width (S07, S07b Shopping). */
   fill?: boolean;
+  /** On a mist screen the track is card white (S01e tabs); in sheets it stays mist. */
+  onMist?: boolean;
 };
 
 /** Segmented: a mist track, the chosen segment in ink. Each segment reports whether it is selected. */
-export function Segmented<T extends string>({ label, options, value, onChange, fill }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ label, options, value, onChange, fill, onMist }: SegmentedProps<T>) {
   const token = components.segmented;
   const inner = token.height - token.padding * 2;
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={[styles.track, fill && styles.trackFill, { height: token.height, padding: token.padding, borderRadius: token.rounded, backgroundColor: token.backgroundColor }]}
+      style={[styles.track, fill && styles.trackFill, { height: token.height, padding: token.padding, borderRadius: token.rounded, backgroundColor: onMist ? color.card : token.backgroundColor }]}
     >
       {options.map((option) => {
         const on = option.value === value;

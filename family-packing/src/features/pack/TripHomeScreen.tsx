@@ -2,14 +2,14 @@
  * S05 Trip home (spec section 6, W4-02): the trip on ink with its stops and
  * progress, then Everyone's lists, To buy and Bags, and Open the packing list.
  *
- * Not here yet: Scout noticed cards (W8-02; with none, the card is hidden as
- * in the caught-up state), the guest save prompt (S13, W9-02) and the "Not
+ * The menu opens M1 (W5-04). Not here yet: Scout noticed cards (W8-02; with
+ * none, the card is hidden as in the caught-up state), the guest save prompt (S13, W9-02) and the "Not
  * synced yet" line (sync, W9).
  */
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ArrowRight, Briefcase, ChevronLeft, ChevronRight, Ellipsis, Users } from 'lucide-react-native';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -20,6 +20,8 @@ import { IconButton, ICON_STROKE } from '@/components/IconButton';
 import { Tag } from '@/components/ItemRow';
 import { Text } from '@/components/Text';
 import { todayOn } from '@/features/trip-draft/dates';
+import { goHomeWith, TripMenu } from '@/features/trips/TripMenu';
+import { canArchive, tripSpanOf } from '@/features/trips/trips';
 import { archivo, color, iconSize, radius, spacing, type } from '@/theme';
 
 import { useTrip, type TripData } from './data';
@@ -52,6 +54,7 @@ function TripHome({ data }: { data: TripData }) {
   const home = tripHome(owners, stops, lines, bags, today);
   const cards = stopCards(stops);
   const share = home.progress.total ? home.progress.done / home.progress.total : 0;
+  const [menu, setMenu] = useState(false);
 
   return (
     <View style={styles.screen}>
@@ -62,8 +65,7 @@ function TripHome({ data }: { data: TripData }) {
           <IconButton icon={ChevronLeft} label="All trips" tone="deep" onPress={() => router.replace('/')} />
           <View style={styles.flex} />
           <IconButton icon={Users} label="Pack together" tone="deep" onPress={() => router.push('/household')} />
-          {/* The trip menu (M1) is built in W5-04. */}
-          <IconButton icon={Ellipsis} label="Trip menu" tone="deep" />
+          <IconButton icon={Ellipsis} label="Trip menu" tone="deep" onPress={() => setMenu(true)} />
         </View>
         <Text variant="label" tone="on-ink-label" style={styles.kicker}>
           {home.kicker}
@@ -179,6 +181,17 @@ function TripHome({ data }: { data: TripData }) {
       <View style={[styles.footer, { paddingBottom: insets.bottom + spacing['3'] }]}>
         <Button label="Open the packing list" wide trailingIcon={ArrowRight} onPress={() => openPack(trip.id)} />
       </View>
+
+      <TripMenu
+        visible={menu}
+        tripId={trip.id}
+        name={trip.name}
+        span={tripSpanOf(stops)}
+        lineCount={lines.length}
+        canArchive={canArchive(trip)}
+        onClose={() => setMenu(false)}
+        onDone={goHomeWith}
+      />
     </View>
   );
 }

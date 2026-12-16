@@ -5,7 +5,7 @@
  * trip, "Nov 23 → 26" for a stop.
  */
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTH_NAMES = [
   'January',
   'February',
@@ -92,6 +92,18 @@ export function tripSpan(start: string, end: string): string {
   if (start === end) return `${MONTHS[a.m]} ${a.d}`;
   const sameMonth = a.y === b.y && a.m === b.m;
   return `${MONTHS[a.m]} ${a.d}–${sameMonth ? b.d : `${MONTHS[b.m]} ${b.d}`}`;
+}
+
+/** "Aug 2026" (S01b and S01e past rows). */
+export function monthYear(date: string): string {
+  const p = parts(date);
+  return `${MONTHS[p.m]} ${p.y}`;
+}
+
+/** "Oct 14" */
+export function monthDay(date: string): string {
+  const p = parts(date);
+  return `${MONTHS[p.m]} ${p.d}`;
 }
 
 export function nightsLabel(nights: number): string {

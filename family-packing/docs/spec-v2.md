@@ -984,7 +984,7 @@ Source `Done.dc.html` · route `/trips/[id]/done` · built in W5-04.
 
 ### S01b · Home, returning · S01c · Loading · S01d · Could not load
 
-Sources `Trips.dc.html`, `Loading.dc.html`, `HomeError.dc.html` · route `/` · built in W10-04 (S01b), W5-05 (S01c, S01d).
+Sources `Trips.dc.html`, `Loading.dc.html`, `HomeError.dc.html` · route `/` · built in W5-04 (S01b core: greeting, Plan a trip, Upcoming cards, latest two Past trips, the link to S01e) and W10-04 (S01b: Repeat a trip and Pack like this, crew, account, live activity line), W5-05 (S01c, S01d).
 
 **S01b content.** Wordmark; crew avatars (opens S09); account (opens A1); "Hi Nadia"; "Where to next?"; **Plan a trip** (orange); Repeat a trip (opens S12 picker: the past trips list); **Upcoming · 2** cards (dates and countdown, name, stops, activity line such as "Sam is packing now" or "4 people · not started", progress "74 of 160", menu); **Past trips** (latest two with "Pack like this"); "See all past and archived trips".
 

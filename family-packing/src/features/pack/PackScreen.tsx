@@ -24,6 +24,9 @@ import type { Bag, ItemLine } from '@/features/model/entities';
 import { progressByOwner } from '@/features/model/progress';
 import type { Store } from '@/features/store/store';
 import { todayOn } from '@/features/trip-draft/dates';
+import { goHomeWith, TripMenu } from '@/features/trips/TripMenu';
+import { canArchive, tripSpanOf } from '@/features/trips/trips';
+import { useAllPackedOpensDone } from '@/features/trips/useAllPacked';
 import { archivo, color, components, iconSize, motion, radius, spacing, type } from '@/theme';
 
 import { AddItemSheet } from './AddItemSheet';
@@ -123,6 +126,9 @@ function Workspace({
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState<Open>(null);
+  const [menu, setMenu] = useState(false);
+  // Packing the last line of the trip opens D1 (W5-04).
+  useAllPackedOpensDone(store, trip.id, trip.d1_shown_on, lines);
   // S07b shows the line it added: where the list and each category card sit, and the line to bring into view.
   const scroller = useRef<ScrollViewInstance>(null);
   const listY = useRef(0);
@@ -307,8 +313,7 @@ function Workspace({
                 {header}
               </Text>
             </View>
-            {/* The trip menu (M1) is built in W5-04. */}
-            <IconButton icon={Ellipsis} label="Trip menu" />
+            <IconButton icon={Ellipsis} label="Trip menu" onPress={() => setMenu(true)} />
           </View>
           <CrewRail owners={owners} progress={progress} selected={owner.key} onPick={pick} />
           <View style={styles.filters}>
@@ -406,6 +411,16 @@ function Workspace({
           onClose={() => closeItem(open.line)}
         />
       ) : null}
+      <TripMenu
+        visible={menu}
+        tripId={trip.id}
+        name={trip.name}
+        span={tripSpanOf(stops)}
+        lineCount={lines.length}
+        canArchive={canArchive(trip)}
+        onClose={() => setMenu(false)}
+        onDone={goHomeWith}
+      />
       {open?.kind === 'add' ? (
         <AddItemSheet
           owners={owners}
