@@ -79,7 +79,7 @@ erDiagram
   CREW_PROFILE ||--o{ ITEM_LINE : "owner (or shared)"
 ```
 
-The fields are in spec 4.1.5; the code is the source of truth for their exact shapes: `src/features/model/entities.ts` (one schema per record, the TypeScript types inferred from it), `src/features/model/vocab.ts` (every fixed list of values), `src/features/scout/schema.ts` (Scout's requests, answers and the response to the phone) and `src/features/catalog/format.ts` with `docs/catalog-format.md`. Invites, usage counts and app settings are server-only records; the phone stores the rest (`src/features/store/store.ts`), in an SQLite file through expo-sqlite (`sqlite.ts`), opened and migrated by `open.ts`.
+The fields are in spec 4.1.5; the code is the source of truth for their exact shapes: `src/features/model/entities.ts` (one schema per record, the TypeScript types inferred from it), `src/features/model/vocab.ts` (every fixed list of values), `src/features/scout/schema.ts` (Scout's requests, answers and the response to the phone) and `src/features/catalog/format.ts` with `docs/catalog-format.md`. Invites, usage counts and app settings are server-only records; the phone stores the rest (`src/features/store/store.ts`), in an SQLite file through expo-sqlite (`sqlite.ts`), opened and migrated by `open.ts`. On the server the same records are Postgres tables in `supabase/migrations` (W5-02), with the access rules and their tests described in `supabase/README.md`.
 
 - Every row carries its household, stops, bags, item lines and Scout cards included; the access rules check it on every read and write.
 - Children exist only as crew profiles: a first name, a color and an age with the date it was set, plus birth month and year if a parent adds them (decision 13). Adults have no age.

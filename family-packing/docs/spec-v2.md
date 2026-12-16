@@ -577,7 +577,7 @@ Health conditions, allergies, diagnoses, medicines tied to a condition, religion
 
 | Vendor | Gets | Terms to check before beta (W12-07) |
 | --- | --- | --- |
-| Supabase | Everything a signed-in household stores | Data processing addendum; region (West US, W5-01); encryption at rest; backup window (Q28) |
+| Supabase | Everything a signed-in household stores | Data processing addendum; region (US East, Ohio, us-east-2: project `kitmunk`, chosen Dec 15, W5-01); encryption at rest; backup window (Q28) |
 | Anthropic | The Scout summary per call (4.4.2) | Commercial terms and data processing addendum; 30-day deletion and no training (confirmed in the published policy as of Nov 2026); zero data retention is available only by agreement with Anthropic's sales team, so it is not planned for launch (Q25) |
 | Expo (EAS) | Builds, updates, crash reports if EAS Observe is chosen | Data processing terms for EAS Observe |
 | Apple and Google | Sign-in only, if chosen | Their sign-in terms |
