@@ -7,7 +7,12 @@
 // folder at the end.
 //
 // Needs the Postgres programs (initdb, pg_ctl, psql) on the PATH or in
-// PG_BIN. Touches no Supabase project and needs no keys.
+// PG_BIN, on macOS or Linux. Touches no Supabase project and needs no keys.
+//
+// Part of the gate (scripts/check.sh). In CI (the CI variable is set) the
+// tests always run and a missing Postgres fails them. On a computer without
+// Postgres, or on Windows, they are skipped with a notice, because CI runs
+// them on every pull request (#77).
 //
 // Run from family-packing/: npm run test:db
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -18,6 +23,21 @@ import { join, resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const supabase = join(root, 'supabase');
 
+const inCI = Boolean(process.env.CI) && process.env.CI !== 'false';
+
+function skipOrFail(reason) {
+  if (inCI) {
+    console.error(`test-db: ${reason}. CI must run the database tests.`);
+    console.log('DB TESTS: FAIL');
+    process.exit(1);
+  }
+  console.log(`test-db: skipped on this computer (${reason}). CI runs them on every pull request.`);
+  console.log('DB TESTS: SKIPPED');
+  process.exit(0);
+}
+
+if (process.platform === 'win32') skipOrFail('Windows is not supported by this script');
+
 function findBin(name) {
   const dirs = [process.env.PG_BIN, ...(process.env.PATH ?? '').split(':'), '/opt/homebrew/bin', '/usr/local/bin'];
   // Debian and Ubuntu keep the server programs out of the PATH.
@@ -25,8 +45,7 @@ function findBin(name) {
     for (const v of readdirSync('/usr/lib/postgresql').sort().reverse()) dirs.push(`/usr/lib/postgresql/${v}/bin`);
   }
   for (const dir of dirs) if (dir && existsSync(join(dir, name))) return join(dir, name);
-  console.error(`test-db: ${name} not found. Install Postgres or set PG_BIN.`);
-  process.exit(1);
+  return skipOrFail(`${name} not found; install Postgres or set PG_BIN`);
 }
 
 const initdb = findBin('initdb');
