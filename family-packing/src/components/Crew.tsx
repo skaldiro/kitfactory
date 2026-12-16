@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text as RNText, View } from 'react-native';
+import { Pressable, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
-import { archivo, color, components, crewColors, type CrewName, iconSize, spacing, type } from '@/theme';
+import { archivo, color, components, crewColors, type CrewName, iconSize, radius, spacing, type } from '@/theme';
 
 import { ICON_STROKE } from './IconButton';
 
@@ -80,6 +80,32 @@ export function CrewAvatar({ name, crew, size = 40, progress, decorative = false
   );
 }
 
+/** The ring that separates overlapping dots, in the ground's color. */
+const DOT_BORDER = 2;
+
+/** Overlapping crew-color circles, each ringed in the ground's color (S01b, S01e). Decorative. */
+export function CrewDots({ crew, size, border, style }: { crew: CrewName[]; size: number; border: string; style?: StyleProp<ViewStyle> }) {
+  return (
+    <View style={[styles.dots, style]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {crew.map((c, i) => (
+        <View
+          key={`${c}-${i}`}
+          style={{
+            width: size,
+            height: size,
+            marginLeft: i ? -size * 0.3 : 0,
+            borderRadius: radius.pill,
+            borderWidth: DOT_BORDER,
+            borderColor: border,
+            backgroundColor: crewColors(c).fill,
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+
 export type PackState = 'empty' | 'partial' | 'done';
 
 type CheckProps = {
@@ -123,6 +149,7 @@ export function PackCheck({ state, crew, label, onPress }: CheckProps) {
 }
 
 const styles = StyleSheet.create({
+  dots: { flexDirection: 'row' },
   center: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' },
   checkHit: { width: spacing.touch, height: components['item-row'].height, alignItems: 'center', justifyContent: 'center' },
 });

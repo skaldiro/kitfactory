@@ -33,7 +33,9 @@ import { Text } from '@/components/Text';
 import type { Bag, ItemLine } from '@/features/model/entities';
 import { isDone } from '@/features/model/progress';
 import type { BagType } from '@/features/model/vocab';
+import type { Store } from '@/features/store/store';
 import { todayOn } from '@/features/trip-draft/dates';
+import { useAllPackedOpensDone } from '@/features/trips/useAllPacked';
 import { archivo, color, components, crewColors, iconSize, motion, radius, spacing } from '@/theme';
 
 import {
@@ -65,6 +67,7 @@ export function BagsScreen({ tripId }: { tripId: string | undefined }) {
   if (state.kind === 'loading' || !store) return <View style={styles.screen} />;
   return (
     <Bags
+      store={store}
       data={state.data}
       pack={(line, packed) => replaceLines([packLine(store, line, packed)])}
       putBag={(bag) => {
@@ -88,12 +91,14 @@ export function BagsScreen({ tripId }: { tripId: string | undefined }) {
 type Change = { lineId: string; text: string; undo: () => void };
 
 function Bags({
+  store,
   data,
   pack,
   putBag,
   removeBag,
   restoreBag,
 }: {
+  store: Store;
   data: TripData;
   pack: (line: ItemLine, packed: number) => void;
   putBag: (bag: Bag) => void;
@@ -105,6 +110,8 @@ function Bags({
   const insets = useSafeAreaInsets();
   const today = todayOn(new Date());
   const { trip, people, lines, bags } = data;
+  // Packing the last line here opens D1 too (W5-04).
+  useAllPackedOpensDone(store, trip.id, trip.d1_shown_on, lines);
   const owners = useMemo(() => ownersOf(trip, people, lines, today), [trip, people, lines, today]);
   const cards = useMemo(() => bagCards(bags, lines, owners), [bags, lines, owners]);
   const loose = lines.filter((l) => l.bag_id === null).length;

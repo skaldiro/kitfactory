@@ -26,7 +26,8 @@ export function settled(store: Store): Promise<void> {
   return queues.get(store) ?? Promise.resolve();
 }
 
-function enqueue(store: Store, write: () => Promise<void>): Promise<void> {
+/** Queues a write after every write already queued on this store, with retries. */
+export function enqueue(store: Store, write: () => Promise<void>): Promise<void> {
   const run = async () => {
     for (let attempt = 1; ; attempt++) {
       try {
@@ -60,6 +61,11 @@ export function saveLine(store: Store, line: ItemLine): void {
 /** Deletes a line (S07 Remove). Undo puts the same line back with `saveLine`. */
 export function deleteLine(store: Store, id: string): void {
   void enqueue(store, () => store.remove('item_lines', id)).catch(() => undefined);
+}
+
+/** Writes a trip as it is now (D1's shown date) and queues the write. */
+export function saveTrip(store: Store, trip: Trip): void {
+  void enqueue(store, () => store.put('trips', trip)).catch(() => undefined);
 }
 
 export function saveBag(store: Store, bag: Bag): void {

@@ -42,7 +42,7 @@ export function LogoTile({ size = 48 }: { size?: number }) {
   );
 }
 
-/** The case drawn in flare with ink ribs, no tile. For ink grounds only. */
+/** The case drawn in flare with ink ribs, no tile. For ink grounds, and S01b's header on mist (Trips.dc.html). */
 export function LogoCaseReversed({ size = 48 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48" accessibilityLabel={APP_NAME}>

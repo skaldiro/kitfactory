@@ -31,6 +31,8 @@ type Props = {
   wide?: boolean;
   /** An icon after the label, for example ArrowRight on "Continue". */
   trailingIcon?: LucideIcon;
+  /** An icon before the label, for example Plus on "Plan a trip" (S01b). */
+  leadingIcon?: LucideIcon;
   /**
    * Not ready yet but still tappable, so the screen can say what is missing
    * (S02-3): drawn as a card with an edge outline and muted text, so it reads
@@ -48,6 +50,7 @@ export function Button({
   disabled,
   wide,
   trailingIcon: Icon,
+  leadingIcon: Lead,
   inactive,
   accessibilityHint,
 }: Props) {
@@ -84,16 +87,31 @@ export function Button({
         wide && styles.wide,
       ]}
     >
+      {Lead ? <Lead size={iconSize.regular} color={textColor} strokeWidth={ICON_STROKE} /> : null}
       <RNText style={[textStyle(token.typography), { color: textColor }]}>{label}</RNText>
       {Icon ? <Icon size={iconSize.regular} color={textColor} strokeWidth={ICON_STROKE} /> : null}
     </Pressable>
   );
 }
 
-/** Underlined text link, 14/600 (DESIGN.md, Button). Ink on light, mist on dark; never orange. */
-export function TextLink({ label, onPress, tone = 'ink' }: { label: string; onPress?: () => void; tone?: 'ink' | 'mist' }) {
+/**
+ * Underlined text link, 14/600 (DESIGN.md, Button). Ink on light, mist on
+ * dark, muted for a quiet one (S01e Archive), danger for Delete; never orange.
+ */
+export function TextLink({
+  label,
+  onPress,
+  tone = 'ink',
+  role = 'link',
+}: {
+  label: string;
+  onPress?: () => void;
+  tone?: 'ink' | 'mist' | 'muted' | 'danger';
+  /** `button` when it acts rather than goes somewhere (Archive, Restore). */
+  role?: 'link' | 'button';
+}) {
   return (
-    <Pressable accessibilityRole="link" onPress={onPress} hitSlop={spacing['3']} style={styles.link}>
+    <Pressable accessibilityRole={role} onPress={onPress} hitSlop={spacing['3']} style={styles.link}>
       <RNText style={[type.small, styles.linkText, { color: color[tone] }]}>{label}</RNText>
     </Pressable>
   );
