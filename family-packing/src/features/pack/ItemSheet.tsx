@@ -15,7 +15,7 @@ import { Sheet } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import type { Bag, ItemLine } from '@/features/model/entities';
 import { NEED_MAX, NEED_MIN, type Shopping } from '@/features/model/vocab';
-import { color, crewColors, spacing, type } from '@/theme';
+import { color, crewColors, MAX_FONT_SCALE, spacing, type } from '@/theme';
 
 import { editLine, itemKicker, NAME_MAX, NOTE_MAX, scoutReason, type LineEdit } from './items';
 import type { Owner } from './workspace';
@@ -82,7 +82,7 @@ export function ItemSheet({ line: initial, owner, bags, onChange, onRemove, onCl
               {itemKicker(owner, line)}
             </Text>
           </View>
-          <TextInput
+          <TextInput maxFontSizeMultiplier={MAX_FONT_SCALE}
             accessibilityLabel="Item name"
             value={name}
             onChangeText={setName}

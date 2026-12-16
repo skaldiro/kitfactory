@@ -12,7 +12,7 @@ import { ICON_STROKE } from '@/components/IconButton';
 import { ScoutMark } from '@/components/Marks';
 import { Sheet } from '@/components/Sheet';
 import { Text } from '@/components/Text';
-import { archivo, color, iconSize, radius, spacing, type } from '@/theme';
+import { archivo, color, iconSize, MAX_FONT_SCALE, radius, spacing, type } from '@/theme';
 
 import {
   dayLabel,
@@ -154,7 +154,7 @@ export function DatePickerSheet({ draft, index, today, onClose, onSet }: Props) 
                   onPress={() => pick(day)}
                   style={[styles.day, edge && styles.dayEdge, day === today && !edge && styles.dayToday]}
                 >
-                  <RNText
+                  <RNText maxFontSizeMultiplier={MAX_FONT_SCALE}
                     style={[
                       type.body,
                       styles.dayText,
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
   fields: { flexDirection: 'row', gap: spacing['2'] },
   field: {
     flex: 1,
-    height: spacing.button,
+    minHeight: spacing.button,
     borderWidth: 1.5,
     borderRadius: radius.control,
     paddingHorizontal: spacing['3'] + 2,

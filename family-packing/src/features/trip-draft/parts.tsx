@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text as RNText, View } from 'react-native';
 
 import { IconButton, ICON_STROKE } from '@/components/IconButton';
 import { Text } from '@/components/Text';
-import { archivo, color, components, iconSize, radius, spacing, textStyle } from '@/theme';
+import { archivo, color, components, iconSize, MAX_FONT_SCALE, radius, spacing, textStyle } from '@/theme';
 
 /** Back, the step label, and an optional action on the right (S02, S04). */
 export function StepHeader({
@@ -75,20 +75,20 @@ export function QuietButton({ label, icon: Icon, onPress }: { label: string; ico
       style={({ pressed }) => [styles.quiet, { opacity: pressed ? 0.85 : 1 }]}
     >
       <Icon size={iconSize.regular} color={color.ink} strokeWidth={ICON_STROKE} />
-      <RNText style={[textStyle(components.chip.typography), styles.quietText]}>{label}</RNText>
+      <RNText maxFontSizeMultiplier={MAX_FONT_SCALE} style={[textStyle(components.chip.typography), styles.quietText]}>{label}</RNText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { height: spacing.input, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  header: { minHeight: spacing.input, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   step: { flex: 1, textAlign: 'center' },
   right: { minWidth: spacing.touch, alignItems: 'flex-end' },
   card: { backgroundColor: color.card, borderRadius: radius.card, padding: spacing['4'] },
   labelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: spacing['2'] },
   aside: { textTransform: 'none', letterSpacing: 0 },
   quiet: {
-    height: spacing.touch,
+    minHeight: spacing.touch,
     borderRadius: radius.control,
     backgroundColor: color.mist,
     flexDirection: 'row',

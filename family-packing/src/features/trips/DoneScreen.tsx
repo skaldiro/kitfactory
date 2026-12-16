@@ -19,6 +19,7 @@ import { Button } from '@/components/Button';
 import { Contours } from '@/components/Contours';
 import { IconButton } from '@/components/IconButton';
 import { Text } from '@/components/Text';
+import { LoadError } from '@/components/LoadError';
 import { useTrip, type TripData } from '@/features/pack/data';
 import { TripMissing } from '@/features/pack/TripMissing';
 import { ownersOf, type Owner } from '@/features/pack/workspace';
@@ -34,8 +35,9 @@ const DISC = spacing.input + spacing['6'];
 const DOT = spacing.input;
 
 export function DoneScreen({ tripId }: { tripId: string | undefined }) {
-  const { state } = useTrip(tripId);
+  const { state, retry } = useTrip(tripId);
   if (state.kind === 'missing') return <TripMissing />;
+  if (state.kind === 'error') return <LoadError onRetry={retry} />;
   if (state.kind === 'loading') return <View style={styles.screen} />;
   return <Done {...state.data} />;
 }

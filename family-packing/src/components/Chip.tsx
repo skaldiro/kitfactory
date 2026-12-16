@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text as RNText, View } from 'react-native';
 
-import { color, components, crewColors, type CrewName, padding, spacing, textStyle } from '@/theme';
+import { color, components, crewColors, type CrewName, MAX_FONT_SCALE, padding, spacing, textStyle } from '@/theme';
 
 type Props = {
   label: string;
@@ -25,7 +25,7 @@ export function Chip({ label, selected = false, onPress, crew }: Props) {
         crew && styles.withDot,
         padding(chip.padding),
         {
-          height: chip.height,
+          minHeight: chip.height,
           borderRadius: chip.rounded,
           borderWidth: chip.borderWidth,
           borderColor: selected ? on.backgroundColor : chip.borderColor,
@@ -38,7 +38,7 @@ export function Chip({ label, selected = false, onPress, crew }: Props) {
           style={[styles.dot, { backgroundColor: selected && crew === 'shared' ? color.mist : crewColors(crew).fill }]}
         />
       ) : null}
-      <RNText style={[textStyle(chip.typography), { color: selected ? color.mist : chip.textColor }]}>
+      <RNText maxFontSizeMultiplier={MAX_FONT_SCALE} style={[textStyle(chip.typography), { color: selected ? color.mist : chip.textColor }]}>
         {label}
       </RNText>
     </Pressable>

@@ -19,7 +19,7 @@ export function Tag({ kind }: { kind: 'to-buy' | 'bought' }) {
       style={[
         styles.tag,
         {
-          height: token.height,
+          minHeight: token.height,
           borderRadius: token.rounded,
           backgroundColor: 'backgroundColor' in token ? token.backgroundColor : 'transparent',
           borderWidth: 'borderWidth' in token ? token.borderWidth : 0,

@@ -8,9 +8,11 @@ import {
   doneLine,
   opensDone,
   phaseOf,
+  savedCard,
   sortTrips,
   tripRow,
   upcomingCard,
+  updatedAgo,
   type TripSummary,
 } from './trips';
 
@@ -176,5 +178,27 @@ describe('canArchive (M1, S01e)', () => {
     expect(canArchive({ status: 'building' })).toBe(false);
     expect(canArchive({ status: 'draft' })).toBe(false);
     expect(canArchive({ status: 'archived' })).toBe(false);
+  });
+});
+
+describe('saved on this phone (S01d)', () => {
+  const now = new Date('2026-12-15T18:00:00Z');
+
+  it('says how long ago the phone last had the trip', () => {
+    expect(updatedAgo('2026-12-15T17:59:30Z', now)).toBe('just now');
+    expect(updatedAgo('2026-12-15T17:58:00Z', now)).toBe('2 min ago');
+    expect(updatedAgo('2026-12-15T15:00:00Z', now)).toBe('3 hr ago');
+    expect(updatedAgo('2026-11-20T12:00:00Z', now)).toBe('on Nov 20');
+  });
+
+  it('reads the dates, the newest change and the last known progress', () => {
+    const s = summary(ID2, '2026-11-20', '2026-11-29', { updated_at: '2026-12-15T12:00:00.000Z' }, [
+      line({ id: ID3, need: 1, packed: 1, updated_at: '2026-12-15T17:58:00.000Z' }),
+      line({ id: ID4, need: 2, packed: 0, updated_at: '2026-12-14T17:58:00.000Z' }),
+    ]);
+    const card = savedCard(s, now);
+    expect(card.kicker).toBe('Nov 20–29 · updated 2 min ago');
+    expect(card.progress).toBe('1 of 2 packed when we last checked');
+    expect(card.label).toBe(`${s.trip.name}, Nov 20–29 · updated 2 min ago, 1 of 2 packed when we last checked`);
   });
 });

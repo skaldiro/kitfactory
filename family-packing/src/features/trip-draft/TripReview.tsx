@@ -16,7 +16,8 @@ import { CrewAvatar } from '@/components/Crew';
 import { ICON_STROKE } from '@/components/IconButton';
 import { Text } from '@/components/Text';
 import { ageLabel, wholeMonthsBetween } from '@/features/model/age';
-import { archivo, color, iconSize, radius, spacing, type } from '@/theme';
+import { useAnnounce } from '@/lib/a11y';
+import { archivo, color, iconSize, MAX_FONT_SCALE, radius, spacing, type } from '@/theme';
 
 import { dayLabel, daysBetween, nightsLabel, stopRange, todayOn } from './dates';
 import {
@@ -39,6 +40,7 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
   const { draft, error, update, create } = useDraft();
   const [renaming, setRenaming] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  useAnnounce(problem);
   const [ticketWidth, setTicketWidth] = useState(0);
 
   if (!draft) {
@@ -102,7 +104,7 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
                 Trip name · tap to rename
               </Text>
               {renaming ? (
-                <TextInput
+                <TextInput maxFontSizeMultiplier={MAX_FONT_SCALE}
                   autoFocus
                   accessibilityLabel="Trip name"
                   defaultValue={tripName(draft)}

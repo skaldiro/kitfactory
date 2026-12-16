@@ -20,6 +20,7 @@ import { ItemRow } from '@/components/ItemRow';
 import { ScoutBar } from '@/components/Scout';
 import { Toast } from '@/components/Sheet';
 import { Text } from '@/components/Text';
+import { LoadError } from '@/components/LoadError';
 import type { Bag, ItemLine } from '@/features/model/entities';
 import { progressByOwner } from '@/features/model/progress';
 import type { Store } from '@/features/store/store';
@@ -55,7 +56,7 @@ import {
 type Props = { tripId: string | undefined; person?: string; filter?: Filter };
 
 export function PackScreen({ tripId, person, filter }: Props) {
-  const { state, store, replaceLines, apply } = useTrip(tripId);
+  const { state, store, replaceLines, apply, retry } = useTrip(tripId);
   const writes = useMemo<Writes | null>(
     () =>
       store && {
@@ -72,6 +73,7 @@ export function PackScreen({ tripId, person, filter }: Props) {
     [store, replaceLines, apply],
   );
   if (state.kind === 'missing') return <TripMissing />;
+  if (state.kind === 'error') return <LoadError onRetry={retry} />;
   if (state.kind === 'loading' || !store || !writes) return <View style={styles.screen} />;
   return <Workspace store={store} data={state.data} person={person} initialFilter={filter ?? null} writes={writes} />;
 }
@@ -565,13 +567,13 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { textAlign: 'center' },
   top: { paddingHorizontal: spacing['screen-edge'], gap: spacing['2'] + 2 },
-  header: { height: spacing.input, flexDirection: 'row', alignItems: 'center', gap: spacing['2'] + 2 },
+  header: { minHeight: spacing.input, flexDirection: 'row', alignItems: 'center', gap: spacing['2'] + 2 },
   titles: { flex: 1, minWidth: 0, gap: 2 },
   title: { lineHeight: type.heading.fontSize },
   filters: { flexDirection: 'row', gap: spacing['2'] },
-  pillHit: { height: spacing.touch, justifyContent: 'center' },
+  pillHit: { minHeight: spacing.touch, justifyContent: 'center' },
   pill: {
-    height: spacing.touch - spacing['2'],
+    minHeight: spacing.touch - spacing['2'],
     paddingHorizontal: 14,
     borderRadius: radius.pill,
     borderWidth: components.chip.borderWidth,
@@ -585,7 +587,7 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: spacing['screen-edge'], gap: spacing['3'], marginTop: spacing['1'] },
   card: { backgroundColor: color.card, borderRadius: radius.card, overflow: 'hidden' },
   cardHeader: {
-    height: spacing.input,
+    minHeight: spacing.input,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing['2'],

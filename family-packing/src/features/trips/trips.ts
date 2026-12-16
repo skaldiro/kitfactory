@@ -189,3 +189,37 @@ export function deleteConfirm(trip: Pick<Trip, 'name'>, lineCount: number) {
 export const archivedText = (name: string) => `Archived ${name}`;
 export const restoredText = (name: string) => `Restored ${name}`;
 export const deletedText = (name: string) => `Deleted ${name}`;
+
+// Home could not load (S01d) ------------------------------------------------
+
+/** "just now", "2 min ago", "3 hr ago", then the day: "on Nov 20". */
+export function updatedAgo(at: string, now: Date): string {
+  const minutes = Math.floor((now.getTime() - new Date(at).getTime()) / 60_000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 24 * 60) return `${Math.floor(minutes / 60)} hr ago`;
+  return `on ${monthDay(todayOn(new Date(at)))}`;
+}
+
+export type SavedCard = {
+  id: string;
+  /** "Nov 20–29 · updated 2 min ago" */
+  kicker: string;
+  name: string;
+  /** "74 of 160 packed when we last checked" */
+  progress: string;
+  /** The whole card for screen readers. */
+  label: string;
+};
+
+/**
+ * A trip kept on this phone, under "Saved on this phone" when home can't
+ * reach the server (S01d). Updated is the newest change to the trip or its lines.
+ */
+export function savedCard({ trip, stops, lines }: TripSummary, now: Date): SavedCard {
+  const latest = lines.reduce((at, l) => (l.updated_at > at ? l.updated_at : at), trip.updated_at);
+  const kicker = [tripSpanOf(stops), `updated ${updatedAgo(latest, now)}`].filter(Boolean).join(' · ');
+  const p = progressOf(lines);
+  const progress = `${p.done} of ${p.total} packed when we last checked`;
+  return { id: trip.id, kicker, name: trip.name, progress, label: [trip.name, kicker, progress].join(', ') };
+}

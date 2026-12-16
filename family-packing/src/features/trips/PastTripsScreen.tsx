@@ -18,6 +18,7 @@ import { Confirm } from '@/components/Confirm';
 import { CrewDots } from '@/components/Crew';
 import { Segmented } from '@/components/Form';
 import { IconButton } from '@/components/IconButton';
+import { ErrorCard } from '@/components/LoadError';
 import { Toast } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { useStore } from '@/features/store/StoreProvider';
@@ -38,31 +39,41 @@ const EMPTY: Record<Tab, string> = {
 export function PastTripsScreen() {
   const insets = useSafeAreaInsets();
   const { store } = useStore();
-  const [trips, setTrips] = useState<TripSummary[] | null>(null);
+  // Null while loading; 'failed' when the phone's store couldn't be read (R22).
+  const [trips, setTrips] = useState<TripSummary[] | null | 'failed'>(null);
   const [tab, setTab] = useState<Tab>('past');
   const [deleting, setDeleting] = useState<TripSummary | null>(null);
-  const reload = useCallback(() => {
+  const reload = useCallback(async () => {
     if (!store) return;
-    loadTrips(store).then(setTrips, () => setTrips([]));
+    try {
+      setTrips(await loadTrips(store));
+    } catch {
+      // A failed read is not an empty list: keep what is on screen, or say it didn't load.
+      setTrips((now) => (Array.isArray(now) ? now : 'failed'));
+    }
   }, [store]);
   const { notice, show, undo } = useNotice(reload);
 
-  useFocusEffect(reload);
+  useFocusEffect(
+    useCallback(() => {
+      void reload();
+    }, [reload]),
+  );
 
-  const { past, archived } = sortTrips(trips ?? [], todayOn(new Date()));
+  const { past, archived } = sortTrips(Array.isArray(trips) ? trips : [], todayOn(new Date()));
   const shown = tab === 'past' ? past : archived;
 
   const archive = async (s: TripSummary) => {
     if (!store) return;
     const change = await archiveTrip(store, s.trip.id);
-    reload();
+    void reload();
     if (change) show(makeNotice(archivedText(s.trip.name), () => putTrip(store, change.before)));
   };
 
   const restore = async (s: TripSummary) => {
     if (!store) return;
     const change = await restoreTrip(store, s.trip.id);
-    reload();
+    void reload();
     if (change) show(makeNotice(restoredText(s.trip.name), () => putTrip(store, change.before)));
   };
 
@@ -114,7 +125,9 @@ export function PastTripsScreen() {
           />
         </View>
 
-        {trips !== null && shown.length === 0 ? (
+        {trips === 'failed' ? <ErrorCard onRetry={reload} /> : null}
+
+        {Array.isArray(trips) && shown.length === 0 ? (
           <View style={styles.empty}>
             <Text variant="small" tone="muted" style={styles.center}>
               {EMPTY[tab]}

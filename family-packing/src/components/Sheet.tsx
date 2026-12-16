@@ -2,6 +2,7 @@ import { X } from 'lucide-react-native';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useAnnounce } from '@/lib/a11y';
 import { components, iconSize, spacing } from '@/theme';
 
 import { IconButton } from './IconButton';
@@ -32,7 +33,7 @@ export function Sheet({ visible, title, label, scout, onClose, children, header,
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.scrim, { backgroundColor: token.scrim }]}>
-        <Pressable style={styles.flex} accessibilityLabel="Close" onPress={onClose} />
+        <Pressable style={styles.flex} accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} />
         <View
           accessibilityViewIsModal
           accessibilityLabel={title}
@@ -93,12 +94,13 @@ type ToastProps = { message: string; onUndo?: () => void };
 /** Ink, 52 tall, text plus Undo. Shown for the 5-second undo window. */
 export function Toast({ message, onUndo }: ToastProps) {
   const token = components.toast;
+  useAnnounce(onUndo ? `${message}. Undo available.` : message);
   return (
     <View
       accessibilityLiveRegion="polite"
       style={[
         styles.toast,
-        { height: token.height, borderRadius: token.rounded, backgroundColor: token.backgroundColor },
+        { minHeight: token.height, borderRadius: token.rounded, backgroundColor: token.backgroundColor },
       ]}
     >
       <Text variant="small" style={[styles.flex, { color: token.textColor }]}>
@@ -126,6 +128,6 @@ const styles = StyleSheet.create({
   bodyContent: { paddingHorizontal: spacing['screen-edge'], gap: spacing['4'] },
   header: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing['3'] },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing['2'] },
-  toast: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing['4'], gap: spacing['3'] },
+  toast: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing['4'], paddingVertical: spacing['1'], gap: spacing['3'] },
   undo: { marginLeft: 'auto' },
 });

@@ -242,7 +242,7 @@ export function FirstRun() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.ink },
   header: {
-    height: spacing.input,
+    minHeight: spacing.input,
     marginLeft: spacing['6'],
     marginRight: spacing['3'],
     flexDirection: 'row',
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   lockup: { flexDirection: 'row', alignItems: 'center', gap: spacing['2'] },
-  signIn: { height: spacing.touch, paddingHorizontal: spacing['3'], justifyContent: 'center' },
+  signIn: { minHeight: spacing.touch, paddingHorizontal: spacing['3'], justifyContent: 'center' },
   signInText: { fontFamily: archivo('600') },
   hero: { marginTop: spacing['6'] + spacing['3'], marginHorizontal: spacing['6'], gap: spacing['4'] },
   stageWrap: { flex: 1, justifyContent: 'center', overflow: 'hidden' },

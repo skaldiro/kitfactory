@@ -2,7 +2,7 @@ import { Check } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
-import { archivo, color, components, crewColors, type CrewName, iconSize, radius, spacing, type } from '@/theme';
+import { archivo, color, components, crewColors, type CrewName, iconSize, MAX_FONT_SCALE, radius, spacing, type } from '@/theme';
 
 import { ICON_STROKE } from './IconButton';
 
@@ -66,7 +66,7 @@ export function CrewAvatar({ name, crew, size = 40, progress, decorative = false
         )}
       </Svg>
       <View style={styles.center}>
-        <RNText
+        <RNText maxFontSizeMultiplier={MAX_FONT_SCALE}
           style={{
             fontFamily: archivo('600'),
             fontSize: initialSize[size],
