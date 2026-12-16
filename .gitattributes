@@ -1,0 +1,7 @@
+# Keep LF line endings everywhere, so bash scripts and the gate run on Windows checkouts too.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.wasm binary
