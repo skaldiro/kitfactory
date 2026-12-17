@@ -1,13 +1,13 @@
 /**
  * S02 · Trip basics (spec 5, S02; design/source/Describe.dc.html). Where and
  * when, who's coming, the three chip groups and the note, in one scrolling
- * form, step 1 of 3. Built in W3-01 without Scout: the "Rather just talk?"
- * card waits for W10-07 (R17) and Scout caught for W6-02, so the note is
- * stored as typed.
+ * form, step 1 of 3. Built in W3-01; the "Rather just talk?" card waits for
+ * W10-07 (R17). Since W6-02 Scout reads the note after 1 s of no typing and
+ * shows what it caught as chips; the note itself never changes.
  */
 import { router, useNavigation, usePreventRemove } from 'expo-router';
 import { ArrowRight, Calendar, Minus, Plus, Trash2, X } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -17,6 +17,7 @@ import { Confirm } from '@/components/Confirm';
 import { CrewAvatar } from '@/components/Crew';
 import { Segmented, Stepper, TextField } from '@/components/Form';
 import { ICON_STROKE } from '@/components/IconButton';
+import { ScoutMark } from '@/components/Marks';
 import { Toast } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { ageLabel } from '@/features/model/age';
@@ -46,13 +47,60 @@ import {
   type DraftPerson,
   type TripDraft,
 } from './draft';
+import { caughtChips } from './caught';
 import { useDraft } from './DraftProvider';
 import { QuietButton, Section, StepHeader } from './parts';
+import { readNote, shouldReadWhileTyping, withScout } from './scout';
+
+/** Scout reads the note after this long without typing (spec S02). */
+export const READ_PAUSE_MS = 1000;
+
+type ReadStatus = 'idle' | 'reading' | 'offline';
+
+/**
+ * Reads the note with Scout after a pause in typing, once enough of it
+ * changed. A reading that comes back after more typing still applies: the
+ * next pause reads again.
+ */
+function useNoteReader(now: () => Date): ReadStatus {
+  const { draft, update, scout } = useDraft();
+  const [status, setStatus] = useState<ReadStatus>('idle');
+  const latest = useRef(draft);
+  // Declared before the reading effect, so it runs first after each render.
+  useEffect(() => {
+    latest.current = draft;
+  }, [draft]);
+  const busy = useRef(false);
+  const note = draft?.note;
+
+  useEffect(() => {
+    const current = latest.current;
+    if (!current || busy.current || !shouldReadWhileTyping(current)) return;
+    const timer = setTimeout(() => {
+      const reading = latest.current;
+      if (!reading || busy.current) return;
+      busy.current = true;
+      setStatus('reading');
+      readNote(reading, scout, now())
+        .then((outcome) => {
+          if (outcome.kind === 'read') update((d) => withScout(d, (s) => ({ ...s, read: outcome.read })));
+          setStatus(outcome.kind === 'not_read' && outcome.why === 'offline' ? 'offline' : 'idle');
+        })
+        .finally(() => {
+          busy.current = false;
+        });
+    }, READ_PAUSE_MS);
+    return () => clearTimeout(timer);
+  }, [note, scout, update, now]);
+
+  return status;
+}
 
 type Undo = { message: string; previous: TripDraft };
 
 export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
   const { draft, error, update, discard, created } = useDraft();
+  const reading = useNoteReader(now);
   const navigation = useNavigation();
   const [picking, setPicking] = useState<number | null>(null);
   const [missing, setMissing] = useState<string | null>(null);
@@ -110,8 +158,8 @@ export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
       setMissing(stillMissing);
       return;
     }
-    // S03 (Scout's questions) arrives in W6-02; until then Continue goes straight to the review.
-    router.push('/trips/new/review');
+    // S03 reads the note again if it changed since the last reading, then asks.
+    router.push('/trips/new/questions');
   };
 
   return (
@@ -273,6 +321,13 @@ export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
             <Text variant="label" tone="muted" style={styles.plain}>
               Skip health details. Just list what to pack, like &lsquo;EpiPen&rsquo;.
             </Text>
+            <ScoutCaught
+              draft={draft}
+              status={reading}
+              onRemove={(id, label) =>
+                remove(`Removed ${label}`, (d) => withScout(d, (s) => ({ ...s, dismissed: [...s.dismissed, id] })))
+              }
+            />
           </Section>
         </ScrollView>
 
@@ -332,6 +387,51 @@ export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
         }}
       />
     </SafeAreaView>
+  );
+}
+
+/**
+ * What Scout read from the note, as dark chips under a Scout caught label.
+ * One tap removes a chip and tells Scout to ignore it; the note stays as typed.
+ */
+function ScoutCaught({ draft, status, onRemove }: { draft: TripDraft; status: ReadStatus; onRemove: (id: string, label: string) => void }) {
+  const chips = caughtChips(draft);
+  if (status === 'offline' && draft.note.trim()) {
+    return (
+      <View style={styles.caught}>
+        <Text variant="small" tone="muted">
+          Scout will read this when you&rsquo;re back online.
+        </Text>
+      </View>
+    );
+  }
+  if (chips.length === 0) return null;
+  return (
+    <View style={styles.caught}>
+      <View style={styles.caughtLabel}>
+        <ScoutMark size={iconSize.regular} />
+        <Text variant="label" tone="scout-text">
+          Scout caught
+        </Text>
+      </View>
+      <View style={styles.caughtChips}>
+        {chips.map((chip) => (
+          <Pressable
+            key={chip.id}
+            accessibilityRole="button"
+            accessibilityLabel={`Scout caught: ${chip.label}`}
+            accessibilityHint="Removes it, and Scout ignores it"
+            hitSlop={{ top: 8, bottom: 8, left: 2, right: 2 }}
+            onPress={() => onRemove(chip.id, chip.label)}
+            style={styles.caughtChip}
+          >
+            <Text variant="label" tone="mist" style={styles.plain}>
+              {chip.label}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -500,4 +600,14 @@ const styles = StyleSheet.create({
   groupHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing['2'] },
   footer: { gap: spacing['2'], paddingBottom: spacing['2'] },
+  caught: { paddingTop: spacing['2'] + 2, borderTopWidth: 1, borderTopColor: color.divider, gap: spacing['2'] },
+  caughtLabel: { flexDirection: 'row', alignItems: 'center', gap: spacing['1'] + 2 },
+  caughtChips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing['1'] + 2 },
+  caughtChip: {
+    height: 28,
+    paddingHorizontal: spacing['2'] + 2,
+    borderRadius: radius.tag,
+    backgroundColor: color.ink,
+    justifyContent: 'center',
+  },
 });

@@ -3,9 +3,10 @@
  * as it changes, so a half-filled form reopens after the app is killed
  * (S01a-3, R12). Mounted by app/trips/new/_layout.tsx.
  */
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { Trip } from '../model/entities';
+import { NO_SCOUT_CALL, scoutClient, type ScoutCall } from '../scout/client';
 import { ensureHousehold } from '../store/open';
 import { useStore } from '../store/StoreProvider';
 import { createTripFromDraft, newDraft, type TripDraft } from './draft';
@@ -22,14 +23,26 @@ type DraftState = {
   create: () => Promise<Trip>;
   /** True once the trip is saved: leaving no longer asks to discard. */
   created: boolean;
+  /** Scout's read and ask jobs (W6-02); never throws, falls back when Scout can't help. */
+  scout: ScoutCall;
 };
 
 const DraftContext = createContext<DraftState | null>(null);
 
 const asError = (e: unknown) => (e instanceof Error ? e : new Error(String(e)));
 
-export function DraftProvider({ children, now = () => new Date() }: { children: React.ReactNode; now?: () => Date }) {
+export function DraftProvider({
+  children,
+  now = () => new Date(),
+  scout: scoutOverride,
+}: {
+  children: React.ReactNode;
+  now?: () => Date;
+  /** Tests pass a fake; the app calls the scout Edge Function. */
+  scout?: ScoutCall;
+}) {
   const { store, error: storeError } = useStore();
+  const scout = useMemo(() => scoutOverride ?? (store ? scoutClient({ prefs: store }) : NO_SCOUT_CALL), [scoutOverride, store]);
   const [draft, setDraft] = useState<TripDraft | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [created, setCreated] = useState(false);
@@ -97,7 +110,7 @@ export function DraftProvider({ children, now = () => new Date() }: { children: 
   }, [store, draft]);
 
   return (
-    <DraftContext.Provider value={{ draft, error: storeError ?? error, update, discard, create, created }}>
+    <DraftContext.Provider value={{ draft, error: storeError ?? error, update, discard, create, created, scout }}>
       {children}
     </DraftContext.Provider>
   );

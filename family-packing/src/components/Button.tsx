@@ -142,15 +142,18 @@ export function TextLink({
   onPress,
   tone = 'ink',
   role = 'link',
+  accessibilityLabel,
 }: {
   label: string;
   onPress?: () => void;
   tone?: 'ink' | 'mist' | 'muted' | 'danger';
   /** `button` when it acts rather than goes somewhere (Archive, Restore). */
   role?: 'link' | 'button';
+  /** When the visible label alone is unclear, for example "Change" in a list of rows. */
+  accessibilityLabel?: string;
 }) {
   return (
-    <Pressable accessibilityRole={role} onPress={onPress} hitSlop={spacing['3']} style={styles.link}>
+    <Pressable accessibilityRole={role} accessibilityLabel={accessibilityLabel} onPress={onPress} hitSlop={spacing['3']} style={styles.link}>
       <RNText maxFontSizeMultiplier={MAX_FONT_SCALE} style={[type.small, styles.linkText, { color: color[tone] }]}>{label}</RNText>
     </Pressable>
   );

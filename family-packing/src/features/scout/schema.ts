@@ -13,7 +13,7 @@
  *
  * Relative imports only: the Edge Functions (Deno) import this file.
  */
-import { factProblems, outcomeProblems } from '../model/entities';
+import { factProblems, outcomeProblems } from '../model/entities.ts';
 import {
   AGE_BANDS,
   CATEGORIES,
@@ -32,8 +32,8 @@ import {
   type FallbackReason,
   type ScoutJob,
   type ScoutOutcome,
-} from '../model/vocab';
-import { healthWordIn } from './health';
+} from '../model/vocab.ts';
+import { healthWordIn } from './health.ts';
 import {
   anyValue,
   arr,
@@ -54,7 +54,7 @@ import {
   type JsonSchema,
   type ParseResult,
   type Schema,
-} from '../../lib/schema';
+} from '../../lib/schema.ts';
 
 export const SCOUT_SCHEMA_VERSION = 1;
 
@@ -477,4 +477,3 @@ export function parseResponse(value: unknown): ParseResult<ScoutResponse> {
   }
   return { ok: true, value: r };
 }
-
