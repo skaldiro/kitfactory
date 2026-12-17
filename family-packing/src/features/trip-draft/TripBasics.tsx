@@ -3,12 +3,13 @@
  * when, who's coming, the three chip groups and the note, in one scrolling
  * form, step 1 of 3. Built in W3-01; the "Rather just talk?" card waits for
  * W10-07 (R17). Since W6-02 Scout reads the note after 1 s of no typing and
- * shows what it caught as chips; the note itself never changes.
+ * shows what it caught as chips; the note itself never changes. Since W6-08
+ * each stop's place is searched in the bundled place list (PlaceField).
  */
 import { router, useNavigation, usePreventRemove } from 'expo-router';
 import { ArrowRight, Calendar, Minus, Plus, Trash2, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -21,6 +22,7 @@ import { ScoutMark } from '@/components/Marks';
 import { Toast } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { ageLabel } from '@/features/model/age';
+import { PlaceField } from '@/features/places/PlaceField';
 import { ACTIVITIES, STAY_TYPES, TRANSPORT } from '@/features/model/vocab';
 import { useAnnounce } from '@/lib/a11y';
 import { archivo, color, iconSize, motion, radius, spacing } from '@/theme';
@@ -42,6 +44,9 @@ import {
   missingForContinue,
   older,
   setStopDates,
+  setStopPick,
+  setStopText,
+  tripCountries,
   tripDates,
   younger,
   type DraftPerson,
@@ -110,6 +115,13 @@ export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
   const [leaving, setLeaving] = useState<LeaveAction | null>(null);
   const [exit, setExit] = useState<LeaveAction | null>(null);
   const today = todayOn(now());
+  const scroll = useRef<ScrollViewInstance>(null);
+  // A place field moves to the top of the form, so its suggestions show above the keyboard.
+  const reveal = (field: React.ComponentRef<typeof View>) => {
+    const content = scroll.current?.getInnerViewRef();
+    if (!content) return;
+    field.measureLayout(content, (_x, y) => scroll.current?.scrollTo({ y: Math.max(0, y - spacing['4']), animated: true }));
+  };
 
   // Back with any input asks first (R12, S02-6).
   usePreventRemove(!!draft?.touched && !created && !exit, ({ data }) => {
@@ -167,6 +179,7 @@ export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
       <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <StepHeader step="New trip · step 1 of 3" />
         <ScrollView
+          ref={scroll}
           style={styles.flex}
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
@@ -192,33 +205,28 @@ export function TripBasics({ now = () => new Date() }: { now?: () => Date }) {
                       <View style={[styles.railLine, { backgroundColor: last ? 'transparent' : color.line }]} />
                     </View>
                     <View style={styles.stopBody}>
-                      <View style={styles.inline}>
-                        <View style={styles.flex}>
-                          <TextField
-                            strong
-                            accessibilityLabel={`Stop ${i + 1}`}
-                            placeholder="City, region or country"
-                            value={stop.place}
-                            maxLength={PLACE_MAX}
-                            autoCapitalize="words"
-                            autoCorrect={false}
-                            returnKeyType="done"
-                            onChangeText={(place) =>
-                              update((d) => ({ ...d, stops: d.stops.map((s, j) => (j === i ? { ...s, place } : s)) }))
+                      <PlaceField
+                        index={i}
+                        text={stop.place}
+                        pick={stop.pick}
+                        tripCountries={tripCountries(draft, i)}
+                        maxLength={PLACE_MAX}
+                        onText={(text) => update((d) => setStopText(d, i, text))}
+                        onPick={(text, pick) => update((d) => setStopPick(d, i, text, pick))}
+                        onReveal={reveal}
+                        trailing={
+                          <RemoveButton
+                            label={`Remove stop ${i + 1}`}
+                            disabled={draft.stops.length === 1}
+                            onPress={() =>
+                              remove(`Removed ${stop.place.trim() || `stop ${i + 1}`}`, (d) => ({
+                                ...d,
+                                stops: d.stops.filter((_, j) => j !== i),
+                              }))
                             }
                           />
-                        </View>
-                        <RemoveButton
-                          label={`Remove stop ${i + 1}`}
-                          disabled={draft.stops.length === 1}
-                          onPress={() =>
-                            remove(`Removed ${stop.place.trim() || `stop ${i + 1}`}`, (d) => ({
-                              ...d,
-                              stops: d.stops.filter((_, j) => j !== i),
-                            }))
-                          }
-                        />
-                      </View>
+                        }
+                      />
                       <Pressable
                         accessibilityRole="button"
                         accessibilityLabel={

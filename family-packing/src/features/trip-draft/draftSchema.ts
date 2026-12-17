@@ -3,6 +3,7 @@
  * draft.ts so the store can validate drafts without importing the logic.
  */
 import { arr, bool, int, isoDate, isoTime, nullable, num, obj, oneOf, opt, str, uuid, type Infer } from '../../lib/schema';
+import { PlaceSchema } from '../model/entities';
 import { ACTIVITIES, CATEGORIES, CREW_COLORS, FACT_KEYS, STAY_TYPES, TRANSPORT } from '../model/vocab';
 
 /** Kids' ages run 0 to 23 months, then 2 to 17 years (spec S02). Stored here in months. */
@@ -15,11 +16,26 @@ export const NOTE_MAX = 2000;
 export const TRIP_NAME_MAX = 40;
 export const STOPS_MAX = 20;
 
+/**
+ * The place a parent picked for a stop (W6-08, issue #64), as the stop will
+ * keep it. It belongs to the text it was picked for: typing clears it.
+ */
+export const DraftPickSchema = obj({
+  place: PlaceSchema,
+  /** What the suggestion row said ("City in Tuscany, Italy"), shown under the picked place. */
+  detail: str({ max: 120 }),
+  /** "Where in Italy?" is asked once, after a country, region or county: true once answered or skipped. */
+  where_asked: bool(),
+});
+export type DraftPick = Infer<typeof DraftPickSchema>;
+
 export const DraftStopSchema = obj({
   key: uuid(),
   place: str({ max: PLACE_MAX }),
   start: nullable(isoDate()),
   end: nullable(isoDate()),
+  /** Absent in drafts saved before W6-08. */
+  pick: opt(nullable(DraftPickSchema)),
 });
 export type DraftStop = Infer<typeof DraftStopSchema>;
 

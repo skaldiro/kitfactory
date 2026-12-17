@@ -248,6 +248,31 @@ describe('creating the trip with what Scout read and asked', () => {
     ]);
   });
 
+  it('keeps a parent’s pick over Scout’s reading of the same stop (W6-08)', async () => {
+    const store = createStore(memoryBackend());
+    // Scout read stop 1 as Rome, Italy; the parent picked Rome, Georgia.
+    const draft = readDraft();
+    const georgia = { label: 'Rome, Georgia, US', country: 'US', lat: 34.26, lon: -85.16, resolved_by: 'user' as const, kind: 'city' as const };
+    const picked: TripDraft = {
+      ...draft,
+      stops: draft.stops.map((s, i) => (i === 0 ? { ...s, pick: { place: georgia, detail: 'City in Georgia, US', where_asked: true } } : s)),
+    };
+    const trip = await createTripFromDraft(store, picked, DRAFT_NOW);
+    const stops = await store.list('stops', (s) => s.trip_id === trip.id);
+    expect(stops.find((s) => s.position === 1)?.place).toEqual(georgia);
+  });
+
+  it('saves a trip from a draft made before W6-08, with no picks', async () => {
+    const store = createStore(memoryBackend());
+    const old = readyDraft();
+    for (const stop of old.stops) expect('pick' in stop).toBe(false);
+    await store.putDraft(old);
+    const reopened = await store.getDraft();
+    expect(reopened?.stops.map((s) => s.place)).toEqual(['Rome', 'Florence']);
+    const trip = await createTripFromDraft(store, reopened!, DRAFT_NOW);
+    expect((await store.list('stops', (s) => s.trip_id === trip.id)).map((s) => s.place)).toEqual([null, null]);
+  });
+
   it('saves a trip from a draft made before W6-02, with no Scout block', async () => {
     const store = createStore(memoryBackend());
     const trip = await createTripFromDraft(store, readyDraft(), DRAFT_NOW);

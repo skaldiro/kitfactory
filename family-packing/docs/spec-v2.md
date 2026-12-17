@@ -84,6 +84,7 @@ Sized to the tracker's 16 weeks: 9 build weeks (3 to 11, with weeks 6 and 7 over
 | Area | What | Built in |
 | --- | --- | --- |
 | Start a trip | S01a, S02 (form, stops with dates, crew with kids' ages, activities, note), S02b, S04 | W3-01, W3-02 |
+| Place search | One search box per stop in S02 over a bundled, offline place list: countries, regions and counties worldwide, towns over 1,000 people (GeoNames, CC BY 4.0, credited in the app) and a curated list of vacation places; "Add your own place" with its nearest town or country (decision 43) | W6-08 |
 | Voice | "Rather just talk?" on S02 with V1 and V2, recognition on the phone (decision 8); development builds from week 9 | W9-10, W10-07 |
 | Rule-based list | Catalog v1, quantity rules, list for every traveler plus Shared, works offline | W3-03, W4-01 |
 | Packing | S05, S06, S06b, S07, S07b, D1; progress by item lines; undo everywhere | W4-02, W5-03, W5-04 |
@@ -117,7 +118,6 @@ Sized to the tracker's 16 weeks: 9 build weeks (3 to 11, with weeks 6 and 7 over
 - Roles beyond the admin (decision 37). Families across two households (separated parents sharing kids).
 - Accounts for teens (decision 38), after the attorney.
 - An invite link that carries through installing the app (today the link is tapped again after install).
-- Place autocomplete in S02 (NASA POWER has no place search; it needs a separate provider).
 - Weather forecasts for trips that are close (decision 7).
 - Push notifications (no prompts at launch).
 - Paywall and purchases (decision 6): pricing and the paid features (trip limits, change-request limits, memory) are decided after beta (W4-08). Going back to free never deletes or locks data.
@@ -268,7 +268,7 @@ The six facts S04 counts ("All 6 covered"), plus the per-stop and per-person fac
 | Luggage | follows packing style and getting there: Light means carry-ons only, Balanced one checked bag, Ready checked bags as needed | Derived; editable through style | From style | Quantity caps; liquids under 100 ml when carry-ons only and flying. Bags are not created from it (S10b stays manual). |
 | Doing | any of the nine S02 activity chips, plus events read from the note | S02 chips, note | Sightseeing | Each activity adds its catalog group (swim, hike, ski, formal, theme park). Some trigger a question (4.1.3). |
 | Packing style | light, balanced, ready | A1 default, an S03 question | Balanced | Decides optional extras only (a second swimsuit, spare shoes, a dressy outfit); never changes per-day counts (Q30). |
-| Per stop: place | free text; resolved to latitude, longitude, place label and country by J1 | S02 | Required | Climate (below). Passports, one per person on Shared, when any stop is outside the US (decision 42). A plug adapter when the country's sockets don't take US plugs (types A and B), not for every country abroad: none for Canada, Mexico, Colombia or Japan (W3-04 review; the list is `src/features/model/plugs.ts`). A place not resolved yet counts as home. |
+| Per stop: place | picked in S02's place search (decision 43): a town, region, county, country or vacation place from the bundled list, or the parent's own place with its nearest town or just its country. A pick is final: J1 never replaces it. A stop typed and not picked is resolved by J1 from the text, when Scout can. A country or big region has no coordinates until "Where in Italy?" is answered; weather (W6-03) must not treat it as exact. | S02 | Required | Climate (below). Passports, one per person on Shared, when any stop is outside the US (decision 42). A plug adapter when the country's sockets don't take US plugs (types A and B), not for every country abroad: none for Canada, Mexico, Colombia or Japan (W3-04 review; the list is `src/features/model/plugs.ts`). US territories count as home for passports (Puerto Rico, the US Virgin Islands, Guam, the Northern Mariana Islands); American Samoa needs them. A place not resolved yet counts as home, and S04 says passports and adapters may be missing. |
 | Per stop: getting there from the last stop | flying, driving, train, ferry | Note, an S03 question when there are 2 or more stops | Same as the trip's Getting there | Travel-day items per leg (a liquids bag for a flight leg, motion items for a ferry leg); a driving leg triggers the car seats question. |
 | Per stop: dates | arrive and leave dates | S02, S02b | Required | Days per stop, total days, per-day quantities, climate months. |
 | Per stop: usual weather | low and high temperature, wet days per week, a short sky line; a climate average, never a forecast | Fetched from NASA POWER climatology (decision 7), never asked unless unavailable | A weather question, else "mild with rain" | Warm, cold and rain clothing groups and their quantities. |
@@ -339,7 +339,7 @@ This is what W2-08 builds as TypeScript types and on-phone storage, and what W5-
 
 **Trip**: `id`, `household_id`, `name` (1 to 40), `name_source` (scout or user), `status` (draft, building, ready, archived), `created_by`, `created_at`, `updated_at`, `getting_there[]`, `staying_in[]`, `activities[]`, `note` (up to 2,000), `style`, `facts` (one entry per fact in 4.1.2: `value`, `source` from 4.1.1, `confirmed`), `answers` (question text as shown, `fact` key, stop or person it is about, option, `assumed`, `source` scout or fallback), `people[]` (person ids on this trip), `from_trip_id` (S12), `digest` (written when the trip ends, 4.3), `d1_shown_on` (date).
 
-**Stop**: `id`, `trip_id`, `position`, `place_text`, `place` (`label`, `country`, `lat`, `lon`, `resolved_by` J1 or user), `start_date` and `end_date` (both required), `arrive_by` (how they get here from the previous stop; null for the first), `stay_type` (override of the trip's), `climate` (`low`, `high`, `unit` C, `wet_days_per_week`, `sky`, `source`, `fetched_at`).
+**Stop**: `id`, `trip_id`, `position`, `place_text`, `place` (`label`, `country`, `lat` and `lon` or null for a country or big region, `resolved_by` J1 or user, and for a parent's pick: `kind` (country, region, county, city, a vacation kind, or own), `region` and `subregion` names, `source_id` (`geonames:<id>` or `kitmunk:<slug>`), `near` (the nearest town or the place inside a big area, as a label)), `start_date` and `end_date` (both required), `arrive_by` (how they get here from the previous stop; null for the first), `stay_type` (override of the trip's), `climate` (`low`, `high`, `unit` C, `wet_days_per_week`, `sky`, `source`, `fetched_at`).
 
 **Bag**: `id`, `trip_id`, `name` (1 to 30), `type` (checked, carry-on, backpack, tote), `position`.
 
@@ -637,14 +637,14 @@ Source `Main.dc.html` · route `/` when the phone has no trips · built in W3-01
 
 ### S02 · Trip basics
 
-Source `Describe.dc.html` · route `/trips/new` · built in W3-01 (form), W6-02 (Scout reads the notes).
+Source `Describe.dc.html` · route `/trips/new` · built in W3-01 (form), W6-02 (Scout reads the notes), W6-08 (place search).
 
 **Purpose.** Collect where, when, who and what, in one scrollable form, step 1 of 3.
 
 **Content.**
 - Header: back, "New trip · step 1 of 3", title "Tell me about your trip".
 - "Rather just talk?" card: mic that opens V1 (decision 8). Scout fills the form from what was said, and the user confirms it here. Hidden until W10-07 ships.
-- **Where and when**: trip span ("Nov 20–29 · 9 nights"), numbered stops on a rail, each with a place field, a date button and remove. "Add a stop". Helper: "Each stop gets its own dates, so Scout packs for the weather there."
+- **Where and when**: trip span ("Nov 20–29 · 9 nights"), numbered stops on a rail, each with a place field, a date button and remove. The place field searches the bundled place list (decision 43): from 2 letters, up to 6 suggestions, each with what and where it is ("Florence · City in Tuscany, Italy"), then `Add "Grandma's farm"` as the last row and "Places from GeoNames (CC BY 4.0)" at the foot. "Add a stop". Helper: "Each stop gets its own dates, so Scout packs for the weather there."
 - **Who's coming**: crew count; one row per person with avatar (crew color, initial), name, an Adult or Kid switch, and for kids a minus and plus **age stepper** in years that counts **months under 2** ("8 mos", "18 mos", "3 yrs"); adults show no age; remove. "Add someone".
 - Chip groups: **Getting there** (Flying, Driving, Train, Ferry; pick all), **Staying in** (Hotel, Rental, Family or friends, Camping, Cruise; pick all), **What you'll do** (Sightseeing, Museums, Hiking, Beach, Swimming, Skiing, Theme park, Nice dinners, A wedding or event; pick any).
 - **Anything else?**: multiline note with placeholder "Laundry, naps, a wedding, gear you rent there." and the hint "Skip health details. Just list what to pack, like 'EpiPen'." (decision 39). No mic; keyboard dictation works here.
@@ -656,9 +656,13 @@ Source `Describe.dc.html` · route `/trips/new` · built in W3-01 (form), W6-02 
 - After voice: fields Scout filled are dashed (R14), with "Scout also caught N details" above Scout caught.
 - Scout caught: hidden when empty; chips appear as the note is read.
 - Returning household: Who's coming is prefilled from the crew (all adults plus all kids), each removable for this trip.
+- Place suggestions: shown while the field has focus and 2 or more letters, works offline. Nothing is picked for the parent, even when one place matches.
+- Place picked: the field shows the place's name and a line under it says what it is ("City in Tuscany, Italy"). Typing again clears the pick.
+- Add your own: "What's the nearest town?" with a search in the same list (a country is enough) and Skip. The stop keeps the parent's name and takes the town's country, region and coordinates ("Your place near Rome, Lazio, Italy").
+- Big area picked (a country, region or county): "Where in Italy?" once, searching towns and places inside it, with Skip ("Country · around Florence" once answered).
 
 **Rules.**
-- At least one stop with a place is required. Place is free text; autocomplete is a Should (depends on the weather source, decision 7).
+- At least one stop with a place is required. Picking from the suggestions is not required: a stop can keep the text as typed, and J1 tries to place it (4.1.2). Ranking: how well the name matches, then vacation places and bigger places, with a boost for countries already on the trip.
 - Stops are in order; each stop's start is the previous stop's end by default. Changing a stop's dates moves the next stop's start to match and says so in S02b ("Cinque Terre moves to start the day you leave.").
 - Dates: every stop needs arrive and leave dates; past days cannot be picked (S02b).
 - At least one person is required. Names: 1 to 30 characters; duplicates allowed but get "Leo (2)" in lists. Kids' ages: 0 to 23 months, then 2 to 17 years; the stepper starts at 5 yrs for a new kid. Adults: no age. A person picked from the crew carries their profile and current age; changing a kid's age here updates the profile and its date (decision 13). A new person here is added to the crew only after the trip is created, and S09 shows them.
@@ -677,6 +681,8 @@ Source `Describe.dc.html` · route `/trips/new` · built in W3-01 (form), W6-02 
 - S02-6 Back with input asks to discard; Keep editing returns with everything intact.
 - S02-7 The mic returns from V2 with stops, dates, people and note filled from the transcript, each Scout-filled value dashed until edited or confirmed (R14), and "Scout also caught N details" when J1 found more.
 - S02-8 A kid's age stepper goes 22 mos, 23 mos, 2 yrs on plus and back on minus; an adult row has no age control.
+- S02-9 In airplane mode, "Tah" shows Lake Tahoe; "Florence" shows Florence, Italy and the US Florences with their states, so they can be told apart.
+- S02-10 `Add "Grandma's farm"`, then Rome as the nearest town: the stop reads Grandma's farm, and the trip gets passports and adapters on the Shared list.
 
 ### S02b · Date picker
 
@@ -746,7 +752,7 @@ Source `Clarify.dc.html` · route `/trips/new/questions` · built in W6-02 (ques
 
 ### S04 · Trip ticket review
 
-Source `Review.dc.html` · route `/trips/new/review` · built in W3-01 (ticket), W6-02 (assumptions).
+Source `Review.dc.html` · route `/trips/new/review` · built in W3-01 (ticket), W6-02 (assumptions), W6-08 (unplaced stops).
 
 **Purpose.** Show the facts Scout will pack for, so the user can fix them before the list is made.
 
@@ -757,12 +763,14 @@ Source `Review.dc.html` · route `/trips/new/review` · built in W3-01 (ticket),
 - Every fact row is tappable and opens the matching S02 field or S03 question; editing returns here.
 - "All N covered" counts the facts W2-16 says the list needs; a missing one reads "Laundry: not sure" dashed and the count reads "5 of 6 covered". Create still works with gaps.
 - Create our packing list saves the trip (status building) and opens S04b. A double tap creates one trip, not two.
+- A stop with no known country (not picked, and Scout couldn't place it) shows under the stops: "I don't know which country Grandma's farm is in, so passports and adapters may be missing." with "Set the country", which goes back to S02.
 
 **Acceptance.**
 - S04-1 The ticket shows every stop, date, person and fact entered in S02 and S03.
 - S04-2 Assumed facts are dashed and lose the dash once changed or confirmed.
 - S04-3 Tapping Laundry opens the laundry answer; changing it returns to S04 with the new value.
 - S04-4 Two quick taps on Create make one trip.
+- S04-5 A trip with an unplaced stop says passports and adapters may be missing; picking a place for it in S02 removes the line.
 
 ### S04b · Generating
 

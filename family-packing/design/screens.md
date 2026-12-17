@@ -9,10 +9,10 @@
 | ID | Source | Screen | Route or type | Opens from | Goes to | States to build |
 | --- | --- | --- | --- | --- | --- | --- |
 | S01a | `Main.dc.html` | Home, first run | `/` (no trips) | App launch | S02, S13 sign in | Default |
-| S02 | `Describe.dc.html` | Trip basics: stops, when, crew, activities, notes | `/trips/new` | S01 | S02b, S03, V1 | Dates; adult or kid, kid age stepper; health hint on notes; Rather just talk? opens V1; after voice (props): filled fields dashed to confirm, Scout caught chips |
+| S02 | `Describe.dc.html` | Trip basics: stops, when, crew, activities, notes | `/trips/new` | S01 | S02b, S03, V1 | Dates; adult or kid, kid age stepper; health hint on notes; Rather just talk? opens V1; after voice (props): filled fields dashed to confirm, Scout caught chips; place search (W6-08, no canvas artboard yet): suggestions with what and where, `Add "…"` last, GeoNames credit; picked line; What's the nearest town? with Skip; Where in Italy? with Skip |
 | S02b | `DatePicker.dc.html` | Date picker | Sheet | S02 | S02 | Leave picked; range picked; past days disabled |
 | S03 | `Clarify.dc.html` | Scout's tailored questions, auto weather | `/trips/new/questions` | S02 | S04 | Question 1 to 6; answered with Change; Skip the rest; skipped shows Assumed; usual weather per stop (an average, not a forecast); done |
-| S04 | `Review.dc.html` | Trip ticket review | `/trips/new/review` | S03 | S04b | Assumptions dashed orange; usual weather line (an average, not a forecast) |
+| S04 | `Review.dc.html` | Trip ticket review | `/trips/new/review` | S03 | S04b | Assumptions dashed orange; usual weather line (an average, not a forecast); unplaced stop: passports and adapters may be missing, Set the country (W6-08) |
 | S04b | `Generating.dc.html` | Generating | `/trips/new/generating` | S04 | S05 or S04c | Stage 1 to 3; done |
 | S04c | `GenError.dc.html` | Generation failed | `/trips/new/error` | S04b | Retry, basic checklist, edit | Retrying |
 

@@ -1,6 +1,6 @@
 /**
  * Plug types by country, for the plug adapter line (W3-04 review, issue #62
- * item 4). Home is the US at launch (decision 10): US plugs are types A and B.
+ * item 4), and the US territories that need no passport (W6-08). Home is the US at launch (decision 10): US plugs are types A and B.
  *
  * Only the countries whose standard sockets are types A and B are listed:
  * there a US plug fits and no adapter is packed. Every other country, and
@@ -40,5 +40,21 @@ export const US_PLUG_COUNTRIES: ReadonlySet<string> = new Set([
 export function needsPlugAdapter(country: string, home: string): boolean {
   if (country === home) return false;
   if (home === 'US') return !US_PLUG_COUNTRIES.has(country);
+  return true;
+}
+
+/**
+ * US territories a US citizen enters without a passport (W6-08, issue #64 item 6):
+ * Puerto Rico, the US Virgin Islands, Guam and the Northern Mariana Islands.
+ * GeoNames gives each its own country code, so without this a Puerto Rico
+ * trip asked for passports. American Samoa (AS) checks passports at entry, so
+ * it keeps them.
+ */
+export const US_PASSPORT_FREE: ReadonlySet<string> = new Set(['PR', 'VI', 'GU', 'MP']);
+
+/** True when a stop in `country` needs a passport from `home` (decision 42). */
+export function needsPassport(country: string, home: string): boolean {
+  if (country === home) return false;
+  if (home === 'US') return !US_PASSPORT_FREE.has(country);
   return true;
 }
