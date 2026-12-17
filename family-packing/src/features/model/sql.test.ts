@@ -96,10 +96,24 @@ describe('Postgres checks match the model (W5-02)', () => {
     );
   });
 
-  it('the seeded app settings equal DEFAULT_APP_SETTINGS', () => {
+  it('the seeded app settings, with every later update, equal DEFAULT_APP_SETTINGS', () => {
     const match = /insert into public\.app_settings \(id, settings\) values \(true, '([\s\S]*?)'\);/.exec(migrations);
     expect(match).not.toBeNull();
-    expect(JSON.parse(match![1])).toEqual(DEFAULT_APP_SETTINGS);
+    const seeded = JSON.parse(match![1]) as Record<string, unknown>;
+    // Later migrations change single values with jsonb_set(settings, '{a,b,c}', '<json>'), innermost first.
+    const updates = [...migrations.matchAll(/update public\.app_settings[\s\S]*?;/g)].map((m) => m[0]);
+    for (const update of updates) {
+      const sets = [...update.matchAll(/'\{([\w,]+)\}',\s*'([^']*)'/g)];
+      expect(sets.length).toBeGreaterThan(0);
+      for (const [, path, value] of sets) {
+        const keys = path.split(',');
+        let node = seeded;
+        for (const k of keys.slice(0, -1)) node = node[k] as Record<string, unknown>;
+        expect(keys.at(-1)! in node).toBe(true);
+        node[keys.at(-1)!] = JSON.parse(value);
+      }
+    }
+    expect(seeded).toEqual(DEFAULT_APP_SETTINGS);
   });
 
   it('every table in the migrations turns row-level security on', () => {

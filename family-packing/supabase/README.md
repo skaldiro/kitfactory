@@ -18,7 +18,7 @@ A signed-in adult reads and writes only their own household's rows: crew, trips,
 
 Supabase normally gives the anon key and signed-in users every right on each new table and function in `public`, leaving row-level security as the only guard. The access rules migration turns that off for objects our migrations make, so every new table starts closed: its migration grants exactly what the app needs, and `npm run test:db` checks that. The server-only tables also carry a rule that refuses the app outright, so a grant added by mistake still exposes nothing. GraphQL is not enabled.
 
-## Applied to the project (Dec 15 and Dec 16; migration versions are UTC)
+## Applied to the project (Dec 15 to Dec 17; migration versions are UTC)
 
 Four migrations (`household_tables`, `server_tables`, `access_rules`, `advisor_fixes`) and the `status` function. Checked on the project itself:
 
@@ -32,7 +32,10 @@ Dec 16 (W6-02): the migration `scout_spend_and_clean_up` and the `scout` functio
 - `scout_spend_since` and `scout_clean_up` run for the service role only; the public key and signed-in users can't call them. The nightly `scout-clean-up` job (pg_cron, 03:17 UTC) is active. The security advisor has no findings.
 - The `scout` function was deployed with JWT verification on, then downloaded again: all 16 files match the repo byte for byte (the function, its prompts, `deno.json` and the shared files under `src/` it imports).
 - With no key it answers 401; with only the public key it answers 401 `sign_in_needed`. A real answer needs a guest session (the dashboard steps below) and the `ANTHROPIC_API_KEY` secret; without the secret every run is logged as a fallback with reason `error` and the app uses its own questions.
-- Version 2 the same day: J1 and J2 run without thinking, prompt ask.v2, and the laundry "once" rule. All 17 files match the repo. Guest sign-in and the `ANTHROPIC_API_KEY` secret are on; live guest calls answer and log one outcome each. `app_settings` on the project uses `ask.v2` for J2, and latency budgets of 4000 ms for J1 and 6000 ms for J2 (a founder's call after live measurement; spec 4.2.1). Both were changed by SQL; the seed in `server_tables` and `DEFAULT_APP_SETTINGS` still say `ask.v1`, 2000 and 4000, so the production project (W9-01) must take the live values.
+- Version 2 the same day: J1 and J2 run without thinking, prompt ask.v2, and the laundry "once" rule. All 17 files match the repo. Guest sign-in and the `ANTHROPIC_API_KEY` secret are on; live guest calls answer and log one outcome each. `app_settings` on the project uses `ask.v2` for J2, and latency budgets of 4000 ms for J1 and 6000 ms for J2 (a founder's call after live measurement; spec 4.2.1). Both were changed by SQL that day; the migration below makes them the seeded values.
+
+Dec 17 (#84): the migration `scout_settings_live_values` sets the same three values with `jsonb_set` (read budget 4000, ask budget 6000, ask prompt `ask.v2`) and touches nothing else, so a database built from this folder, such as production (W9-01), starts like `kitmunk`. On `kitmunk` it changed no value, only `updated_at`. `DEFAULT_APP_SETTINGS` matches, and `sql.test.ts` checks the seed with every later update applied. The `scout` function, which imports `entities.ts`, was deployed again (version 3) and compared file by file.
+
 - The function is deployed by hand today (no Supabase CLI in CI): after changing anything it imports, deploy it again and compare the files the same way.
 
 ## Sign-in settings to set in the dashboard
