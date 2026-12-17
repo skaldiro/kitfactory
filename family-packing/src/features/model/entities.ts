@@ -522,7 +522,9 @@ export type AppSettings = Infer<typeof AppSettingsSchema>;
 
 /**
  * Starting values (spec 4.2.1, 4.2.5, decision 32). Models are the starting
- * models; decision 31 is still open and picks per job in week 8.
+ * models; decision 31 is still open and picks per job in week 8. J1 and J2
+ * budgets and the J2 prompt were changed on Dec 16 after live measurement
+ * (W6-02, #84). The migrations seed the same row; sql.test.ts checks it.
  */
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   guest_limits: { list_builds: 1, change_requests: 1, read_ask_per_minute: 30 },
@@ -530,8 +532,8 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   daily_spend_stop_usd: 5,
   fallback_drop_share: 0.2,
   jobs: {
-    read: { model: 'claude-haiku-5-5', effort: 'low', prompt_version: 'read.v1', latency_budget_ms: 2000 },
-    ask: { model: 'claude-haiku-5-5', effort: 'low', prompt_version: 'ask.v1', latency_budget_ms: 4000 },
+    read: { model: 'claude-haiku-5-5', effort: 'low', prompt_version: 'read.v1', latency_budget_ms: 4000 },
+    ask: { model: 'claude-haiku-5-5', effort: 'low', prompt_version: 'ask.v2', latency_budget_ms: 6000 },
     build: { model: 'claude-sonnet-5-5', effort: 'medium', prompt_version: 'build.v1', latency_budget_ms: 15000 },
     change: { model: 'claude-sonnet-5-5', effort: 'medium', prompt_version: 'change.v1', latency_budget_ms: 8000 },
   },
