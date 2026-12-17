@@ -9,15 +9,17 @@
  * applies to them.
  */
 
-/** Lowercase words and phrases. Matched on word boundaries, plural "s" allowed. */
-export const HEALTH_BLOCKLIST: readonly string[] = [
-  // conditions and the words around them
+/** Health conditions and the words around them. Lowercase; matched on word boundaries, plural "s" allowed. */
+export const CONDITION_WORDS: readonly string[] = [
   'allergy', 'allergic', 'allergies', 'anaphylaxis', 'asthma', 'asthmatic', 'eczema', 'diabetes', 'diabetic',
   'epilepsy', 'epileptic', 'seizure', 'adhd', 'autism', 'autistic', 'diagnosis', 'diagnosed', 'condition',
   'disorder', 'syndrome', 'disease', 'illness', 'infection', 'migraine', 'celiac', 'coeliac', 'intolerance',
   'intolerant', 'anxiety', 'depression', 'pregnant', 'pregnancy', 'disability', 'disabled', 'reflux',
   'constipation', 'incontinence', 'bedwetting', 'heart condition', 'peanut allergy', 'nut allergy',
-  // medicines and medical gear
+];
+
+/** Medicines and medical gear. A parent may still pack these as typed items (decision 39). */
+export const MEDICINE_WORDS: readonly string[] = [
   'medicine', 'medication', 'meds', 'prescription', 'dose', 'dosage', 'epipen', 'epi-pen', 'epinephrine',
   'adrenaline', 'inhaler', 'albuterol', 'salbutamol', 'ventolin', 'insulin', 'glucagon', 'antihistamine',
   'benadryl', 'zyrtec', 'claritin', 'cetirizine', 'loratadine', 'diphenhydramine', 'ibuprofen', 'advil',
@@ -26,11 +28,23 @@ export const HEALTH_BLOCKLIST: readonly string[] = [
   'nebulizer', 'nebuliser', 'glucose monitor', 'cgm', 'insulin pump',
 ];
 
+/** Every blocked word: conditions, then medicines. */
+export const HEALTH_BLOCKLIST: readonly string[] = [...CONDITION_WORDS, ...MEDICINE_WORDS];
+
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const PATTERN = new RegExp(`(^|[^a-z])(${HEALTH_BLOCKLIST.map(escape).join('|')})s?(?=$|[^a-z])`, 'i');
+const pattern = (words: readonly string[]) =>
+  new RegExp(`(^|[^a-z])(${words.map(escape).join('|')})s?(?=$|[^a-z])`, 'i');
+const ANY = pattern(HEALTH_BLOCKLIST);
+const CONDITIONS = pattern(CONDITION_WORDS);
 
 /** The first blocklisted word in `text`, or null. */
 export function healthWordIn(text: string): string | null {
-  const match = PATTERN.exec(text.toLowerCase());
+  const match = ANY.exec(text.toLowerCase());
+  return match ? match[2] : null;
+}
+
+/** The first health-condition word in `text` (not a medicine), or null. */
+export function conditionWordIn(text: string): string | null {
+  const match = CONDITIONS.exec(text.toLowerCase());
   return match ? match[2] : null;
 }

@@ -382,12 +382,12 @@ Scout is four bounded jobs, each one model call inside a Supabase Edge Function,
 
 | Job | What it does | Runs when | Built in | Starting model (decision 31) | p95 latency budget | Retry inside budget |
 | --- | --- | --- | --- | --- | --- | --- |
-| J1 Read | Turns free text (S02 note, the S02 voice transcript, S07b text, S09b "Tell Scout") into structured facts, stops with dates and coordinates, people and items (4.1.4) | 1 s after typing stops, at most once per 10 changed characters, on Continue, and once per voice transcript | W6-02, W8-02, W10-07 | Haiku | 2 s | No |
-| J2 Ask | Writes 0 to 6 questions, each filling one fact (4.1.3), states each skip assumption, fills assumed facts, suggests up to 3 trip names | S02 Continue | W6-02 | Haiku | 4 s | Once |
+| J1 Read | Turns free text (S02 note, the S02 voice transcript, S07b text, S09b "Tell Scout") into structured facts, stops with dates and coordinates, people and items (4.1.4) | 1 s after typing stops, at most once per 10 changed characters, on Continue, and once per voice transcript | W6-02, W8-02, W10-07 | Haiku | 4 s (2 s until Dec 16) | No |
+| J2 Ask | Writes 0 to 6 questions, each filling one fact (4.1.3), states each skip assumption, fills assumed facts, suggests up to 3 trip names | S02 Continue | W6-02 | Haiku | 6 s (4 s until Dec 16) | Once |
 | J3 Build | Adds lines and adjusts quantities on top of the rule list, with a reason on each; returns up to 3 Scout noticed cards; may propose memories inside cards | S04 Create our packing list; S12 (from a past trip) | W7-01, W10-04 | Sonnet | 15 s (S04b's 20 s includes the rule list) | Once, if 8 s remain |
 | J4 Change | Turns a request (S08, M1 edits) into a change set: add, change, remove, each with a reason; may add one memory proposal | S08 send; saving trip edits in M1 | W8-01 | Sonnet | 8 s | Once, if 4 s remain |
 
-Model names are the current Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5 as of Nov 2026). The W7-03 sweep runs every job on all three, Opus included, and decision 31 picks per job by eval score per dollar. The model and effort per job are app settings (4.1.5), so a change needs no app release.
+Model names are the current Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5 as of Nov 2026). The W7-03 sweep runs every job on all three, Opus included, and decision 31 picks per job by eval score per dollar. The model and effort per job are app settings (4.1.5), so a change needs no app release. The J1 and J2 budgets were raised on Dec 16 by a founder (W6-02): measured live on Haiku 5.5 at low effort with thinking off, J1 took 2.4 to 3.6 s and J2 3.6 to 4.5 s, so the first budgets turned most runs into timeout fallbacks. W7-03 retunes all budgets with decision 32.
 
 #### 4.2.2 Follow-ups (J2)
 
@@ -672,7 +672,7 @@ Source `Describe.dc.html` · route `/trips/new` · built in W3-01 (form), W6-02 
 - S02-1 Create a trip with two stops, dates, 2 adults and a child; Continue opens S03 with all of it in the draft.
 - S02-2 Changing stop 1's end date moves stop 2's start to the same day.
 - S02-3 Continue stays disabled with no place or no person and says which is missing when tapped.
-- S02-4 Typing "the apartment in Florence has a washer" shows a Scout caught chip "Laundry in Florence" within 2 s on a normal connection; removing the chip leaves the note text unchanged.
+- S02-4 Typing "the apartment in Florence has a washer" shows a Scout caught chip "Laundry in Florence" within 4 s on a normal connection; removing the chip leaves the note text unchanged.
 - S02-5 Offline, the form works and Continue saves the draft; Scout caught shows "Scout will read this when you're back online."
 - S02-6 Back with input asks to discard; Keep editing returns with everything intact.
 - S02-7 The mic returns from V2 with stops, dates, people and note filled from the transcript, each Scout-filled value dashed until edited or confirmed (R14), and "Scout also caught N details" when J1 found more.

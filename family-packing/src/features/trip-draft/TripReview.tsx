@@ -1,8 +1,8 @@
 /**
  * S04 · Trip ticket review (spec 5, S04; design/source/Review.dc.html), step 3
- * of 3. Built in W3-01 without Scout: the name is the first stop's place until
- * Scout names trips, usual weather arrives with W6-03, and the facts S03 asks
- * (laundry, luggage, packing style) read "Not sure" until W6-02.
+ * of 3. Built in W3-01; since W6-02 the name is Scout's suggestion (tap for
+ * another, hold to type one), and the facts S03 fills show Scout's guesses
+ * dashed until changed. Usual weather arrives with W6-03.
  */
 import { router } from 'expo-router';
 import { ArrowRight, ChevronRight } from 'lucide-react-native';
@@ -20,21 +20,11 @@ import { useAnnounce } from '@/lib/a11y';
 import { archivo, color, iconSize, MAX_FONT_SCALE, radius, spacing, type } from '@/theme';
 
 import { dayLabel, daysBetween, nightsLabel, stopRange, todayOn } from './dates';
-import {
-  ACTIVITY_LABELS,
-  STAY_LABELS,
-  TRANSPORT_LABELS,
-  TRIP_NAME_MAX,
-  defaultTripName,
-  isDated,
-  sentenceList,
-  tripDates,
-  tripName,
-} from './draft';
+import { TRIP_NAME_MAX, defaultTripName, isDated, tripDates, tripName } from './draft';
 import { useDraft } from './DraftProvider';
 import { SectionLabel, StepHeader } from './parts';
-
-type Fact = { key: string; value: string | null; edit: boolean };
+import { reviewFacts, type ReviewFact } from './reviewFacts';
+import { scoutOf, scoutTripName, withScout } from './scout';
 
 export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
   const { draft, error, update, create } = useDraft();
@@ -54,20 +44,26 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
     );
   }
 
-  const editBasics = () => router.back();
+  // Back goes to S03; Edit goes back to the form (S02).
+  const editBasics = () => router.dismissTo('/trips/new');
   const dates = tripDates(draft.stops);
   const today = todayOn(now());
   const ageDate = dates?.start ?? today;
 
-  const facts: Fact[] = [
-    { key: 'Getting there', value: listOf(draft.getting_there, TRANSPORT_LABELS), edit: true },
-    { key: 'Staying in', value: listOf(draft.staying_in, STAY_LABELS), edit: true },
-    { key: 'Laundry', value: null, edit: false },
-    { key: 'Luggage', value: null, edit: false },
-    { key: 'Doing', value: listOf(draft.activities, ACTIVITY_LABELS), edit: true },
-    { key: 'Packing style', value: null, edit: false },
-  ];
+  const facts = reviewFacts(draft);
   const covered = facts.filter((f) => f.value !== null).length;
+  const guessed = facts.some((f) => f.value !== null && f.assumed);
+  const openFact = (fact: ReviewFact) =>
+    fact.target.kind === 'question'
+      ? router.push({ pathname: '/trips/new/questions', params: { change: String(fact.target.index) } })
+      : editBasics();
+
+  // Scout's names (R15): a tap shows the next one; holding the name types a new one.
+  const scoutNames = scoutOf(draft).ask?.trip_names ?? [];
+  const scoutNamed = !draft.name?.trim() && scoutTripName(draft) !== null;
+  const canCycle = scoutNamed && scoutNames.length > 1;
+  const nextName = () =>
+    update((d) => withScout(d, (sc) => ({ ...sc, name_pick: (sc.name_pick + 1) % Math.max(1, scoutNames.length) })));
 
   const onCreate = () => {
     setProblem(null);
@@ -86,8 +82,8 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
       <View style={styles.page}>
         <StepHeader
           step="New trip · step 3 of 3"
-          backLabel="Back to trip basics"
-          onBack={editBasics}
+          backLabel="Back to Scout’s questions"
+          onBack={() => (router.canGoBack() ? router.back() : editBasics())}
           right={<TextLink label="Edit" onPress={editBasics} />}
         />
         <ScrollView style={styles.flex} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -101,7 +97,7 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
                 <Contours width={ticketWidth} height={170} rings={[{ x: ticketWidth - 58, y: 40, scales: [0.5, 1.1, 1.8, 2.6] }]} />
               ) : null}
               <Text variant="label" tone="on-ink-label">
-                Trip name · tap to rename
+                {canCycle ? 'Scout named it · tap for another' : scoutNamed ? 'Scout named it · tap to rename' : 'Trip name · tap to rename'}
               </Text>
               {renaming ? (
                 <TextInput maxFontSizeMultiplier={MAX_FONT_SCALE}
@@ -121,9 +117,14 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
               ) : (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`Trip name, ${tripName(draft)}`}
-                  accessibilityHint="Rename the trip"
-                  onPress={() => setRenaming(true)}
+                  accessibilityLabel={`Trip name, ${tripName(draft)}${scoutNamed ? ', named by Scout' : ''}`}
+                  accessibilityHint={canCycle ? 'Shows Scout’s next idea. Hold to type a name.' : 'Rename the trip'}
+                  accessibilityActions={[{ name: 'activate' }, { name: 'longpress', label: 'Type a name' }]}
+                  onAccessibilityAction={(e) =>
+                    e.nativeEvent.actionName === 'activate' && canCycle ? nextName() : setRenaming(true)
+                  }
+                  onPress={() => (canCycle ? nextName() : setRenaming(true))}
+                  onLongPress={() => setRenaming(true)}
                 >
                   <Text variant="display" tone="mist">
                     {tripName(draft)}
@@ -198,15 +199,15 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
               </Text>
             </View>
             {facts.map((fact) => (
-              <FactRow key={fact.key} fact={fact} onPress={fact.edit ? editBasics : undefined} />
+              <FactRow key={fact.key} fact={fact} onPress={() => openFact(fact)} />
             ))}
           </View>
 
-          {covered < facts.length ? (
+          {guessed || covered < facts.length ? (
             <View style={styles.legend}>
               <DashedRule width={spacing['4'] + spacing['1']} />
               <Text variant="small" tone="muted">
-                Dashed means not sure yet.
+                {guessed ? 'Dashed means Scout’s guess. Tap to change.' : 'Dashed means not sure yet.'}
               </Text>
             </View>
           ) : null}
@@ -225,18 +226,21 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
   );
 }
 
-function listOf<T extends string>(values: readonly T[], labels: Record<T, string>): string | null {
-  return values.length === 0 ? null : sentenceList(values.map((v) => labels[v]));
-}
-
-function FactRow({ fact, onPress }: { fact: Fact; onPress?: () => void }) {
+function FactRow({ fact, onPress }: { fact: ReviewFact; onPress?: () => void }) {
   const content = (
     <>
       <Text variant="small" tone="muted" style={styles.factKey}>
         {fact.key}
       </Text>
       <View style={styles.flex}>
-        {fact.value ? (
+        {fact.value && fact.assumed ? (
+          <View style={styles.unsure}>
+            <Text variant="small" style={styles.semibold}>
+              {fact.value}
+            </Text>
+            <DashedRule />
+          </View>
+        ) : fact.value ? (
           <Text variant="small" style={styles.semibold}>
             {fact.value}
           </Text>
@@ -252,9 +256,10 @@ function FactRow({ fact, onPress }: { fact: Fact; onPress?: () => void }) {
       {onPress ? <ChevronRight size={iconSize.regular} color={color.edge} strokeWidth={ICON_STROKE} /> : null}
     </>
   );
+  const said = fact.value ? `${fact.value}${fact.assumed ? ', Scout’s guess' : ''}` : 'not sure yet';
   if (!onPress) {
     return (
-      <View style={styles.fact} accessible accessibilityLabel={`${fact.key}: ${fact.value ?? 'not sure yet'}`}>
+      <View style={styles.fact} accessible accessibilityLabel={`${fact.key}: ${said}`}>
         {content}
       </View>
     );
@@ -262,8 +267,8 @@ function FactRow({ fact, onPress }: { fact: Fact; onPress?: () => void }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${fact.key}: ${fact.value ?? 'not sure yet'}`}
-      accessibilityHint="Change it in trip basics"
+      accessibilityLabel={`${fact.key}: ${said}`}
+      accessibilityHint={fact.target.kind === 'question' ? 'Change your answer' : 'Change it in trip basics'}
       onPress={onPress}
       style={styles.fact}
     >

@@ -8,11 +8,12 @@
  */
 import { newId } from '../../lib/id';
 import { ageInMonthsOn } from '../model/age';
-import type { Person, Stop, Trip } from '../model/entities';
+import type { ItemLine, Person, Stop, Trip } from '../model/entities';
 import { CREW_COLORS, type Activity, type CrewColor, type StayType, type Transport } from '../model/vocab';
 import { ensureHousehold } from '../store/open';
 import type { Store } from '../store/store';
 import { addDays, daysBetween, todayOn, tripSpan } from './dates';
+import { answersForTrip, keptRead, placesForTrip, scoutFactsForTrip, scoutOf, scoutTripName } from './scout';
 import {
   KID_MAX_MONTHS,
   NEW_KID_MONTHS,
@@ -213,14 +214,22 @@ export function missingForContinue(draft: TripDraft): string | null {
   return null;
 }
 
-/** The name before Scout names trips (W6-02): the first stop's place (spec S04). */
-export function defaultTripName(draft: TripDraft): string {
+/** The name before Scout names the trip: the first stop's place (spec S04). */
+export function placeTripName(draft: TripDraft): string {
   return (draft.stops[0]?.place.trim() || 'New trip').slice(0, TRIP_NAME_MAX);
+}
+
+/** The name S04 shows when nobody typed one: Scout's pick (R15), else the first stop's place. */
+export function defaultTripName(draft: TripDraft): string {
+  return scoutTripName(draft) ?? placeTripName(draft);
 }
 
 export function tripName(draft: TripDraft): string {
   return draft.name?.trim() || defaultTripName(draft);
 }
+
+/** "From your note": the reason on a line Scout read from the note (S06 shows it). */
+export const READ_ITEM_REASON = 'From your note';
 
 // Creating the trip -------------------------------------------------------
 
@@ -263,18 +272,21 @@ export async function createTripFromDraft(store: Store, draft: TripDraft, now: D
   const stamp = now.toISOString();
 
   const people: Person[] = [];
+  const personIds = new Map<string, string>();
   for (const person of draft.people) {
     const existing = person.crew_id ? await store.get('people', person.crew_id) : null;
     const record = personRecord(person, household.id, today, existing);
     await store.put('people', record);
     people.push(record);
+    personIds.set(person.key, record.id);
   }
+  const personId = (key: string) => personIds.get(key);
 
   const trip: Trip = {
     id: newId(),
     household_id: household.id,
     name: tripName(draft),
-    name_source: 'user',
+    name_source: !draft.name?.trim() && scoutTripName(draft) ? 'scout' : 'user',
     status: 'building',
     created_by: null,
     created_at: stamp,
@@ -284,8 +296,9 @@ export async function createTripFromDraft(store: Store, draft: TripDraft, now: D
     activities: [...draft.activities],
     note: draft.note,
     style: null,
-    facts: [],
-    answers: [],
+    // What Scout read from the note and assumed in S03 (W6-02); answers count as the user's.
+    facts: scoutFactsForTrip(draft, personId),
+    answers: answersForTrip(draft, personId),
     people: people.map((p) => p.id),
     from_trip_id: null,
     digest: null,
@@ -293,6 +306,7 @@ export async function createTripFromDraft(store: Store, draft: TripDraft, now: D
   };
   await store.put('trips', trip);
 
+  const places = placesForTrip(draft);
   for (const [i, stop] of draft.stops.entries()) {
     if (!isDated(stop)) throw new Error('Every stop needs dates');
     const record: Stop = {
@@ -301,7 +315,7 @@ export async function createTripFromDraft(store: Store, draft: TripDraft, now: D
       trip_id: trip.id,
       position: i + 1,
       place_text: stop.place.trim(),
-      place: null,
+      place: places.get(stop.key) ?? null,
       start_date: stop.start,
       end_date: stop.end,
       arrive_by: null,
@@ -309,6 +323,35 @@ export async function createTripFromDraft(store: Store, draft: TripDraft, now: D
       climate: null,
     };
     await store.put('stops', record);
+  }
+
+  // Things the note says to pack become Scout lines; the rule list goes around them (S04b).
+  const readRun = scoutOf(draft).read?.run_id ?? null;
+  for (const item of keptRead(draft).items) {
+    const owner = item.owner_key === null ? null : personId(item.owner_key);
+    if (owner === undefined) continue;
+    const line: ItemLine = {
+      id: newId(),
+      household_id: household.id,
+      trip_id: trip.id,
+      owner_person_id: owner,
+      catalog_item_id: null,
+      name: item.name.trim(),
+      renamed: false,
+      category: item.category ?? 'other',
+      need: item.need,
+      packed: 0,
+      shopping: 'have',
+      bag_id: null,
+      note: '',
+      source: 'scout',
+      reason: READ_ITEM_REASON,
+      scout_run_id: readRun,
+      size_check: false,
+      updated_at: stamp,
+      updated_by: null,
+    };
+    await store.put('item_lines', line);
   }
   return trip;
 }

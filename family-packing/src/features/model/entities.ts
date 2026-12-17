@@ -24,7 +24,7 @@ import {
   uuid,
   type Infer,
   type Schema,
-} from '../../lib/schema';
+} from '../../lib/schema.ts';
 import {
   ACTIVITIES,
   AGE_BANDS,
@@ -52,7 +52,7 @@ import {
   TRIP_STATUSES,
   isFactValue,
   type FactKey,
-} from './vocab';
+} from './vocab.ts';
 
 const firstName = () => str({ min: 1, max: 30, trim: true });
 
