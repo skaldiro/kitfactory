@@ -1,0 +1,73 @@
+# Other names for well-known places (W6-08, issue #64): short forms US families type, and local
+# spellings of places they visit. One row per place: its name as in GeoNames or vacation-places.tsv,
+# its country, and its region or kind when the name alone is ambiguous. Separate names with ";".
+# Accents and case never matter. scripts/places/build.mjs fails on a row that matches no place.
+place	country	region	kind	other_names
+United States	US			USA;United States of America;America;U.S.;U.S.A.
+United Kingdom	GB			UK;Great Britain;Britain
+The Netherlands	NL			Holland
+Turkey	TR			Türkiye;Turkiye
+Czechia	CZ			Czech Republic
+South Korea	KR			Korea
+Myanmar	MM			Burma
+U.S. Virgin Islands	VI			USVI;US Virgin Islands
+British Virgin Islands	VG			BVI
+Turks and Caicos Islands	TC			Turks & Caicos;Turks and Caicos;Providenciales;Provo
+Saint Barthélemy	BL			St Barts;St Barths;Saint Barts
+Sint Maarten	SX			St Maarten;Saint Maarten
+Curaçao	CW			Curacao
+New York City	US	New York		NYC;New York;The Big Apple;Manhattan
+Los Angeles	US	California	city	LA;L.A.
+San Francisco	US	California		SF;San Fran
+Washington	US	District of Columbia	city	Washington DC;Washington D.C.;DC
+Las Vegas	US	Nevada	city	Vegas
+New Orleans	US	Louisiana		NOLA;The Big Easy
+Philadelphia	US	Pennsylvania	city	Philly
+Kansas City	US	Missouri	city	KC
+Honolulu	US	Hawaii	city	Waikiki
+Orlando	US	Florida	city	Orlando Disney
+St. Petersburg	US	Florida	city	St. Pete
+Anaheim	US	California	city	Disneyland Anaheim
+Cabo San Lucas	MX	Baja California Sur		Cabo;Los Cabos
+Puerto Vallarta	MX	Jalisco		Vallarta;PV
+Mexico City	MX	Mexico City	city	CDMX;Ciudad de México;Ciudad de Mexico
+Cancún	MX	Quintana Roo	city	Cancun Mexico
+Playa del Carmen	MX	Quintana Roo		Playa
+Punta Cana	DO			Bavaro;Bávaro
+Florence	IT	Tuscany	city	Firenze
+Rome	IT	Lazio	city	Roma
+Venice	IT	Veneto	city	Venezia
+Naples	IT	Campania	city	Napoli
+Milan	IT	Lombardy	city	Milano
+Turin	IT	Piedmont	city	Torino
+Genoa	IT	Liguria	city	Genova
+Apulia	IT		region	Puglia
+Sicily	IT		region	Sicilia
+Tuscany	IT		region	Toscana
+Sardinia	IT		region	Sardegna
+Capri	IT	Campania		Isle of Capri;Isola di Capri
+Lisbon	PT	Lisbon	city	Lisboa
+Sevilla	ES	Andalusia	city	Seville
+Prague	CZ		city	Praha
+Vienna	AT	Vienna	city	Wien
+Munich	DE	Bavaria	city	München;Muenchen
+Köln	DE	North Rhine-Westphalia	city	Cologne
+Bavaria	DE		region	Bayern
+Brussels	BE		city	Bruxelles;Brussel
+Copenhagen	DK		city	København
+Athens	GR	Attica	city	Athina
+Mýkonos	GR	South Aegean		Mykonos Town;Chora Mykonos
+Corfu	GR	Ionian Islands	city	Kerkyra;Corfu Town
+Istanbul	TR	Istanbul	city	Constantinople
+Çeşme	TR	İzmir Province	city	Cesme
+Mumbai	IN		city	Bombay
+Beijing	CN		city	Peking
+Ho Chi Minh City	VN		city	Saigon
+Rio de Janeiro	BR		city	Rio
+Marrakesh	MA		city	Marrakech
+Montréal	CA	Quebec	city	Montreal
+Québec	CA	Quebec	city	Quebec City
+Brugge	BE	Flanders	city	Bruges
+Gent	BE	Flanders	city	Ghent
+Siracusa	IT	Sicily	city	Syracuse
+Donostia / San Sebastián	ES	Basque Country	city	San Sebastian;Donostia

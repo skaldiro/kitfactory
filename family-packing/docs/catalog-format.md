@@ -69,7 +69,7 @@ A condition is one JSON object of one of these kinds. Facts and their values are
 
 On a Shared line, a person fact (`travels_with`, `sleeping`, `getting_around`, `pull_ups`) holds when it holds for anyone on the trip: a stroller on Shared comes when any child travels with one. The list generator (`buildRuleList` in `src/features/list/generate.ts`) does this.
 
-A stop whose place is not resolved yet (before J1, W6-02) counts as home for `abroad` and `foreign_plugs`.
+A stop's country comes from the place the parent picked in S02 (W6-08), else from J1's reading of the typed text. A stop with neither is unresolved and counts as home for `abroad` and `foreign_plugs`, so a trip abroad could miss passports and adapters: S04 says so and links back to S02 to set the country. A country or big region is enough for both conditions; it has no coordinates, so weather does not treat it as exact. US territories (Puerto Rico, the US Virgin Islands, Guam, the Northern Mariana Islands) count as home for `abroad`; American Samoa does not (`needsPassport` in `src/features/model/plugs.ts`).
 
 A fact nobody has set is never true: `{ "fact": "ski_gear", "in": ["renting"] }` is false until it is known. Conditions nest at most 6 deep.
 

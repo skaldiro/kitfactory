@@ -1,0 +1,579 @@
+id	name	kind	country	region	lat	lon	other_names	fame	checked_against
+acadia-national-park	Acadia National Park	park	US	Maine	44.35	-68.24	Acadia	2	geonames:4956449
+arches-national-park	Arches National Park	park	US	Utah	38.72	-109.59	Arches	2	geonames:5534542
+badlands-national-park	Badlands National Park	park	US	South Dakota	43.83	-102.39	Badlands	2	geonames:5762546
+big-bend-national-park	Big Bend National Park	park	US	Texas	29.30	-103.23	Big Bend	2	geonames:5516970
+biscayne-national-park	Biscayne National Park	park	US	Florida	25.49	-80.21	Biscayne	1	geonames:4147987
+black-canyon-of-the-gunnison-national-park	Black Canyon of the Gunnison National Park	park	US	Colorado	38.58	-107.72	Black Canyon	1	geonames:5414031
+bryce-canyon-national-park	Bryce Canyon National Park	park	US	Utah	37.58	-112.18	Bryce Canyon;Bryce	2	geonames:5535943
+canyonlands-national-park	Canyonlands National Park	park	US	Utah	38.33	-109.88	Canyonlands	1	geonames:5536441
+capitol-reef-national-park	Capitol Reef National Park	park	US	Utah	38.37	-111.26	Capitol Reef	1	geonames:5536448
+carlsbad-caverns-national-park	Carlsbad Caverns National Park	park	US	New Mexico	32.18	-104.44	Carlsbad Caverns	1	geonames:5460461
+channel-islands-national-park	Channel Islands National Park	park	US	California	34.00	-119.86	Channel Islands	1	geonames:5335849
+congaree-national-park	Congaree National Park	park	US	South Carolina	33.79	-80.75	Congaree	1	geonames:4575434
+crater-lake-national-park	Crater Lake National Park	park	US	Oregon	42.94	-122.13	Crater Lake	2	geonames:5721425
+cuyahoga-valley-national-park	Cuyahoga Valley National Park	park	US	Ohio	41.26	-81.57	Cuyahoga Valley	1	geonames:5151630
+death-valley-national-park	Death Valley National Park	park	US	California	36.49	-117.09	Death Valley	2	geonames:5342048
+denali-national-park	Denali National Park	park	US	Alaska	63.34	-150.73	Denali	2	geonames:9688796
+dry-tortugas-national-park	Dry Tortugas National Park	park	US	Florida	24.65	-82.87	Dry Tortugas	1	geonames:4153678
+everglades-national-park	Everglades National Park	park	US	Florida	25.37	-80.88	Everglades	2	geonames:4154663
+gates-of-the-arctic-national-park	Gates of the Arctic National Park	park	US	Alaska	67.80	-153.31	Gates of the Arctic	1	geonames:5862724
+gateway-arch-national-park	Gateway Arch National Park	park	US	Missouri	38.62	-90.18	Gateway Arch	1	geonames:7576264
+glacier-national-park	Glacier National Park	park	US	Montana	48.68	-113.80	Glacier	3	geonames:5654292
+glacier-bay-national-park	Glacier Bay National Park	park	US	Alaska	58.50	-137.00	Glacier Bay	2	geonames:5846642
+grand-canyon-national-park	Grand Canyon National Park	park	US	Arizona	36.11	-112.11	Grand Canyon	3	geonames:5296401
+grand-teton-national-park	Grand Teton National Park	park	US	Wyoming	43.79	-110.68	Grand Teton;Tetons	3	geonames:5826327
+great-basin-national-park	Great Basin National Park	park	US	Nevada	38.95	-114.26	Great Basin	1	geonames:5505038
+great-sand-dunes-national-park	Great Sand Dunes National Park	park	US	Colorado	37.78	-105.63	Great Sand Dunes	1	geonames:5423782
+great-smoky-mountains-national-park	Great Smoky Mountains National Park	park	US	Tennessee	35.60	-83.51	Great Smoky Mountains;Smoky Mountains;Smokies	3	geonames:4626068
+guadalupe-mountains-national-park	Guadalupe Mountains National Park	park	US	Texas	31.92	-104.89	Guadalupe Mountains	1	geonames:5522544
+haleakala-national-park	Haleakala National Park	park	US	Hawaii	20.72	-156.16	Haleakala	2	geonames:5855369
+hawaii-volcanoes-national-park	Hawaii Volcanoes National Park	park	US	Hawaii	19.42	-155.29	Volcanoes National Park;Kilauea	2	geonames:5855796
+hot-springs-national-park	Hot Springs National Park	park	US	Arkansas	34.51	-93.05	Hot Springs National Park	1	geonames:4115424
+indiana-dunes-national-park	Indiana Dunes National Park	park	US	Indiana	41.65	-87.11	Indiana Dunes	1	https://en.wikipedia.org/wiki/Indiana_Dunes_National_Park
+isle-royale-national-park	Isle Royale National Park	park	US	Michigan	48.01	-88.83	Isle Royale	1	geonames:4997339
+joshua-tree-national-park	Joshua Tree National Park	park	US	California	33.87	-115.90	Joshua Tree	3	geonames:5361305
+katmai-national-park	Katmai National Park	park	US	Alaska	58.56	-154.98	Katmai	1	geonames:5865940
+kenai-fjords-national-park	Kenai Fjords National Park	park	US	Alaska	59.82	-150.11	Kenai Fjords	2	geonames:5866065
+kings-canyon-national-park	Kings Canyon National Park	park	US	California	36.89	-118.56	Kings Canyon	1	geonames:5363375
+lassen-volcanic-national-park	Lassen Volcanic National Park	park	US	California	40.49	-121.41	Lassen;Lassen Volcanic	1	geonames:5566560
+mammoth-cave-national-park	Mammoth Cave National Park	park	US	Kentucky	37.20	-86.13	Mammoth Cave	2	geonames:4299731
+mesa-verde-national-park	Mesa Verde National Park	park	US	Colorado	37.24	-108.46	Mesa Verde	2	geonames:5430864
+mount-rainier-national-park	Mount Rainier National Park	park	US	Washington	46.85	-121.76	Mount Rainier;Mt Rainier	2	geonames:5807840
+new-river-gorge-national-park	New River Gorge National Park	park	US	West Virginia	37.96	-81.08	New River Gorge	1	https://en.wikipedia.org/wiki/New_River_Gorge_National_Park_and_Preserve
+north-cascades-national-park	North Cascades National Park	park	US	Washington	48.83	-121.35	North Cascades	1	geonames:5804931
+olympic-national-park	Olympic National Park	park	US	Washington	47.80	-123.67	Olympic	2	geonames:5805712
+petrified-forest-national-park	Petrified Forest National Park	park	US	Arizona	34.98	-109.79	Petrified Forest	1	geonames:5308614
+pinnacles-national-park	Pinnacles National Park	park	US	California	36.49	-121.18	Pinnacles	1	geonames:5383168
+redwood-national-park	Redwood National Park	park	US	California	41.37	-124.03	Redwoods;Redwood National and State Parks	2	geonames:5570186
+rocky-mountain-national-park	Rocky Mountain National Park	park	US	Colorado	40.34	-105.68	Rocky Mountain;RMNP	3	geonames:5581493
+saguaro-national-park	Saguaro National Park	park	US	Arizona	32.18	-110.61	Saguaro	1	geonames:5312529
+sequoia-national-park	Sequoia National Park	park	US	California	36.51	-118.58	Sequoia	2	geonames:5394465
+shenandoah-national-park	Shenandoah National Park	park	US	Virginia	38.49	-78.47	Shenandoah	2	geonames:4785275
+theodore-roosevelt-national-park	Theodore Roosevelt National Park	park	US	North Dakota	46.95	-103.46	Theodore Roosevelt	1	geonames:5692544
+voyageurs-national-park	Voyageurs National Park	park	US	Minnesota	48.48	-92.84	Voyageurs	1	geonames:5051518
+white-sands-national-park	White Sands National Park	park	US	New Mexico	32.89	-106.22	White Sands	2	geonames:5497915
+wind-cave-national-park	Wind Cave National Park	park	US	South Dakota	43.58	-103.44	Wind Cave	1	geonames:5770485
+wrangell-saint-elias-national-park	Wrangell-St. Elias National Park	park	US	Alaska	61.07	-142.43	Wrangell St Elias	1	geonames:5878411
+yellowstone-national-park	Yellowstone National Park	park	US	Wyoming	44.43	-110.59	Yellowstone	3	geonames:5843642
+yosemite-national-park	Yosemite National Park	park	US	California	37.85	-119.56	Yosemite	3	geonames:5410952
+zion-national-park	Zion National Park	park	US	Utah	37.30	-113.03	Zion	3	geonames:5550114
+mount-rushmore	Mount Rushmore	park	US	South Dakota	43.88	-103.46	Mount Rushmore National Memorial;Rushmore	2	geonames:5768645
+niagara-falls-state-park	Niagara Falls State Park	park	US	New York	43.08	-79.07		2	geonames:5128722
+monument-valley	Monument Valley	park	US	Utah	36.95	-109.92		2	geonames:5305398
+antelope-canyon	Antelope Canyon	park	US	Arizona	36.92	-111.43		2	geonames:10346459
+lake-powell	Lake Powell	lake	US	Arizona	37.32	-110.81	Glen Canyon	2	geonames:5301420
+horseshoe-bend	Horseshoe Bend	park	US	Arizona	36.88	-111.52		1	geonames:7671007
+cape-hatteras-national-seashore	Cape Hatteras National Seashore	coast	US	North Carolina	35.24	-75.53	Cape Hatteras;Hatteras	2	geonames:4459165
+assateague-island	Assateague Island	island	US	Maryland	38.09	-75.20	Chincoteague;Assateague	2	geonames:4347569
+gulf-islands-national-seashore	Gulf Islands National Seashore	coast	US	Florida	30.37	-86.91		1	geonames:4428657
+padre-island	Padre Island	island	US	Texas	26.84	-97.37	South Padre;South Padre Island;Padre Island National Seashore	2	geonames:4717159
+point-reyes-national-seashore	Point Reyes National Seashore	coast	US	California	38.06	-122.88	Point Reyes	1	geonames:5384015
+muir-woods	Muir Woods	park	US	California	37.90	-122.58	Muir Woods National Monument	1	geonames:5375710
+big-sur	Big Sur	coast	US	California	36.27	-121.81		3	geonames:5328563
+lake-mead	Lake Mead	lake	US	Nevada	36.17	-114.43	Lake Mead National Recreation Area	1	geonames:5301440
+hoover-dam	Hoover Dam	area	US	Nevada	36.02	-114.74		1	geonames:5298509
+valley-of-fire-state-park	Valley of Fire State Park	park	US	Nevada	36.46	-114.53	Valley of Fire	1	geonames:5514329
+red-rock-canyon	Red Rock Canyon	park	US	Nevada	36.16	-115.51	Red Rock Canyon National Conservation Area	1	geonames:5510992
+custer-state-park	Custer State Park	park	US	South Dakota	43.70	-103.44		1	geonames:5763924
+black-hills	Black Hills	area	US	South Dakota	44.42	-103.71		2	geonames:5762870
+adirondacks	Adirondacks	park	US	New York	44.00	-74.50	Adirondack Mountains;Adirondack Park	2	geonames:5106772
+catskills	Catskills	area	US	New York	42.25	-74.25	Catskill Mountains	2	geonames:5111844
+hudson-valley	Hudson Valley	area	US	New York	42.09	-73.86		2	geonames:12217838
+finger-lakes	Finger Lakes	lake	US	New York	42.83	-77.00		2	geonames:5117118
+thousand-islands	Thousand Islands	island	US	New York	44.33	-76.00	1000 Islands	1	geonames:5140907
+letchworth-state-park	Letchworth State Park	park	US	New York	42.69	-77.96		1	geonames:5124266
+poconos	Poconos	area	US	Pennsylvania	41.11	-75.39	Pocono Mountains;Pocono	3	geonames:5206726
+amish-country	Amish Country	area	US	Pennsylvania	40.04	-76.25	Amish Country;Dutch Country	1	https://en.wikipedia.org/wiki/Lancaster_County%2C_Pennsylvania
+white-mountains	White Mountains	area	US	New Hampshire	44.27	-71.30	White Mountain National Forest	2	geonames:5094627
+lakes-region	Lakes Region	lake	US	New Hampshire	43.61	-71.34	Lake Winnipesaukee;Winnipesaukee	2	geonames:5094864
+green-mountains	Green Mountains	area	US	Vermont	44.15	-72.85		1	geonames:5236621
+berkshires	Berkshires	area	US	Massachusetts	42.17	-73.15	The Berkshires	2	geonames:4930410
+blue-ridge-parkway	Blue Ridge Parkway	area	US	Virginia	36.44	-81.07	Blue Ridge Mountains;Blue Ridge	2	geonames:4456436
+shenandoah-valley	Shenandoah Valley	area	US	Virginia	38.48	-78.85		1	geonames:4785286
+smith-mountain-lake	Smith Mountain Lake	lake	US	Virginia	37.06	-79.77		1	geonames:4786236
+chimney-rock-state-park	Chimney Rock State Park	park	US	North Carolina	35.44	-82.25	Chimney Rock	1	geonames:4460630
+dollywood	Dollywood	theme_park	US	Tennessee	35.79	-83.54		2	geonames:6948725
+lake-of-the-ozarks	Lake of the Ozarks	lake	US	Missouri	38.20	-92.63	Ozarks	2	geonames:4394418
+table-rock-lake	Table Rock Lake	lake	US	Missouri	36.60	-93.31	Branson Lakes	1	geonames:4411096
+ozark-mountains	Ozark Mountains	area	US	Arkansas	35.85	-93.48	Ozarks	1	geonames:11102653
+mackinac-island	Mackinac Island	island	US	Michigan	45.86	-84.63	Mackinac	2	geonames:5000469
+sleeping-bear-dunes	Sleeping Bear Dunes	park	US	Michigan	44.88	-86.06	Sleeping Bear Dunes National Lakeshore	1	geonames:5010135
+pictured-rocks	Pictured Rocks	park	US	Michigan	46.53	-86.49	Pictured Rocks National Lakeshore	1	geonames:5005600
+upper-peninsula	Upper Peninsula	area	US	Michigan	46.25	-87.00	UP;Yooper	1	https://en.wikipedia.org/wiki/Upper_Peninsula_of_Michigan
+boundary-waters	Boundary Waters	lake	US	Minnesota	48.03	-91.39	Boundary Waters Canoe Area	1	geonames:5019025
+north-shore	North Shore	coast	US	Minnesota	47.65	-90.67	Minnesota North Shore	1	https://en.wikipedia.org/wiki/North_Shore_(Lake_Superior)
+lake-tahoe	Lake Tahoe	lake	US	California	39.10	-120.03	Tahoe;North Lake Tahoe	3	geonames:5364686
+napa-valley	Napa Valley	wine	US	California	38.51	-122.33	Napa	3	geonames:5376101
+sonoma-valley	Sonoma Valley	wine	US	California	38.21	-122.42	Sonoma;Sonoma County Wine Country	2	geonames:5397123
+paso-robles-wine-country	Paso Robles Wine Country	wine	US	California	35.63	-120.69	Paso Robles	1	geonames:5381438
+temecula-valley	Temecula Valley	wine	US	California	33.47	-117.14	Temecula Wine Country	1	geonames:5401405
+willamette-valley	Willamette Valley	wine	US	Oregon	45.50	-122.50		1	geonames:5760921
+walla-walla-valley	Walla Walla Valley	wine	US	Washington	46.04	-118.77		1	geonames:5814927
+catalina-island	Catalina Island	island	US	California	33.38	-118.42	Santa Catalina Island;Catalina	2	geonames:5393012
+monterey-peninsula	Monterey Peninsula	coast	US	California	36.80	-121.90	Monterey Bay	2	geonames:5374363
+lake-shasta	Lake Shasta	lake	US	California	40.68	-122.37	Shasta Lake	1	geonames:5571109
+sierra-nevada	Sierra Nevada	area	US	California	36.58	-118.29		1	geonames:5395648
+columbia-river-gorge	Columbia River Gorge	area	US	Oregon	45.70	-121.79	Columbia Gorge	1	geonames:12217083
+oregon-coast	Oregon Coast	coast	US	Oregon	44.08	-124.14	Cannon Beach Coast	2	geonames:9881904
+mount-hood	Mount Hood	ski	US	Oregon	45.37	-121.70	Mt Hood;Timberline	2	geonames:5731780
+san-juan-islands	San Juan Islands	island	US	Washington	48.58	-122.97	San Juans	2	geonames:5809429
+puget-sound	Puget Sound	coast	US	Washington	47.83	-122.43		1	geonames:5807517
+lake-chelan	Lake Chelan	lake	US	Washington	48.04	-120.36		1	geonames:5800174
+flathead-lake	Flathead Lake	lake	US	Montana	47.89	-114.13		1	geonames:5652372
+coeur-dalene-lake	Coeur d'Alene Lake	lake	US	Idaho	47.55	-116.80	Lake Coeur d'Alene	1	geonames:5589178
+sawtooth-mountains	Sawtooth Mountains	area	US	Idaho	43.95	-114.99	Sawtooths	1	geonames:5606543
+jackson-hole	Jackson Hole	ski	US	Wyoming	43.48	-110.76	Jackson Hole Mountain Resort	3	geonames:5828648
+grand-lake	Grand Lake	lake	US	Colorado	40.24	-105.81		1	geonames:5577532
+garden-of-the-gods	Garden of the Gods	park	US	Colorado	38.87	-104.89		1	geonames:5422731
+pikes-peak	Pikes Peak	area	US	Colorado	38.84	-105.04		1	geonames:5434527
+bear-lake	Bear Lake	lake	US	Utah	41.94	-111.34		1	geonames:5771174
+lake-havasu	Lake Havasu	lake	US	Arizona	34.43	-114.31		1	geonames:5364573
+four-corners	Four Corners	area	US	Arizona	37.00	-109.05	Four Corners Monument	1	geonames:5295205
+santa-fe-ski-area	Santa Fe Ski Area	ski	US	New Mexico	35.65	-105.95	Ski Santa Fe	1	geonames:6948936
+hill-country	Hill Country	area	US	Texas	30.17	-99.07	Texas Hill Country	2	https://en.wikipedia.org/wiki/Texas_Hill_Country
+lake-travis	Lake Travis	lake	US	Texas	30.44	-98.06		1	geonames:4704872
+grand-strand	Grand Strand	coast	US	South Carolina	33.68	-78.88	Myrtle Beach area	2	https://en.wikipedia.org/wiki/Grand_Strand
+outer-banks	Outer Banks	coast	US	North Carolina	35.57	-75.47	OBX	3	geonames:4483663
+topsail-island	Topsail Island	island	US	North Carolina	34.47	-77.47		1	geonames:4495290
+jekyll-island	Jekyll Island	island	US	Georgia	31.07	-81.41		1	geonames:10172821
+amelia-island	Amelia Island	island	US	Florida	30.61	-81.46		2	geonames:4145972
+florida-keys	Florida Keys	island	US	Florida	24.67	-81.58	The Keys;Keys	3	geonames:4155701
+sanibel-island	Sanibel Island	island	US	Florida	26.44	-82.11	Sanibel;Captiva	2	geonames:4172058
+anna-maria-island	Anna Maria Island	island	US	Florida	27.51	-82.72		2	geonames:4146085
+clearwater-beach	Clearwater Beach	coast	US	Florida	27.99	-82.83		2	geonames:4151321
+30a	30A	coast	US	Florida	30.32	-86.14	30A;Seaside;Rosemary Beach	2	geonames:4172366
+pensacola-beach	Pensacola Beach	coast	US	Florida	30.33	-87.14		1	geonames:4168176
+kennedy-space-center	Kennedy Space Center	theme_park	US	Florida	28.57	-80.65	KSC;Cape Canaveral Space Center	2	geonames:11821195
+south-beach	South Beach	coast	US	Florida	25.77	-80.13	SoBe;Miami Beach	2	geonames:6946365
+cape-cod	Cape Cod	coast	US	Massachusetts	41.69	-70.24	The Cape	3	geonames:4933508
+marthas-vineyard	Martha's Vineyard	island	US	Massachusetts	41.42	-70.62	Marthas Vineyard;The Vineyard	3	geonames:4943231
+block-island	Block Island	island	US	Rhode Island	41.19	-71.57		1	geonames:5220971
+the-hamptons	The Hamptons	coast	US	New York	40.95	-72.35	Hamptons	2	geonames:13060405
+fire-island	Fire Island	island	US	New York	40.67	-73.05		1	geonames:5117146
+long-beach-island	Long Beach Island	island	US	New Jersey	39.66	-74.17	LBI	2	geonames:6327278
+jersey-shore	Jersey Shore	coast	US	New Jersey	40.04	-74.05		2	https://en.wikipedia.org/wiki/Jersey_Shore
+moosehead-lake	Moosehead Lake	lake	US	Maine	45.54	-69.67		1	geonames:4972557
+lake-george	Lake George	lake	US	New York	43.60	-73.58		2	geonames:5118424
+lake-champlain	Lake Champlain	lake	US	Vermont	44.57	-73.31		1	geonames:5112222
+lake-okoboji	Lake Okoboji	lake	US	Iowa	43.39	-95.15	Okoboji	1	geonames:4869801
+hocking-hills	Hocking Hills	park	US	Ohio	39.43	-82.54	Hocking Hills State Park	1	geonames:4514367
+put-in-bay	Put-in-Bay	island	US	Ohio	41.70	-82.91	Lake Erie Islands;South Bass Island	1	geonames:5167572
+cedar-point	Cedar Point	theme_park	US	Ohio	41.48	-82.68		2	geonames:5149470
+kings-island	Kings Island	theme_park	US	Ohio	39.34	-84.27		1	geonames:7669033
+hersheypark	Hersheypark	theme_park	US	Pennsylvania	40.29	-76.66	Hershey Park;Hershey	2	geonames:5193356
+six-flags-magic-mountain	Six Flags Magic Mountain	theme_park	US	California	34.42	-118.60	Magic Mountain	1	geonames:5396163
+six-flags-great-adventure	Six Flags Great Adventure	theme_park	US	New Jersey	40.14	-74.44	Great Adventure	1	https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure
+six-flags-over-texas	Six Flags Over Texas	theme_park	US	Texas	32.75	-97.07		1	geonames:4728868
+knotts-berry-farm	Knott's Berry Farm	theme_park	US	California	33.85	-118.00	Knotts	1	geonames:6943179
+legoland-california	Legoland California	theme_park	US	California	33.13	-117.31	Legoland	2	geonames:6696627
+legoland-florida	Legoland Florida	theme_park	US	Florida	27.99	-81.69		1	https://en.wikipedia.org/wiki/Legoland_Florida
+seaworld-orlando	SeaWorld Orlando	theme_park	US	Florida	28.41	-81.46	SeaWorld	2	geonames:9669835
+seaworld-san-diego	SeaWorld San Diego	theme_park	US	California	32.77	-117.23		1	geonames:6929940
+busch-gardens-tampa-bay	Busch Gardens Tampa Bay	theme_park	US	Florida	28.03	-82.42	Busch Gardens	1	geonames:4149423
+busch-gardens-williamsburg	Busch Gardens Williamsburg	theme_park	US	Virginia	37.23	-76.64		1	https://en.wikipedia.org/wiki/Busch_Gardens_Williamsburg
+colonial-williamsburg	Colonial Williamsburg	area	US	Virginia	37.26	-76.70	Williamsburg	2	geonames:7304104
+silver-dollar-city	Silver Dollar City	theme_park	US	Missouri	36.67	-93.34		1	geonames:4408713
+walt-disney-world	Walt Disney World	theme_park	US	Florida	28.41	-81.58	Disney World;WDW;Disney Orlando;Magic Kingdom;Epcot;Animal Kingdom;Hollywood Studios	3	geonames:4177401
+disneyland	Disneyland	theme_park	US	California	33.81	-117.92	Disneyland Resort;Disney California Adventure;Disneyland Anaheim	3	geonames:5343229
+universal-orlando	Universal Orlando	theme_park	US	Florida	28.47	-81.47	Universal Studios Florida;Islands of Adventure;Epic Universe	3	geonames:11821199
+universal-studios-hollywood	Universal Studios Hollywood	theme_park	US	California	34.14	-118.35	Universal Hollywood	2	geonames:6620686
+las-vegas-strip	Las Vegas Strip	area	US	Nevada	36.11	-115.17	The Strip;Vegas Strip	2	geonames:6691856
+aspen-snowmass	Aspen Snowmass	ski	US	Colorado	39.33	-106.99	Snowmass	3	geonames:5439276
+keystone-resort	Keystone Resort	ski	US	Colorado	39.60	-105.99	Keystone	2	geonames:5427299
+copper-mountain	Copper Mountain	ski	US	Colorado	39.47	-106.16		1	geonames:5417976
+winter-park-resort	Winter Park Resort	ski	US	Colorado	39.88	-105.77	Winter Park	2	geonames:6297922
+beaver-creek	Beaver Creek	ski	US	Colorado	39.61	-106.52		2	geonames:6640293
+arapahoe-basin	Arapahoe Basin	ski	US	Colorado	39.63	-105.86	A-Basin	1	geonames:6947774
+purgatory-resort	Purgatory Resort	ski	US	Colorado	37.63	-107.81	Purgatory	1	geonames:11778396
+park-city-mountain	Park City Mountain	ski	US	Utah	40.66	-111.55	Canyons Village	2	geonames:12547784
+deer-valley	Deer Valley	ski	US	Utah	40.65	-111.48		2	geonames:5773781
+alta	Alta	ski	US	Utah	40.59	-111.64		1	geonames:5770692
+snowbird	Snowbird	ski	US	Utah	40.58	-111.66		2	geonames:8604823
+brighton-resort	Brighton Resort	ski	US	Utah	40.60	-111.58	Brighton	1	geonames:5771973
+big-sky-resort	Big Sky Resort	ski	US	Montana	45.28	-111.37	Big Sky	2	geonames:5640193
+whitefish-mountain-resort	Whitefish Mountain Resort	ski	US	Montana	48.48	-114.35	Whitefish	1	geonames:5640037
+palisades-tahoe	Palisades Tahoe	ski	US	California	39.21	-120.20	Squaw Valley;Palisades	2	geonames:5398442
+heavenly	Heavenly	ski	US	California	38.94	-119.91	Heavenly Mountain Resort	2	geonames:5356111
+northstar-california	Northstar California	ski	US	California	39.26	-120.13	Northstar	2	https://en.wikipedia.org/wiki/Northstar_California
+kirkwood	Kirkwood	ski	US	California	38.70	-120.07		1	geonames:5363507
+taos-ski-valley	Taos Ski Valley	ski	US	New Mexico	36.60	-105.45	Taos	1	geonames:5493801
+killington	Killington	ski	US	Vermont	43.68	-72.78		2	geonames:5237686
+okemo	Okemo	ski	US	Vermont	43.40	-72.72		1	https://en.wikipedia.org/wiki/Okemo_Mountain
+mount-snow	Mount Snow	ski	US	Vermont	42.96	-72.92		1	geonames:5241199
+jay-peak	Jay Peak	ski	US	Vermont	44.92	-72.53		1	geonames:5237450
+sugarbush	Sugarbush	ski	US	Vermont	44.14	-72.91		1	geonames:5241707
+smugglers-notch	Smugglers' Notch	ski	US	Vermont	44.56	-72.80	Smuggs	1	geonames:5241187
+loon-mountain	Loon Mountain	ski	US	New Hampshire	44.03	-71.63		1	geonames:5088988
+bretton-woods	Bretton Woods	ski	US	New Hampshire	44.26	-71.44		1	geonames:5083784
+sunday-river	Sunday River	ski	US	Maine	44.46	-70.80		1	geonames:4980193
+sugarloaf	Sugarloaf	ski	US	Maine	45.03	-70.31		1	https://en.wikipedia.org/wiki/Sugarloaf_(ski_resort)
+whiteface	Whiteface	ski	US	New York	44.31	-74.00		1	geonames:5144368
+hunter-mountain	Hunter Mountain	ski	US	New York	42.18	-74.23		1	geonames:5121621
+camelback-mountain	Camelback Mountain	ski	US	Pennsylvania	41.04	-75.35	Camelback	1	geonames:5182849
+snowshoe	Snowshoe	ski	US	West Virginia	38.41	-80.01		1	geonames:8555978
+boyne-mountain	Boyne Mountain	ski	US	Michigan	45.16	-84.94		1	geonames:4986763
+crystal-mountain	Crystal Mountain	ski	US	Washington	46.93	-121.50		1	geonames:5791544
+mount-bachelor	Mount Bachelor	ski	US	Oregon	43.98	-121.69	Mt Bachelor	1	geonames:5712036
+alyeska	Alyeska	ski	US	Alaska	60.96	-149.11	Girdwood	1	geonames:5879267
+maui	Maui	island	US	Hawaii	20.77	-156.27		3	geonames:5850862
+oahu	Oahu	island	US	Hawaii	21.43	-157.97	O'ahu	3	geonames:5851609
+kauai	Kauai	island	US	Hawaii	22.05	-159.53	Kaua'i	3	geonames:5848511
+big-island	Big Island	island	US	Hawaii	19.55	-155.66	Hawaii Island;Island of Hawaii	3	geonames:5855799
+lanai	Lanai	island	US	Hawaii	20.84	-156.92	Lana'i	1	geonames:5850056
+molokai	Molokai	island	US	Hawaii	21.14	-157.01	Moloka'i	1	geonames:5851218
+north-shore-oahu	North Shore Oahu	coast	US	Hawaii	21.59	-158.11	Haleiwa	2	geonames:9169631
+kaanapali	Kaanapali	coast	US	Hawaii	20.93	-156.69	Ka'anapali	2	geonames:5856844
+kona-coast	Kona Coast	coast	US	Hawaii	19.64	-156.00	Kona;Kailua-Kona	2	geonames:5847504
+poipu	Poipu	coast	US	Hawaii	21.87	-159.45	Po'ipu	2	geonames:5852508
+road-to-hana	Road to Hana	area	US	Hawaii	20.85	-156.17	Hana	2	geonames:11669873
+inside-passage	Inside Passage	coast	US	Alaska	57.21	-133.80	Alaska cruise	2	geonames:10654727
+kenai-peninsula	Kenai Peninsula	area	US	Alaska	60.42	-151.25	Kenai	1	geonames:5866071
+starved-rock-state-park	Starved Rock State Park	park	US	Illinois	41.31	-88.97	Starved Rock	1	geonames:4912420
+watkins-glen-state-park	Watkins Glen State Park	park	US	New York	42.37	-76.90		1	geonames:5143412
+brown-county-state-park	Brown County State Park	park	US	Indiana	39.11	-86.26		1	geonames:4255027
+tahquamenon-falls-state-park	Tahquamenon Falls State Park	park	US	Michigan	46.60	-85.19	Tahquamenon Falls	1	geonames:5011805
+devils-lake-state-park	Devil's Lake State Park	park	US	Wisconsin	43.42	-89.70		1	geonames:5250537
+apostle-islands	Apostle Islands	island	US	Wisconsin	46.94	-90.65		1	geonames:5244036
+cumberland-island	Cumberland Island	island	US	Georgia	30.85	-81.45		1	geonames:4190366
+ocracoke-island	Ocracoke Island	island	US	North Carolina	35.13	-75.91	Ocracoke	1	geonames:4483144
+lake-winnipesaukee	Lake Winnipesaukee	lake	US	New Hampshire	43.61	-71.34	Winnipesaukee	2	geonames:5094864
+lake-lanier	Lake Lanier	lake	US	Georgia	34.16	-84.07		1	geonames:4204680
+lake-norman	Lake Norman	lake	US	North Carolina	35.54	-80.94		1	geonames:4474838
+lake-cumberland	Lake Cumberland	lake	US	Kentucky	36.96	-84.77		1	geonames:4297286
+dale-hollow-lake	Dale Hollow Lake	lake	US	Tennessee	36.54	-85.45		1	geonames:4617025
+mammoth-mountain	Mammoth Mountain	ski	US	California	37.63	-119.03	Mammoth	2	geonames:5370017
+dead-horse-point-state-park	Dead Horse Point State Park	park	US	Utah	38.51	-109.73	Dead Horse Point	1	geonames:5537904
+buffalo-national-river	Buffalo National River	park	US	Arkansas	35.97	-92.92	Buffalo River	1	geonames:4103630
+captiva-island	Captiva Island	island	US	Florida	26.53	-82.19	Captiva	1	geonames:4150012
+blue-spring-state-park	Blue Spring State Park	park	US	Florida	28.95	-81.34		1	geonames:4148319
+aulani	Aulani	resort	US	Hawaii	21.34	-158.12	Disney Aulani	1	https://en.wikipedia.org/wiki/Aulani
+six-flags-fiesta-texas	Six Flags Fiesta Texas	theme_park	US	Texas	29.60	-98.61	Fiesta Texas	1	geonames:8098903
+seaworld-san-antonio	SeaWorld San Antonio	theme_park	US	Texas	29.46	-98.70		1	geonames:7729819
+schlitterbahn-new-braunfels	Schlitterbahn New Braunfels	theme_park	US	Texas	29.71	-98.13	Schlitterbahn	1	geonames:6948937
+kings-dominion	Kings Dominion	theme_park	US	Virginia	37.84	-77.44		1	https://en.wikipedia.org/wiki/Kings_Dominion
+carowinds	Carowinds	theme_park	US	North Carolina	35.10	-80.94		1	geonames:4829051
+holiday-world	Holiday World	theme_park	US	Indiana	38.12	-86.92		1	https://en.wikipedia.org/wiki/Holiday_World_%26_Splashin'_Safari
+kennywood	Kennywood	theme_park	US	Pennsylvania	40.39	-79.86		1	https://en.wikipedia.org/wiki/Kennywood
+six-flags-great-america	Six Flags Great America	theme_park	US	Illinois	42.37	-87.93		1	geonames:4911576
+legoland-new-york	Legoland New York	theme_park	US	New York	41.38	-74.31		1	https://en.wikipedia.org/wiki/Legoland_New_York
+sesame-place	Sesame Place	theme_park	US	Pennsylvania	40.19	-74.87		1	https://en.wikipedia.org/wiki/Sesame_Place_Philadelphia
+californias-great-america	California's Great America	theme_park	US	California	37.40	-121.97		1	geonames:6620689
+lagoon-amusement-park	Lagoon Amusement Park	theme_park	US	Utah	40.99	-111.89	Lagoon	1	geonames:5776925
+silverwood-theme-park	Silverwood Theme Park	theme_park	US	Idaho	47.91	-116.70	Silverwood	1	https://en.wikipedia.org/wiki/Silverwood_Theme_Park
+solitude-mountain-resort	Solitude Mountain Resort	ski	US	Utah	40.62	-111.59	Solitude	1	geonames:11778399
+snowbasin	Snowbasin	ski	US	Utah	41.21	-111.85		1	geonames:5781585
+stratton-mountain	Stratton Mountain	ski	US	Vermont	43.09	-72.93	Stratton	1	geonames:5241649
+seven-springs-mountain-resort	Seven Springs Mountain Resort	ski	US	Pennsylvania	40.02	-79.30	Seven Springs	1	geonames:5211491
+holiday-valley	Holiday Valley	ski	US	New York	42.26	-78.67		1	https://en.wikipedia.org/wiki/Holiday_Valley_(ski_resort)
+gore-mountain	Gore Mountain	ski	US	New York	43.68	-74.04		1	geonames:5118893
+wintergreen-resort	Wintergreen Resort	ski	US	Virginia	37.90	-78.89	Wintergreen	1	geonames:6532493
+schweitzer-mountain	Schweitzer Mountain	ski	US	Idaho	48.37	-116.62	Schweitzer	1	https://en.wikipedia.org/wiki/Schweitzer_Mountain
+lutsen-mountains	Lutsen Mountains	ski	US	Minnesota	47.65	-90.67	Lutsen	1	geonames:5036056
+sierra-at-tahoe	Sierra-at-Tahoe	ski	US	California	38.80	-120.08		1	geonames:11778397
+mount-rose-ski-tahoe	Mount Rose Ski Tahoe	ski	US	Nevada	39.34	-119.92	Mt Rose	1	geonames:5511417
+arizona-snowbowl	Arizona Snowbowl	ski	US	Arizona	35.33	-111.70	Snowbowl	1	geonames:5314941
+wolf-creek-ski-area	Wolf Creek Ski Area	ski	US	Colorado	37.47	-106.79	Wolf Creek	1	geonames:7603106
+loveland-ski-area	Loveland Ski Area	ski	US	Colorado	39.68	-105.90	Loveland	1	geonames:11778393
+eldora-mountain-resort	Eldora Mountain Resort	ski	US	Colorado	39.95	-105.56	Eldora	1	geonames:5420952
+grand-targhee-resort	Grand Targhee Resort	ski	US	Wyoming	43.79	-110.96	Grand Targhee	1	geonames:5826324
+emerald-coast	Emerald Coast	coast	US	Florida	30.40	-86.50		1	https://en.wikipedia.org/wiki/Emerald_Coast
+space-coast	Space Coast	coast	US	Florida	28.3	-80.6		1	https://en.wikipedia.org/wiki/Space_Coast
+crystal-coast	Crystal Coast	coast	US	North Carolina	34.69	-76.54		1	geonames:4462654
+lowcountry	Lowcountry	area	US	South Carolina	33.13	-80.01		1	https://en.wikipedia.org/wiki/South_Carolina_Lowcountry
+golden-isles	Golden Isles	island	US	Georgia	32.03	-80.97		1	geonames:4197464
+cape-ann	Cape Ann	coast	US	Massachusetts	42.65	-70.59		1	geonames:4929094
+midcoast-maine	Midcoast Maine	coast	US	Maine	44.1	-69.1	Midcoast	1	https://en.wikipedia.org/wiki/Midcoast
+na-pali-coast	Na Pali Coast	coast	US	Hawaii	22.18	-159.64	Napali	1	geonames:5851382
+waimea-canyon	Waimea Canyon	park	US	Hawaii	21.99	-159.67		1	geonames:5854570
+hanalei-bay	Hanalei Bay	coast	US	Hawaii	22.21	-159.51	Hanalei	1	geonames:5855591
+emerald-bay-state-park	Emerald Bay State Park	park	US	California	38.95	-120.09	Emerald Bay	1	geonames:5346398
+devils-tower	Devils Tower	park	US	Wyoming	44.59	-104.72		1	geonames:5823152
+old-faithful	Old Faithful	park	US	Wyoming	44.46	-110.83		1	geonames:5834153
+palm-jumeirah	Palm Jumeirah	island	AE		25.11	55.14	The Palm	2	geonames:8469746
+dubai-desert	Dubai Desert	area	AE		24.83	55.64	Dubai desert safari	1	https://en.wikipedia.org/wiki/Dubai_Desert_Conservation_Reserve
+yas-island	Yas Island	island	AE		24.50	54.61	Ferrari World	1	geonames:10227711
+antigua	Antigua	island	AG		17.08	-61.80		2	geonames:3576395
+patagonia	Patagonia	area	AR		-41.00	-68.00		2	https://en.wikipedia.org/wiki/Patagonia
+mendoza-wine-country	Mendoza Wine Country	wine	AR		-32.89	-68.85	Uco Valley	2	geonames:3844421
+iguazu-falls	Iguazu Falls	park	AR		-25.69	-54.44	Iguazú;Iguacu Falls	2	geonames:3433488
+perito-moreno-glacier	Perito Moreno Glacier	park	AR		-50.47	-73.05	El Calafate	1	geonames:6942216
+saint-anton	St. Anton	ski	AT	Tyrol	47.13	10.26	Saint Anton am Arlberg	1	geonames:2766757
+hallstatt	Hallstatt	lake	AT	Upper Austria	47.56	13.65	Hallstätter See	2	geonames:2776943
+salzkammergut	Salzkammergut	lake	AT	Upper Austria	47.75	13.50		1	geonames:2766813
+great-barrier-reef	Great Barrier Reef	coast	AU	Queensland	-17.99	146.77	Reef	3	geonames:2164628
+whitsunday-islands	Whitsunday Islands	island	AU	Queensland	-20.30	148.93	Whitsundays;Whitehaven Beach	2	geonames:7281801
+daintree-rainforest	Daintree Rainforest	park	AU	Queensland	-16.17	145.42	Daintree	1	geonames:7532970
+uluru	Uluru	park	AU	Northern Territory	-25.34	131.03	Ayers Rock;Uluru-Kata Tjuta	2	geonames:7645281
+hunter-valley	Hunter Valley	wine	AU	New South Wales	-32.77	151.30		1	geonames:6615606
+barossa-valley	Barossa Valley	wine	AU	South Australia	-34.53	138.95	Barossa	1	geonames:2077101
+great-ocean-road	Great Ocean Road	coast	AU	Victoria	-38.14	142.61	Twelve Apostles	2	geonames:11523964
+yarra-valley	Yarra Valley	wine	AU	Victoria	-37.75	145.52		1	geonames:7302627
+cradle-mountain	Cradle Mountain	park	AU	Tasmania	-41.68	145.95	Cradle Mountain	1	geonames:2170099
+palm-beach	Palm Beach	coast	AW		12.57	-70.04	Palm Beach Aruba;Eagle Beach	2	geonames:3577152
+platinum-coast	Platinum Coast	coast	BB		13.22	-59.62	Platinum Coast	1	https://en.wikipedia.org/wiki/Saint_James%2C_Barbados
+horseshoe-bay-beach	Horseshoe Bay Beach	coast	BM		32.27	-64.86	Horseshoe Bay	1	geonames:3740527
+buzios	Buzios	resort	BR		-22.75	-41.88	Búzios	1	geonames:3471487
+ilha-grande	Ilha Grande	island	BR		-23.15	-44.23		1	geonames:7114326
+copacabana	Copacabana	coast	BR		-22.97	-43.19		1	geonames:3473664
+amazon-rainforest	Amazon Rainforest	area	BR		-3.10	-60.02	Amazon	1	https://en.wikipedia.org/wiki/Amazon_rainforest
+paradise-island	Paradise Island	island	BS		25.08	-77.31	Atlantis	3	geonames:3571723
+atlantis-paradise-island	Atlantis Paradise Island	resort	BS		25.09	-77.32	Atlantis Bahamas	2	https://en.wikipedia.org/wiki/Atlantis_Paradise_Island
+exuma-cays	Exuma Cays	island	BS		24.25	-76.50	Exumas;Exuma	2	geonames:3572429
+eleuthera	Eleuthera	island	BS		25.14	-76.15		1	geonames:7576014
+abaco-islands	Abaco Islands	island	BS		26.47	-77.13	Abacos	1	geonames:3572947
+grand-bahama	Grand Bahama	island	BS		26.66	-78.54		1	geonames:9609565
+okavango-delta	Okavango Delta	park	BW		-19.00	23.00		1	geonames:6690235
+ambergris-caye	Ambergris Caye	island	BZ		18.05	-87.92	San Pedro Belize	2	geonames:3582758
+belize-barrier-reef	Belize Barrier Reef	coast	BZ		17.33	-87.53	Great Blue Hole	1	geonames:6941106
+banff-national-park	Banff National Park	park	CA	Alberta	51.21	-115.54	Banff Park	3	geonames:8260779
+jasper-national-park	Jasper National Park	park	CA	Alberta	52.88	-118.08	Jasper Park	2	geonames:6354954
+lake-louise	Lake Louise	lake	CA	Alberta	51.41	-116.23		3	geonames:6048484
+moraine-lake	Moraine Lake	lake	CA	Alberta	51.32	-116.19		1	geonames:6078405
+canadian-rockies	Canadian Rockies	area	CA	Alberta	53.11	-119.16	Rockies	2	https://en.wikipedia.org/wiki/Canadian_Rockies
+yoho-national-park	Yoho National Park	park	CA	British Columbia	51.42	-116.40	Yoho	1	geonames:6185516
+kootenay-national-park	Kootenay National Park	park	CA	British Columbia	50.64	-115.80		1	geonames:8051262
+whistler-blackcomb	Whistler Blackcomb	ski	CA	British Columbia	50.13	-122.95	Whistler	3	geonames:6295720
+big-white	Big White	ski	CA	British Columbia	49.73	-118.94		1	https://en.wikipedia.org/wiki/Big_White_Ski_Resort
+revelstoke-mountain-resort	Revelstoke Mountain Resort	ski	CA	British Columbia	51.00	-118.20	Revelstoke	1	geonames:6121621
+okanagan-valley	Okanagan Valley	wine	CA	British Columbia	50.36	-119.35	Okanagan	2	geonames:7281931
+vancouver-island	Vancouver Island	island	CA	British Columbia	49.65	-125.45		2	geonames:6173336
+charlevoix	Charlevoix	area	CA	Quebec	47.69	-70.74		1	geonames:5920173
+muskoka	Muskoka	lake	CA	Ontario	45.03	-79.46	Muskoka Lakes;Cottage Country	2	geonames:6048537
+algonquin-park	Algonquin Park	park	CA	Ontario	45.55	-78.58	Algonquin Provincial Park	1	geonames:5883647
+blue-mountain	Blue Mountain	ski	CA	Ontario	44.50	-80.22	Blue Mountain Village	1	geonames:7287949
+cabot-trail	Cabot Trail	coast	CA	Nova Scotia	46.00	-60.32	Cape Breton	2	geonames:5915566
+peggys-cove	Peggy's Cove	coast	CA	Nova Scotia	44.49	-63.92	Peggys Cove	1	geonames:6100560
+bay-of-fundy	Bay of Fundy	coast	CA	New Brunswick	45.00	-65.50	Fundy	1	geonames:5895392
+gros-morne-national-park	Gros Morne National Park	park	CA	Newfoundland and Labrador	49.61	-57.53	Gros Morne	1	geonames:7302396
+prince-edward-island-national-park	Prince Edward Island National Park	park	CA	Prince Edward Island	46.42	-63.08	PEI beaches	1	https://en.wikipedia.org/wiki/Prince_Edward_Island_National_Park
+sun-peaks-resort	Sun Peaks Resort	ski	CA	British Columbia	50.88	-119.91	Sun Peaks	1	geonames:6159626
+swiss-alps	Swiss Alps	ski	CH	Valais	46.56	8.56	Alps	3	https://en.wikipedia.org/wiki/Swiss_Alps
+jungfrau-region	Jungfrau Region	area	CH	Bern	46.62	8.05	Jungfrau;Jungfrau Region;Grindelwald;Lauterbrunnen	3	geonames:7285984
+lake-geneva-switzerland	Lake Geneva Switzerland	lake	CH	Vaud	46.44	6.47	Lac Léman;Lac Leman	1	geonames:2660647
+lake-lucerne	Lake Lucerne	lake	CH	Lucerne	47.02	8.40		2	geonames:2658136
+matterhorn	Matterhorn	park	CH	Valais	45.98	7.66		1	geonames:2659729
+torres-del-paine	Torres del Paine	park	CL		-50.98	-72.50		2	geonames:7536052
+atacama-desert	Atacama Desert	area	CL		-23.40	-67.91	San Pedro de Atacama	1	geonames:8261210
+easter-island	Easter Island	island	CL		-27.12	-109.37	Rapa Nui	1	geonames:4030726
+colchagua-valley	Colchagua Valley	wine	CL		-34.69	-71.08		1	geonames:3894310
+great-wall-of-china	Great Wall of China	park	CN		40.43	116.56	Great Wall;Mutianyu	2	geonames:1791787
+shanghai-disneyland	Shanghai Disneyland	theme_park	CN		31.14	121.66	Shanghai Disney Resort	1	https://en.wikipedia.org/wiki/Shanghai_Disneyland
+rosario-islands	Rosario Islands	island	CO		10.17	-75.77	Islas del Rosario	1	geonames:3670598
+tayrona-national-park	Tayrona National Park	park	CO		11.21	-74.23	Tayrona	1	geonames:10235797
+coffee-triangle	Coffee Triangle	area	CO		5.00	-75.00	Eje Cafetero;Coffee Region	1	geonames:6941836
+arenal-volcano	Arenal Volcano	park	CR	Alajuela Province	10.46	-84.70	Arenal;La Fortuna	3	geonames:3624862
+monteverde	Monteverde	park	CR	Puntarenas Province	10.59	-85.30	Monteverde Cloud Forest	2	geonames:3623513
+manuel-antonio	Manuel Antonio	park	CR	Puntarenas Province	9.41	-84.16	Manuel Antonio National Park	2	geonames:6943120
+guanacaste	Guanacaste	coast	CR	Guanacaste Province	10.77	-85.65	Papagayo;Tamarindo	3	geonames:6545011
+nosara	Nosara	coast	CR	Guanacaste Province	9.98	-85.65		1	geonames:3622706
+santa-teresa	Santa Teresa	coast	CR	Puntarenas Province	9.65	-85.17	Mal Pais	1	geonames:3621530
+tortuguero	Tortuguero	park	CR	Limón Province	10.54	-83.50		1	geonames:3621241
+puerto-viejo	Puerto Viejo	coast	CR	Limón Province	9.66	-82.75	Caribbean coast Costa Rica	1	https://en.wikipedia.org/wiki/Puerto_Viejo_de_Talamanca
+vinales-valley	Vinales Valley	park	CU		22.61	-83.72	Viñales	1	geonames:6942125
+bavarian-alps	Bavarian Alps	area	DE	Bavaria	47.49	11.09	Garmisch	2	geonames:2922532
+neuschwanstein-castle	Neuschwanstein Castle	park	DE	Bavaria	47.56	10.75	Neuschwanstein	2	geonames:2864198
+black-forest	Black Forest	area	DE	Baden-Wurttemberg	48.00	8.25	Schwarzwald	2	geonames:2834688
+romantic-road	Romantic Road	area	DE	Bavaria	49.38	10.19	Rothenburg	1	geonames:2844056
+rhine-valley	Rhine Valley	wine	DE	Rheinland-Pfalz	50.17	7.69	Middle Rhine	2	https://en.wikipedia.org/wiki/Rhine_Gorge
+mosel-valley	Mosel Valley	wine	DE	Rheinland-Pfalz	50.00	7.09	Moselle	1	geonames:6692504
+europa-park	Europa-Park	theme_park	DE	Baden-Wurttemberg	48.26	7.72	Europa Park	1	geonames:7576265
+morne-trois-pitons-national-park	Morne Trois Pitons National Park	park	DM		15.32	-61.32	Morne Trois Pitons	1	geonames:11153666
+cap-cana	Cap Cana	resort	DO		18.47	-68.42		2	geonames:8630183
+samana-peninsula	Samaná Peninsula	coast	DO		19.25	-69.42	Samaná;Las Terrenas	1	geonames:3493233
+casa-de-campo	Casa de Campo	resort	DO		18.42	-68.93	Casa de Campo	1	geonames:6465658
+galapagos-islands	Galapagos Islands	island	EC		0.00	-90.50	Galápagos	3	geonames:3658931
+giza-pyramids	Giza Pyramids	park	EG		29.98	31.13	Pyramids;Pyramids of Giza	3	geonames:355017
+valley-of-the-kings	Valley of the Kings	park	EG		25.74	32.60	Valley of the Kings	1	https://en.wikipedia.org/wiki/Valley_of_the_Kings
+red-sea-riviera	Red Sea Riviera	coast	EG		27.25	33.82	Hurghada;Sharm el-Sheikh	1	geonames:361292
+mallorca	Mallorca	island	ES	Balearic Islands	39.61	3.01	Majorca	3	geonames:2514239
+menorca	Menorca	island	ES	Balearic Islands	39.97	4.07	Minorca	1	geonames:2513925
+tenerife	Tenerife	island	ES	Canary Islands	28.33	-16.51		2	geonames:2510529
+lanzarote	Lanzarote	island	ES	Canary Islands	29.01	-13.64		1	geonames:2515699
+fuerteventura	Fuerteventura	island	ES	Canary Islands	28.38	-14.03		1	geonames:2517481
+costa-del-sol	Costa del Sol	coast	ES	Andalusia	36.68	-4.42	Marbella;Malaga Coast	3	geonames:2510850
+costa-brava	Costa Brava	coast	ES	Catalonia	41.88	3.16		2	geonames:3127668
+costa-blanca	Costa Blanca	coast	ES	Valencia	38.34	-0.47	Benidorm	1	geonames:2520935
+rioja-wine-country	Rioja Wine Country	wine	ES	La Rioja	42.33	-2.50	Rioja	1	geonames:3119108
+sierra-nevada-spain	Sierra Nevada Spain	ski	ES	Andalusia	37.09	-3.40		1	https://en.wikipedia.org/wiki/Sierra_Nevada_Ski_Station
+portaventura	PortAventura	theme_park	ES	Catalonia	41.08	1.15	PortAventura World	1	geonames:7626912
+viti-levu	Viti Levu	island	FJ		-17.85	178.02	Viti Levu	2	geonames:9881353
+mamanuca-islands	Mamanuca Islands	island	FJ		-17.59	177.08	Mamanucas	1	geonames:2204108
+yasawa-islands	Yasawa Islands	island	FJ		-17.00	177.37	Yasawas	1	geonames:2194241
+denarau-island	Denarau Island	resort	FJ		-17.77	177.37	Denarau	1	geonames:10227101
+coral-coast	Coral Coast	coast	FJ		-17.75	177.30	Coral Coast	1	geonames:10227159
+french-riviera	French Riviera	coast	FR	Provence-Alpes-Côte d'Azur	43.23	6.59	Côte d'Azur;Cote d'Azur;Riviera	3	geonames:2983390
+provence	Provence	area	FR	Provence-Alpes-Côte d'Azur	44.00	6.00	Luberon	3	geonames:2985246
+loire-valley	Loire Valley	wine	FR	Centre-Val de Loire	47.22	0.06	Loire chateaux	2	geonames:2997862
+bordeaux-wine-country	Bordeaux Wine Country	wine	FR	New Aquitaine	44.89	-0.16	Saint-Émilion;Medoc	2	geonames:6432385
+burgundy	Burgundy	wine	FR	Bourgogne-Franche-Comté	47.00	4.50	Bourgogne	2	geonames:3030964
+champagne	Champagne	wine	FR	Grand Est	49.00	4.50	Champagne region;Épernay	2	geonames:3027258
+alsace	Alsace	wine	FR	Grand Est	48.30	7.42	Alsace Wine Route	1	geonames:3038032
+normandy-beaches	Normandy Beaches	coast	FR	Normandy	49.37	-0.87	D-Day beaches;Omaha Beach	2	geonames:3336571
+mont-saint-michel	Mont-Saint-Michel	island	FR	Normandy	48.63	-1.51	Mont Saint Michel	2	geonames:7287957
+disneyland-paris	Disneyland Paris	theme_park	FR	Île-de-France	48.87	2.78	Euro Disney;Disney Paris	3	geonames:6355139
+versailles-palace	Versailles Palace	park	FR	Île-de-France	48.80	2.12	Château de Versailles	2	geonames:6284980
+chamonix	Chamonix	ski	FR	Auvergne-Rhône-Alpes	45.92	6.87	Chamonix-Mont-Blanc;Mont Blanc	2	geonames:3027301
+lake-annecy	Lake Annecy	lake	FR	Auvergne-Rhône-Alpes	45.85	6.18	Lac d'Annecy	1	geonames:3037541
+gorges-du-verdon	Gorges du Verdon	park	FR	Provence-Alpes-Côte d'Azur	43.71	6.00	Verdon Gorge	1	geonames:2969970
+scottish-highlands	Scottish Highlands	area	GB	Scotland	57.12	-4.71	Highlands	3	geonames:2646943
+isle-of-skye	Isle of Skye	island	GB	Scotland	57.43	-6.23	Skye	2	geonames:13285696
+loch-ness	Loch Ness	lake	GB	Scotland	57.30	-4.45		2	geonames:2641805
+loch-lomond	Loch Lomond	lake	GB	Scotland	56.08	-4.60	Trossachs	1	geonames:2643750
+lake-district	Lake District	lake	GB	England	54.50	-3.17	Lakes;Windermere	2	geonames:2645022
+cotswolds	Cotswolds	area	GB	England	51.68	-2.17	The Cotswolds	3	geonames:2652272
+jurassic-coast	Jurassic Coast	coast	GB	England	50.63	-1.95		1	geonames:8740092
+peak-district	Peak District	park	GB	England	53.42	-1.80		1	geonames:2640549
+yorkshire-dales	Yorkshire Dales	park	GB	England	54.27	-2.08	Dales	1	geonames:2633348
+stonehenge	Stonehenge	park	GB	England	51.18	-1.83		2	geonames:2636812
+snowdonia	Snowdonia	park	GB	Wales	53.08	-4.08	Eryri	1	geonames:2637568
+pembrokeshire-coast-national-park	Pembrokeshire Coast National Park	park	GB	Wales	51.83	-5.08		1	geonames:2640499
+giants-causeway	Giant's Causeway	coast	GB	Northern Ireland	55.24	-6.51	Causeway Coast	2	geonames:7521399
+warner-bros-studio-tour-london	Warner Bros Studio Tour London	theme_park	GB	England	51.69	-0.42	Harry Potter Studio Tour	2	https://en.wikipedia.org/wiki/Warner_Bros._Studio_Tour_London_%E2%80%93_The_Making_of_Harry_Potter
+legoland-windsor	Legoland Windsor	theme_park	GB	England	51.46	-0.65		1	geonames:6615354
+grand-anse-beach	Grand Anse Beach	coast	GD		12.03	-61.76	Grand Anse	1	geonames:3580272
+santorini	Santorini	island	GR	South Aegean	36.41	25.46	Thira;Thera;Oia;Fira	3	geonames:252919
+rhodes	Rhodes	island	GR	South Aegean	36.20	27.96	Rodos	2	geonames:400665
+sifnos	Sifnos	island	GR	South Aegean	36.97	24.70		1	geonames:253923
+syros	Syros	island	GR	South Aegean	37.44	24.92		1	geonames:253775
+cyclades	Cyclades	island	GR	South Aegean	37.16	25.02	Cycladic islands	2	geonames:259820
+kefalonia	Kefalonia	island	GR	Ionian Islands	38.25	20.58	Cephalonia	2	geonames:260311
+paxos	Paxos	island	GR	Ionian Islands	39.21	20.16	Paxi	1	geonames:255653
+hydra	Hydra	island	GR	Attica	37.32	23.44		1	geonames:261821
+halkidiki	Halkidiki	coast	GR	Central Macedonia	40.43	23.58	Chalkidiki	1	geonames:735805
+meteora	Meteora	park	GR	Thessaly	39.71	21.63		1	geonames:6941098
+lake-atitlan	Lake Atitlan	lake	GT		14.70	-91.18	Atitlán	1	geonames:3599628
+tikal	Tikal	park	GT		17.22	-89.62		1	geonames:3588367
+tumon-bay	Tumon Bay	coast	GU		13.51	144.80		1	geonames:4038719
+hong-kong-disneyland	Hong Kong Disneyland	theme_park	HK		22.31	114.04		1	geonames:9962699
+victoria-peak	Victoria Peak	area	HK		22.27	114.14	The Peak	1	geonames:1818391
+dalmatian-coast	Dalmatian Coast	coast	HR	Split-Dalmatia	43.00	17.00	Dalmatia	2	geonames:3202210
+brac	Brac	island	HR	Split-Dalmatia	43.32	16.64	Brač	1	geonames:3203594
+plitvice-lakes	Plitvice Lakes	park	HR	Lika-Senj	44.85	15.62	Plitvice	2	geonames:3193170
+krka-national-park	Krka National Park	park	HR	Šibenik-Knin	43.87	15.98	Krka	1	geonames:11353080
+lake-balaton	Lake Balaton	lake	HU		46.83	17.75	Balaton	1	geonames:3055597
+bali	Bali	island	ID		-8.34	115.09		3	geonames:1650535
+seminyak	Seminyak	coast	ID	Bali	-8.69	115.16		2	geonames:6693818
+uluwatu	Uluwatu	coast	ID	Bali	-8.83	115.09		1	geonames:1902389
+nusa-penida	Nusa Penida	island	ID	Bali	-8.73	115.54		1	geonames:1631470
+gili-islands	Gili Islands	island	ID	West Nusa Tenggara	-8.35	116.03	Gili Trawangan;Gili T	2	geonames:1624060
+lombok	Lombok	island	ID	West Nusa Tenggara	-8.68	116.33		1	geonames:7869837
+komodo-national-park	Komodo National Park	park	ID	East Nusa Tenggara	-8.54	119.49	Komodo	1	geonames:6940502
+raja-ampat	Raja Ampat	island	ID	Southwest Papua	-0.31	130.38		1	geonames:11153774
+cliffs-of-moher	Cliffs of Moher	coast	IE		52.97	-9.43		2	geonames:2962572
+ring-of-kerry	Ring of Kerry	coast	IE		52.04	-9.96	Kerry	2	geonames:7602727
+dingle-peninsula	Dingle Peninsula	coast	IE		52.18	-10.17	Dingle	2	geonames:2964779
+connemara	Connemara	area	IE		53.50	-9.75		1	geonames:2965232
+wild-atlantic-way	Wild Atlantic Way	coast	IE		52.04	-10.04		1	geonames:11837490
+kerala-backwaters	Kerala Backwaters	coast	IN		9.89	76.37	Alleppey;Alappuzha	1	geonames:6942327
+taj-mahal	Taj Mahal	park	IN		27.17	78.04		2	geonames:8693270
+golden-circle	Golden Circle	area	IS		64.31	-20.30	Gullfoss;Geysir;Thingvellir	2	geonames:3417067
+blue-lagoon	Blue Lagoon	resort	IS		63.88	-22.45	Blue Lagoon Iceland	2	geonames:6942221
+cinque-terre	Cinque Terre	coast	IT	Liguria	44.13	9.71		3	geonames:6942289
+amalfi-coast	Amalfi Coast	coast	IT	Campania	40.63	14.60	Costiera Amalfitana;Amalfi	3	geonames:11127999
+lake-como	Lake Como	lake	IT	Lombardy	46.01	9.26	Lago di Como;Como Lake	3	geonames:3178228
+lake-garda	Lake Garda	lake	IT	Lombardy	45.67	10.68	Lago di Garda;Garda	2	geonames:3176317
+lake-maggiore	Lake Maggiore	lake	IT	Piedmont	46.01	8.71	Lago Maggiore	1	geonames:2659792
+pompeii	Pompeii	park	IT	Campania	40.75	14.48	Pompei ruins	2	geonames:3170336
+sorrento-peninsula	Sorrento Peninsula	coast	IT	Campania	40.62	14.42		2	geonames:3166351
+dolomites	Dolomites	ski	IT	Trentino-Alto Adige	46.38	11.85	Dolomiti;Val Gardena;Cortina	3	geonames:3177545
+chianti	Chianti	wine	IT	Tuscany	43.47	11.30	Chianti region	2	https://en.wikipedia.org/wiki/Chianti
+val-dorcia	Val d'Orcia	area	IT	Tuscany	42.97	11.35	Orcia Valley	1	geonames:3171978
+elba	Elba	island	IT	Tuscany	42.78	10.28	Isola d'Elba	1	geonames:3177426
+langhe	Langhe	wine	IT	Piedmont	44.50	8.00	Barolo;Langhe Roero	1	geonames:3175164
+prosecco-hills	Prosecco Hills	wine	IT	Veneto	45.90	11.99	Valdobbiadene	1	geonames:6536653
+salento	Salento	coast	IT	Apulia	40.50	18.00	Puglia;Salento	2	geonames:3168677
+costa-smeralda	Costa Smeralda	coast	IT	Sardinia	41.14	9.54	Emerald Coast Sardinia	2	geonames:8628998
+aeolian-islands	Aeolian Islands	island	IT	Sicily	38.54	14.88	Lipari;Isole Eolie	1	geonames:6941096
+mount-etna	Mount Etna	park	IT	Sicily	37.75	14.99	Etna	1	geonames:2524810
+italian-riviera	Italian Riviera	coast	IT	Liguria	44.16	8.32	Riviera Ligure;Portofino	2	geonames:3170325
+venetian-lagoon	Venetian Lagoon	island	IT	Veneto	45.37	12.25	Murano;Burano	1	geonames:12172719
+dead-sea	Dead Sea	lake	JO		31.56	35.50		2	geonames:295347
+petra	Petra	park	JO		30.33	35.44		2	geonames:250745
+wadi-rum	Wadi Rum	park	JO		29.58	35.43		1	geonames:7874148
+mount-fuji	Mount Fuji	park	JP	Yamanashi	35.36	138.73	Fuji;Fujisan;Hakone	3	geonames:1864094
+niseko	Niseko	ski	JP	Hokkaido	42.81	140.69		2	geonames:11776771
+tokyo-disney-resort	Tokyo Disney Resort	theme_park	JP	Chiba	35.63	139.88	Tokyo Disneyland;DisneySea	3	geonames:8504744
+universal-studios-japan	Universal Studios Japan	theme_park	JP	Osaka	34.66	135.43	USJ	2	https://en.wikipedia.org/wiki/Universal_Studios_Japan
+nara-park	Nara Park	park	JP	Nara	34.69	135.85		1	https://en.wikipedia.org/wiki/Nara_Park
+japanese-alps	Japanese Alps	area	JP	Nagano	36.36	137.62	Kamikochi;Takayama	1	geonames:1855449
+masai-mara	Masai Mara	park	KE		-1.42	34.92	Maasai Mara	2	geonames:187536
+angkor-wat	Angkor Wat	park	KH		13.41	103.87	Angkor	2	geonames:1831948
+nevis	Nevis	island	KN		17.15	-62.59		1	geonames:3575263
+saint-kitts	St. Kitts	island	KN		17.34	-62.76	Saint Kitts	1	geonames:3575181
+jeju-island	Jeju Island	island	KR		33.40	126.55	Jeju	2	geonames:1846264
+grand-cayman	Grand Cayman	island	KY		19.32	-81.25	Seven Mile Beach	2	geonames:3580656
+the-pitons	The Pitons	park	LC		13.81	-61.07	Pitons;The Pitons	2	https://en.wikipedia.org/wiki/Pitons_(Saint_Lucia)
+erg-chebbi	Erg Chebbi	area	MA		31.15	-3.97	Merzouga;Erg Chebbi	1	geonames:2553484
+bay-of-kotor	Bay of Kotor	coast	ME		42.41	18.54	Kotor	2	geonames:3197535
+lake-ohrid	Lake Ohrid	lake	MK		41.00	20.75	Ohrid	1	geonames:782150
+gozo	Gozo	island	MT		36.05	14.25	Gozo	1	geonames:2563049
+comino	Comino	island	MT		36.01	14.34	Blue Lagoon Malta	1	geonames:2562820
+riviera-maya	Riviera Maya	coast	MX	Quintana Roo	20.55	-87.17	Mayan Riviera	3	geonames:9169602
+cancun-hotel-zone	Cancun Hotel Zone	resort	MX	Quintana Roo	21.16	-86.85	Zona Hotelera	2	https://en.wikipedia.org/wiki/Canc%C3%BAn
+holbox	Holbox	island	MX	Quintana Roo	21.52	-87.38	Isla Holbox	1	geonames:3823208
+costa-mujeres	Costa Mujeres	resort	MX	Quintana Roo	21.22	-86.80		1	geonames:8936481
+xcaret	Xcaret	theme_park	MX	Quintana Roo	20.58	-87.12	Xcaret Park	2	geonames:11073372
+riviera-nayarit	Riviera Nayarit	coast	MX	Nayarit	20.78	-105.52	Nuevo Vallarta;Punta Mita	2	geonames:9218678
+costalegre	Costalegre	coast	MX	Jalisco	19.25	-104.56	Costa Alegre	1	geonames:13400114
+huatulco	Huatulco	resort	MX	Oaxaca	15.83	-96.32	Bahias de Huatulco	1	geonames:3517251
+copper-canyon	Copper Canyon	park	MX	Chihuahua	27.52	-107.77	Barrancas del Cobre	1	https://en.wikipedia.org/wiki/Copper_Canyon
+valle-de-guadalupe	Valle de Guadalupe	wine	MX	Baja California	32.09	-116.57	Guadalupe Valley	1	geonames:10793743
+sian-kaan	Sian Ka'an	park	MX	Quintana Roo	19.91	-87.45	Sian Kaan	1	geonames:9639402
+punta-mita	Punta Mita	resort	MX	Nayarit	20.77	-105.51	Punta de Mita	1	geonames:3991270
+borneo	Borneo	island	MY		0.00	114.00	Sabah;Kinabalu	1	https://en.wikipedia.org/wiki/Borneo
+keukenhof	Keukenhof	park	NL		52.27	4.55	Keukenhof Gardens	1	geonames:8469097
+efteling	Efteling	theme_park	NL		51.65	5.05		1	geonames:2757669
+norwegian-fjords	Norwegian Fjords	coast	NO		61.08	5.30	Fjords;Geirangerfjord;Sognefjord	3	geonames:3137976
+lofoten-islands	Lofoten Islands	island	NO		68.05	13.16	Lofoten	2	geonames:3147088
+the-remarkables	The Remarkables	ski	NZ	Otago	-45.06	168.79	The Remarkables;Coronet Peak	2	geonames:6206219
+milford-sound	Milford Sound	coast	NZ	Southland	-44.65	167.91	Fiordland;Piopiotahi	2	geonames:2186843
+bay-of-islands	Bay of Islands	coast	NZ	Northland	-35.18	174.16		1	geonames:2189493
+hobbiton	Hobbiton	theme_park	NZ	Waikato Region	-37.87	175.68	Hobbiton Movie Set	1	geonames:10281828
+abel-tasman-national-park	Abel Tasman National Park	park	NZ	Tasman District	-40.91	172.97	Abel Tasman	1	geonames:2194156
+lake-tekapo	Lake Tekapo	lake	NZ	Canterbury	-43.96	170.50	Tekapo	1	geonames:6211255
+waiheke-island	Waiheke Island	island	NZ	Auckland	-36.80	175.10		1	geonames:2180399
+san-blas-islands	San Blas Islands	island	PA		9.57	-78.82	Guna Yala	1	geonames:6941930
+machu-picchu	Machu Picchu	park	PE		-13.17	-72.50		3	geonames:3935635
+sacred-valley	Sacred Valley	area	PE		-13.43	-71.86	Valle Sagrado	2	geonames:7626670
+lake-titicaca	Lake Titicaca	lake	PE		-15.82	-69.33	Titicaca	1	https://en.wikipedia.org/wiki/Lake_Titicaca
+moorea	Moorea	island	PF	Îles du Vent	-17.53	-149.83	Mo'orea	2	geonames:4034185
+tahiti	Tahiti	island	PF	Îles du Vent	-17.66	-149.42		3	geonames:4033649
+boracay	Boracay	island	PH	Western Visayas	11.98	121.92		2	geonames:7302402
+palawan	Palawan	island	PH	Mimaropa	9.53	118.46	El Nido;Coron	2	geonames:1696180
+siargao	Siargao	island	PH	Caraga	9.87	126.05		1	geonames:1686882
+tatra-mountains	Tatra Mountains	ski	PL		49.30	19.95	Zakopane	1	geonames:3080866
+el-yunque	El Yunque	park	PR		18.31	-65.79	El Yunque National Forest	1	geonames:4568929
+algarve	Algarve	coast	PT	Faro	37.08	-8.25		3	geonames:10227214
+douro-valley	Douro Valley	wine	PT	Vila Real	41.10	-7.80	Douro	2	https://en.wikipedia.org/wiki/Douro_DOC
+stockholm-archipelago	Stockholm Archipelago	island	SE		59.33	18.67		1	geonames:2673718
+sentosa	Sentosa	island	SG		1.25	103.83	Sentosa Island;Universal Studios Singapore	2	geonames:1880272
+lake-bled	Lake Bled	lake	SI		46.36	14.10	Bled	2	geonames:3203921
+grace-bay-beach	Grace Bay Beach	coast	TC		21.78	-72.21		2	geonames:8131575
+koh-samui	Koh Samui	island	TH	Surat Thani	9.50	99.99	Ko Samui	2	geonames:1606595
+koh-phangan	Koh Phangan	island	TH	Surat Thani	9.75	100.02	Ko Pha Ngan	1	geonames:1607830
+phi-phi-islands	Phi Phi Islands	island	TH	Krabi	7.75	98.78	Koh Phi Phi;Ko Phi Phi	2	geonames:1151400
+khao-lak	Khao Lak	coast	TH	Phang Nga	8.63	98.27		1	geonames:1152500
+koh-lanta	Koh Lanta	island	TH	Krabi	7.65	99.10	Ko Lanta	1	geonames:1152416
+koh-chang	Koh Chang	island	TH	Trat	12.05	102.30	Ko Chang	1	geonames:1611309
+turkish-riviera	Turkish Riviera	coast	TR	Antalya	36.67	31.63	Antalya Coast;Turquoise Coast	2	https://en.wikipedia.org/wiki/Turkish_Riviera
+bodrum-peninsula	Bodrum Peninsula	coast	TR	Muğla	37.03	27.43	Bodrum	2	geonames:11361439
+cappadocia	Cappadocia	area	TR	Nevşehir Province	38.65	34.83	Kapadokya;Göreme;Goreme	3	geonames:322954
+ephesus	Ephesus	park	TR	İzmir Province	37.94	27.34	Efes	2	geonames:7522155
+cesme-peninsula	Cesme Peninsula	coast	TR	İzmir Province	38.28	26.37	Çeşme Peninsula;Alaçatı	1	geonames:324294
+oludeniz-lagoon	Ölüdeniz Lagoon	coast	TR	Muğla	36.57	29.14	Ölüdeniz;Oludeniz	1	geonames:6692526
+taroko-gorge	Taroko Gorge	park	TW		24.17	121.55	Taroko National Park	1	geonames:1668365
+serengeti	Serengeti	park	TZ		-2.33	34.83	Serengeti National Park	2	geonames:150094
+ngorongoro-crater	Ngorongoro Crater	park	TZ		-3.17	35.58	Ngorongoro	1	geonames:151608
+mount-kilimanjaro	Mount Kilimanjaro	park	TZ		-3.08	37.35	Kilimanjaro	1	geonames:157452
+bequia	Bequia	island	VC		13.01	-61.23		1	geonames:3577956
+mustique	Mustique	island	VC		12.88	-61.18		1	geonames:3577867
+virgin-islands-national-park	Virgin Islands National Park	park	VI		18.33	-64.73		1	https://en.wikipedia.org/wiki/Virgin_Islands_National_Park
+saint-thomas	St. Thomas	island	VI		18.35	-64.92	Saint Thomas	2	geonames:4796548
+saint-john	St. John	island	VI		18.34	-64.74	Saint John	2	geonames:4795502
+ha-long-bay	Ha Long Bay	coast	VN		20.91	107.10	Halong Bay	2	geonames:1581250
+sapa	Sapa	area	VN		22.35	103.87	Sa Pa	1	geonames:9072747
+kruger-national-park	Kruger National Park	park	ZA		-23.96	31.44	Kruger	2	geonames:986833
+cape-winelands	Cape Winelands	wine	ZA		-33.50	19.00	Stellenbosch;Franschhoek	2	geonames:7668050
+garden-route	Garden Route	coast	ZA		-34.04	23.02		1	geonames:6941901
+table-mountain	Table Mountain	park	ZA		-33.96	18.41		2	geonames:3360688

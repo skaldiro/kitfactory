@@ -53,6 +53,7 @@ import {
   isFactValue,
   type FactKey,
 } from './vocab.ts';
+import { STOP_PLACE_KINDS } from '../places/kinds.ts';
 
 const firstName = () => str({ min: 1, max: 30, trim: true });
 
@@ -247,12 +248,29 @@ export const TripSchema = obj({
 });
 export type Trip = Infer<typeof TripSchema>;
 
+/**
+ * Where a stop is (spec 4.1.2, "Per stop: place"; W6-08, issue #64). `user`:
+ * the parent picked it in the place search, and Scout's J1 never replaces it;
+ * `read`: J1 placed a stop nobody picked. Trips saved before W6-08 have only
+ * label, country, lat, lon and resolved_by.
+ */
 export const PlaceSchema = obj({
+  /** "Florence, Tuscany, Italy", or the parent's own name: "Grandma's farm". */
   label: str({ min: 1, max: 80 }),
   country: str({ pattern: /^[A-Z]{2}$/ }),
-  lat: num({ min: -90, max: 90 }),
-  lon: num({ min: -180, max: 180 }),
+  /** Null for a country or region picked without saying where in it: no weather as if exact. */
+  lat: nullable(num({ min: -90, max: 90 })),
+  lon: nullable(num({ min: -180, max: 180 })),
   resolved_by: oneOf(['read', 'user'] as const),
+  kind: opt(oneOf(STOP_PLACE_KINDS)),
+  /** First-level region: "Tuscany", "California". */
+  region: opt(nullable(str({ min: 1, max: 80 }))),
+  /** Second-level region: "Monroe County". */
+  subregion: opt(nullable(str({ min: 1, max: 80 }))),
+  /** "geonames:3176959" or "kitmunk:lake-tahoe", in the bundled place file. */
+  source_id: opt(nullable(str({ min: 1, max: 60 }))),
+  /** The town a parent's own place or a big area is near: "Rome, Lazio, Italy". */
+  near: opt(nullable(str({ min: 1, max: 80 }))),
 });
 
 export const ClimateSchema = obj({

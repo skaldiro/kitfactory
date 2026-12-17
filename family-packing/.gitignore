@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# GeoNames downloads for scripts/places/build.mjs
+scripts/places/.cache/

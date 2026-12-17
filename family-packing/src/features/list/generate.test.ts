@@ -101,6 +101,10 @@ describe('W3-04 review fixes (issue #62 items 4 to 8, #60)', () => {
     expect(placeFlags(['JP', 'FJ'], 'US')).toEqual({ abroad: true, foreignPlugs: true });
     expect(placeFlags(['IT'], 'US')).toEqual({ abroad: true, foreignPlugs: true });
     expect(placeFlags(['US', null], 'US')).toEqual({ abroad: false, foreignPlugs: false });
+    // US territories: no passport (W6-08, issue #64 item 6), except American Samoa.
+    expect(placeFlags(['PR'], 'US')).toEqual({ abroad: false, foreignPlugs: false });
+    expect(placeFlags(['VI', 'GU', 'MP'], 'US')).toEqual({ abroad: false, foreignPlugs: false });
+    expect(placeFlags(['AS'], 'US').abroad).toBe(true);
     for (const country of ['CA', 'MX', 'CO', 'JP', 'JM', 'BS', 'DO']) expect(line(build(records({ stops: [at(country)] })), 'travel-plug-adapter')).toBeUndefined();
     expect(line(build(records({ stops: [at('IT')] })), 'travel-plug-adapter')?.need).toBe(2); // 3 people, one per 2
   });

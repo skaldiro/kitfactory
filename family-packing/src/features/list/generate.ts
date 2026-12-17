@@ -25,7 +25,7 @@ import {
 } from '../catalog/format';
 import { ageBandOn, nightsBetween, tripAgeDate } from '../model/age';
 import type { ItemLine, Person, Stop, Trip, TripFact } from '../model/entities';
-import { needsPlugAdapter } from '../model/plugs';
+import { needsPassport, needsPlugAdapter } from '../model/plugs';
 import { quantityFor, resolveLaundry, UNKNOWN_LAUNDRY_NIGHTS, type LaundryPlan } from '../model/quantity';
 import {
   FACT_SOURCES,
@@ -124,7 +124,7 @@ function bandsForWeatherAnswer(value: string): { bands: ClimateBand[]; wetDaysPe
 export function placeFlags(countries: readonly (string | null)[], home: string): { abroad: boolean; foreignPlugs: boolean } {
   const known = countries.filter((c): c is string => c !== null);
   return {
-    abroad: known.some((c) => c !== home),
+    abroad: known.some((c) => needsPassport(c, home)),
     foreignPlugs: known.some((c) => needsPlugAdapter(c, home)),
   };
 }

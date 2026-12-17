@@ -2,7 +2,8 @@
  * S04 · Trip ticket review (spec 5, S04; design/source/Review.dc.html), step 3
  * of 3. Built in W3-01; since W6-02 the name is Scout's suggestion (tap for
  * another, hold to type one), and the facts S03 fills show Scout's guesses
- * dashed until changed. Usual weather arrives with W6-03.
+ * dashed until changed. Usual weather arrives with W6-03. Since W6-08 a stop
+ * with no known country says passports and adapters may be missing.
  */
 import { router } from 'expo-router';
 import { ArrowRight, ChevronRight } from 'lucide-react-native';
@@ -20,7 +21,7 @@ import { useAnnounce } from '@/lib/a11y';
 import { archivo, color, iconSize, MAX_FONT_SCALE, radius, spacing, type } from '@/theme';
 
 import { dayLabel, daysBetween, nightsLabel, stopRange, todayOn } from './dates';
-import { TRIP_NAME_MAX, defaultTripName, isDated, tripDates, tripName } from './draft';
+import { TRIP_NAME_MAX, defaultTripName, isDated, tripDates, tripName, unplacedStops } from './draft';
 import { useDraft } from './DraftProvider';
 import { SectionLabel, StepHeader } from './parts';
 import { reviewFacts, type ReviewFact } from './reviewFacts';
@@ -47,6 +48,8 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
   // Back goes to S03; Edit goes back to the form (S02).
   const editBasics = () => router.dismissTo('/trips/new');
   const dates = tripDates(draft.stops);
+  // Stops nobody picked a place for and Scout couldn't place (issue #64).
+  const unplaced = unplacedStops(draft);
   const today = todayOn(now());
   const ageDate = dates?.start ?? today;
 
@@ -164,6 +167,15 @@ export function TripReview({ now = () => new Date() }: { now?: () => Date }) {
                   </View>
                 </View>
               ))}
+              {unplaced.length > 0 ? (
+                <View style={styles.unplaced}>
+                  <Text variant="small" tone="muted">
+                    I don&rsquo;t know which country {namesList(unplaced.map((s) => s.place.trim()))}{' '}
+                    {unplaced.length === 1 ? 'is' : 'are'} in, so passports and adapters may be missing.
+                  </Text>
+                  <TextLink label="Set the country" onPress={editBasics} />
+                </View>
+              ) : null}
             </View>
           </View>
 
@@ -288,6 +300,11 @@ function DashedRule({ width }: { width?: number }) {
 }
 
 /** The tear line between the ticket's ink top and white bottom. */
+/** "Grandma's farm", "A and B", "A, B and C": place names as typed. */
+function namesList(names: readonly string[]): string {
+  return names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
 function Perforation() {
   const notch = spacing['4'] + spacing['1'] + 2;
   return (
@@ -340,6 +357,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing['2'],
     gap: spacing['2'],
   },
+  unplaced: { paddingTop: spacing['2'], borderTopWidth: 1, borderTopColor: color.divider, alignItems: 'flex-start' },
   stopRow: {
     minHeight: spacing.button,
     flexDirection: 'row',

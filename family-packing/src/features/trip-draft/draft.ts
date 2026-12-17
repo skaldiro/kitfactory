@@ -17,8 +17,10 @@ import { answersForTrip, keptRead, placesForTrip, scoutFactsForTrip, scoutOf, sc
 import {
   KID_MAX_MONTHS,
   NEW_KID_MONTHS,
+  PLACE_MAX,
   TRIP_NAME_MAX,
   type DraftPerson,
+  type DraftPick,
   type DraftStop,
   type TripDraft,
 } from './draftSchema';
@@ -132,6 +134,34 @@ export function isDated(stop: DraftStop): stop is DraftStop & { start: string; e
 
 export function stopName(stop: DraftStop, index: number): string {
   return stop.place.trim() || `Stop ${index + 1}`;
+}
+
+// Places (W6-08) ------------------------------------------------------------
+
+/** What the parent typed for a stop. A pick belongs to the text it was made for, so typing clears it. */
+export function setStopText(draft: TripDraft, index: number, text: string): TripDraft {
+  return { ...draft, stops: draft.stops.map((s, i) => (i === index ? { ...s, place: text, pick: null } : s)) };
+}
+
+/** A pick, with the text the field shows for it: the place's own name, or the parent's for their own place. */
+export function setStopPick(draft: TripDraft, index: number, text: string, pick: DraftPick | null): TripDraft {
+  return { ...draft, stops: draft.stops.map((s, i) => (i === index ? { ...s, place: text.slice(0, PLACE_MAX), pick } : s)) };
+}
+
+/** Countries the other stops are in, as picked: their places rank higher in suggestions. */
+export function tripCountries(draft: TripDraft, except: number): string[] {
+  const out = new Set<string>();
+  for (const [i, s] of draft.stops.entries()) if (i !== except && s.pick) out.add(s.pick.place.country);
+  return [...out];
+}
+
+/**
+ * Stops whose country nobody knows yet: no pick and no Scout reading. S04
+ * says passports and adapters may be missing for them (issue #64).
+ */
+export function unplacedStops(draft: TripDraft): DraftStop[] {
+  const places = placesForTrip(draft);
+  return draft.stops.filter((s) => s.place.trim() && !places.get(s.key));
 }
 
 /** Moves a stop to start on `start`, keeping its number of nights. */

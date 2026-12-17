@@ -238,19 +238,15 @@ export function draftRecords(draft: TripDraft, now: Date, extraFacts: TripFact[]
           birth_year: null,
         },
   );
-  const places = new Map((scoutOf(draft).read?.places ?? []).map((p) => [p.stop_key, p]));
+  const places = placesForTrip(draft);
   const stops: Stop[] = draft.stops.map((s, i) => {
-    const place = places.get(s.key);
     return {
       id: s.key,
       household_id: householdId,
       trip_id: householdId,
       position: i + 1,
       place_text: s.place.trim(),
-      place:
-        place && place.place_text === s.place.trim()
-          ? { label: place.label, country: place.country, lat: place.lat, lon: place.lon, resolved_by: 'read' }
-          : null,
+      place: places.get(s.key) ?? null,
       start_date: s.start ?? today,
       end_date: s.end ?? s.start ?? today,
       arrive_by: null,
@@ -559,14 +555,21 @@ export function answersForTrip(draft: TripDraft, personId: (key: string) => stri
   });
 }
 
-/** The places J1 resolved, by stop key, for the trip's stops (passports and adapters, spec 4.1.2). */
+/**
+ * Each stop's place, by stop key (passports, adapters and weather, spec 4.1.2):
+ * the parent's pick always, else what J1 read for the stop's text as it is now
+ * (W6-08: J1 never replaces a pick and only places stops nobody picked).
+ */
 export function placesForTrip(draft: TripDraft): Map<string, Stop['place']> {
   const out = new Map<string, Stop['place']>();
   for (const p of scoutOf(draft).read?.places ?? []) {
     const stop = draft.stops.find((s) => s.key === p.stop_key);
-    if (stop && stop.place.trim() === p.place_text) {
+    if (stop && !stop.pick && stop.place.trim() === p.place_text) {
       out.set(p.stop_key, { label: p.label, country: p.country, lat: p.lat, lon: p.lon, resolved_by: 'read' });
     }
+  }
+  for (const stop of draft.stops) {
+    if (stop.pick) out.set(stop.key, stop.pick.place);
   }
   return out;
 }
