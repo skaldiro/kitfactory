@@ -9,6 +9,9 @@ const PROJECT_ID = 'd9327ad3-f3b5-45fe-9615-1d64c6647675';
 // the SDK Expo Go runs. Derived from the installed expo package, so an SDK
 // upgrade moves it too.
 const EXPO_GO_RUNTIME = `exposdk:${expoPackage.version.split('.')[0]}.0.0`;
+// Store identifier for both platforms (decision 41). It can never change after
+// the first store upload, and Sign in with Apple and Google sign-in register it.
+const STORE_ID = 'com.kitmunk.app';
 
 // Phones first (founder's call, Nov 21): tablets and web wait for decisions 9 and 12.
 const config: ExpoConfig = {
@@ -26,9 +29,11 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light',
   backgroundColor: tokens.color.mist,
   ios: {
+    bundleIdentifier: STORE_ID,
     supportsTablet: false,
   },
   android: {
+    package: STORE_ID,
     adaptiveIcon: {
       backgroundColor: tokens.color.flare,
       foregroundImage: './assets/images/android-icon-foreground.png',

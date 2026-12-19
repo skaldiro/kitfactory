@@ -56,4 +56,10 @@ describe('platforms', () => {
   it('builds and publishes phones only: web is Later (decisions 9 and 12)', () => {
     expect(config.platforms).toEqual(['ios', 'android']);
   });
+
+  it('uses com.kitmunk.app as the store identifier on both platforms (decision 41)', () => {
+    // Never changes after the first store upload.
+    expect(config.ios?.bundleIdentifier).toBe('com.kitmunk.app');
+    expect(config.android?.package).toBe('com.kitmunk.app');
+  });
 });

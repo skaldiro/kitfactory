@@ -1,9 +1,10 @@
 // Fails when the "Decided" sync date in family-packing/CLAUDE.md is more than 8 days old (decision 33).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const MAX_DAYS = 8;
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const text = readFileSync(join(root, 'CLAUDE.md'), 'utf8');
 const match = /Synced from the tracker's Decisions tab on (\d{4}-\d{2}-\d{2})/.exec(text);
 if (!match) {
