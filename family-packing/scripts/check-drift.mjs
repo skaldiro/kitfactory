@@ -2,8 +2,9 @@
 // Fails on a color literal, a font other than Archivo, or the retired name in app code.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dirs = ['app', 'src'];
 const rules = [
   { re: /#[0-9a-fA-F]{3,8}\b/, why: 'color literal; read it from design/tokens.json via @/theme' },
